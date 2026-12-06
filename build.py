@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parent
 SITE = "https://kanghwayoung.github.io/michu"
 OG_IMAGE = f"{SITE}/assets/img/og-cover.png"
 DATE = "2026-12-06"
-ASSET_V = "20261206b"
+ASSET_V = "20261206c"
 
 HOME = "https://kanghwayoung.com"
 KAKAO = "https://open.kakao.com/o/gtXM7IVi"
