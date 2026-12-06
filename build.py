@@ -377,10 +377,10 @@ INDEX_BODY = f"""    <h1 class="visually-hidden">월간 미추 — 조국혁신�
           </div>
         </a>
         <a class="row" href="policy.html">
-          <figure class="thumb"><img src="assets/img/news-column-1.jpg" alt="K채널 칼럼 필자 강화영" loading="lazy"></figure>
+          <figure class="thumb"><img src="assets/img/card-road-1.jpg" alt="미추홀 도로안전 리포트 카드뉴스 1장" loading="lazy"></figure>
           <div class="row-body">
-            <p class="label">정책 &amp; 칼럼 &middot; 카드뉴스 &middot; 칼럼 &middot; 화영피셜</p>
-            <h3 class="row-title">[K채널] 골목상권이 살아야 지역경제가 산다</h3>
+            <p class="label">정책 &amp; 칼럼 &middot; 카드뉴스 &middot; 화영피셜</p>
+            <h3 class="row-title">빙판길 위, 그리고 땅 아래 &mdash; 카드 7장과 화영피셜 20편</h3>
             <p class="row-go">읽기 &rarr;</p>
           </div>
         </a>
