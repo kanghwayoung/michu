@@ -393,7 +393,7 @@ INDEX_BODY = f"""    <h1 class="visually-hidden">월간 미추 — 조국혁신�
           </div>
         </a>
         <a class="row" href="solidarity.html">
-          <figure class="thumb"><img src="assets/img/solidarity-uribyeol.jpg" alt="여아 공동생활가정 우리별 축복식 장면" loading="lazy"></figure>
+          <figure class="thumb"><img src="assets/img/solidarity-uribyeol.jpg" alt="여아 공동생활가정 우리별 축복식에서 사제단이 기념촬영하는 장면" loading="lazy"></figure>
           <div class="row-body">
             <p class="label">연대 &amp; 나눔 &middot; 시리즈 1편 &middot; 우리별</p>
             <h3 class="row-title">퇴소하는 아이들을 위한 집, 용현동 ‘우리별’</h3>
@@ -667,8 +667,8 @@ SOLIDARITY_BODY = f"""    <div class="page-head">
       <h2 class="story-title">퇴소하는 아이들을 위한 집, ‘우리별’</h2>
       <p class="story-dek">가톨릭아동청소년재단이 해성보육원 곁에 연 여아 공동생활가정. 학령기가 되면 보육원을 떠나야 하는 아이들이 관계를 끊지 않고 자랄 수 있도록 만든 집입니다.</p>
       <figure class="story-photo">
-        <img src="assets/img/solidarity-uribyeol.jpg" alt="여아 공동생활가정 우리별 축복식에서 김현수 신부와 사제단이 성수를 뿌리며 축복하고 있다" loading="lazy" width="1000" height="667">
-        <figcaption>2026년 11월 12일, 인천 미추홀구 인하로91번길 26에서 열린 ‘우리별’ 축복식. &copy; 가톨릭아동청소년재단 제공</figcaption>
+        <img src="assets/img/solidarity-uribyeol.jpg" alt="여아 공동생활가정 우리별 축복식에서 가톨릭아동청소년재단 이사장 김현수 신부와 재단·교구 사제단이 기념촬영하고 있다" loading="lazy" width="1000" height="667">
+        <figcaption>2026년 11월 12일, 인천 미추홀구 인하로91번길 26에서 열린 ‘우리별’ 축복식에서 가톨릭아동청소년재단 이사장 김현수 신부(가운데)와 재단·교구 사제단이 기념촬영하고 있다. 사진 제공 가톨릭아동청소년재단 (가톨릭신문 2026년 11월 13일 보도)</figcaption>
       </figure>
 
       <div class="article-body">
