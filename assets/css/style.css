@@ -1216,3 +1216,82 @@ a.info-card:hover h3 { color: var(--pink); }
   line-height: 1.7;
   color: var(--gray);
 }
+
+/* ---------- 연대 & 나눔 시리즈 ---------- */
+
+.series {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 18px 0 0;
+  padding: 12px 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  font-size: 11.5px;
+  color: var(--gray);
+}
+.series-tag {
+  padding: 3px 10px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+}
+
+.mini-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 22px 0 0;
+}
+@media (max-width: 560px) { .mini-facts { grid-template-columns: 1fr; } }
+.mini-facts > div {
+  padding: 14px 16px;
+  background: var(--box);
+  border: 1px solid var(--rule);
+}
+.mini-facts .label { margin: 0 0 6px; }
+.mini-facts p:last-child {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #45454C;
+}
+
+.donate-box {
+  margin: 40px 0 0;
+  padding: 24px 22px 22px;
+  background: var(--box);
+  border-top: 3px solid var(--ink);
+}
+.donate-box .sec-title { margin: 6px 0 0; font-size: 20px; }
+.donate-lead {
+  margin: 8px 0 16px;
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: #45454C;
+}
+.donate-box dl {
+  display: grid;
+  grid-template-columns: 78px 1fr;
+  gap: 8px 12px;
+  margin: 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+  font-size: 13px;
+  line-height: 1.7;
+}
+.donate-box dt { color: var(--gray); font-size: 12px; }
+.donate-box dd { margin: 0; }
+.donate-box .event-links { margin-top: 16px; }
+.donate-note {
+  margin: 14px 0 0;
+  font-size: 11px;
+  line-height: 1.7;
+  color: var(--gray);
+}
+@media (max-width: 480px) {
+  .donate-box { padding: 20px 16px; }
+  .donate-box dl { grid-template-columns: 68px 1fr; }
+}
