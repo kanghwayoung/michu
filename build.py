@@ -162,7 +162,7 @@ INDEX_BODY = f"""    <h1 class="visually-hidden">월간 미추 — 조국혁신�
         </div>
       </figure>
       <div class="cover-text">
-        <p class="label">COVER STORY &middot; 이달의 사진</p>
+        <p class="label">COVER STORY</p>
         <p class="cover-quote">12월 15일 창간호에서, 발행인이 담은 미추홀의 한 장면과 짧은 생각을 처음 싣습니다.</p>
         <p class="cover-note">직접 찍은 사진과 그날의 한 줄 생각이 포토 갤러리에 차곡차곡 쌓입니다.</p>
         <a class="cover-link" href="gallery.html">포토 갤러리 &rarr;</a>

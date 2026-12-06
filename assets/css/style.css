@@ -414,7 +414,10 @@ main { display: block; }
   padding: 26px 0 30px;
   border-bottom: 1px solid var(--ink);
 }
-.feature-photo { margin-bottom: 20px; }
+.feature-photo {
+  max-width: 560px;
+  margin: 0 auto 22px;
+}
 .feature-photo img { width: 100%; }
 .feature .meta { margin: 0; }
 .feature h2 {
