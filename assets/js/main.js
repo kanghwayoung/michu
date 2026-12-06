@@ -1,5 +1,5 @@
 /* 월간 미추 — 공통 스크립트
-   · 라이트박스(이미지 확대)
+   · 라이트박스(이미지 확대, 여러 장 넘기기)
    · 링크 복사(공유)
    · 지면 필터
 */
@@ -9,11 +9,24 @@
   /* ---------- 라이트박스 ---------- */
   var lb = document.getElementById('lightbox');
   var lbImg = lb ? lb.querySelector('img') : null;
+  var lbCount = lb ? lb.querySelector('.lb-count') : null;
+  var group = [];
+  var idx = 0;
 
-  function openLightbox(src, alt) {
-    if (!lb || !lbImg) return;
-    lbImg.src = src;
-    lbImg.alt = alt || '';
+  function render() {
+    var item = group[idx];
+    if (!item || !lbImg) return;
+    lbImg.src = item.src;
+    lbImg.alt = item.alt || '';
+    if (lbCount) lbCount.textContent = (idx + 1) + ' / ' + group.length;
+    lb.classList.toggle('multi', group.length > 1);
+  }
+
+  function openLightbox(items, start) {
+    if (!lb || !lbImg || !items.length) return;
+    group = items;
+    idx = start || 0;
+    render();
     lb.classList.add('on');
     document.documentElement.style.overflow = 'hidden';
     var closeBtn = lb.querySelector('.lb-close');
@@ -22,18 +35,49 @@
 
   function closeLightbox() {
     if (!lb) return;
-    lb.classList.remove('on');
+    lb.classList.remove('on', 'multi');
     lbImg.removeAttribute('src');
     document.documentElement.style.overflow = '';
   }
 
+  function step(dir) {
+    if (group.length < 2) return;
+    idx = (idx + dir + group.length) % group.length;
+    render();
+  }
+
+  /* 같은 data-gallery 값을 가진 그림을 한 묶음으로 본다.
+     묶음이 없으면 그 그림 하나만 연다. */
+  function collect(trigger) {
+    var key = trigger.getAttribute('data-gallery');
+    var list = [];
+    if (key) {
+      var scope = trigger.closest('[data-cards]') || document;
+      var nodes = scope.querySelectorAll('[data-gallery="' + key + '"]');
+      Array.prototype.forEach.call(nodes, function (node) {
+        var img = node.querySelector('img');
+        var src = node.getAttribute('data-src') || (img && img.src);
+        if (src) list.push({ src: src, alt: img ? img.alt : '' });
+      });
+      var start = Array.prototype.indexOf.call(nodes, trigger);
+      return { items: list, start: start < 0 ? 0 : start };
+    }
+    var only = trigger.querySelector('img');
+    var onlySrc = trigger.getAttribute('data-src') || (only && only.src);
+    return onlySrc ? { items: [{ src: onlySrc, alt: only ? only.alt : '' }], start: 0 } : null;
+  }
+
   document.addEventListener('click', function (e) {
-    var trigger = e.target.closest('[data-lightbox]');
-    if (trigger) {
+    var nav = e.target.closest('.lb-prev, .lb-next');
+    if (nav) {
+      step(nav.classList.contains('lb-prev') ? -1 : 1);
+      return;
+    }
+    var trigger = e.target.closest('[data-lightbox], [data-gallery]');
+    if (trigger && lb && !lb.contains(trigger)) {
       e.preventDefault();
-      var img = trigger.querySelector('img');
-      var src = trigger.getAttribute('data-lightbox') || (img && img.src);
-      if (src) openLightbox(src, img ? img.alt : '');
+      var picked = collect(trigger);
+      if (picked) openLightbox(picked.items, picked.start);
       return;
     }
     if (e.target === lb || e.target.closest('.lb-close')) {
@@ -42,8 +86,25 @@
   });
 
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && lb && lb.classList.contains('on')) closeLightbox();
+    if (!lb || !lb.classList.contains('on')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') step(-1);
+    if (e.key === 'ArrowRight') step(1);
   });
+
+  /* 넘기기는 좌우로 밀어도 된다 */
+  var touchX = null;
+  if (lb) {
+    lb.addEventListener('touchstart', function (e) {
+      touchX = e.touches[0].clientX;
+    }, { passive: true });
+    lb.addEventListener('touchend', function (e) {
+      if (touchX === null) return;
+      var dx = e.changedTouches[0].clientX - touchX;
+      if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1);
+      touchX = null;
+    }, { passive: true });
+  }
 
   /* ---------- 토스트 ---------- */
   var toast = document.getElementById('toast');
@@ -91,12 +152,12 @@
   });
 
   /* ---------- 지면 필터 ---------- */
-  document.querySelectorAll('[data-filters]').forEach(function (group) {
-    var scope = document.querySelector(group.getAttribute('data-filters'));
+  document.querySelectorAll('[data-filters]').forEach(function (groupEl) {
+    var scope = document.querySelector(groupEl.getAttribute('data-filters'));
     if (!scope) return;
     var items = scope.querySelectorAll('[data-cat]');
     var empty = scope.querySelector('[data-empty]');
-    var buttons = group.querySelectorAll('button[data-filter]');
+    var buttons = groupEl.querySelectorAll('button[data-filter]');
 
     function apply(filter) {
       var shown = 0;
@@ -106,7 +167,7 @@
         item.hidden = !match;
         if (match) shown += 1;
       });
-      // 분류를 걸었을 때 비게 되는 묶음(카드 묶음·쇼츠 묶음)은 통째로 감춘다
+      /* 분류를 걸었을 때 비게 되는 묶음은 통째로 감춘다 */
       scope.querySelectorAll('.card-grid, .video-rows').forEach(function (box) {
         var hasVisible = Array.prototype.some.call(box.children, function (child) {
           return !child.hidden;

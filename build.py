@@ -10,6 +10,8 @@ gallery·voice·archive)과 404 페이지를 만든다. 공통 머리글·메뉴
 
 from pathlib import Path
 
+from _content import NOTES
+
 ROOT = Path(__file__).resolve().parent
 SITE = "https://kanghwayoung.github.io/michu"
 OG_IMAGE = f"{SITE}/assets/img/og-cover.png"
@@ -139,7 +141,10 @@ def page(filename: str, title: str, desc: str, body: str, active: str) -> None:
 
 <div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 확대">
   <button type="button" class="lb-close" aria-label="닫기">&times;</button>
+  <button type="button" class="lb-nav lb-prev" aria-label="이전 그림">&#8249;</button>
   <img alt="">
+  <button type="button" class="lb-nav lb-next" aria-label="다음 그림">&#8250;</button>
+  <p class="lb-count" aria-live="polite"></p>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="assets/js/main.js"></script>
@@ -147,6 +152,172 @@ def page(filename: str, title: str, desc: str, body: str, active: str) -> None:
 </html>
 """
     (ROOT / filename).write_text(html, encoding="utf-8")
+
+
+# --------------------------------------------------------------------------
+# 표지
+# --------------------------------------------------------------------------
+# -*- coding: utf-8 -*-
+"""월간 미추 지면 본문 — 2026-12-06 개편분.
+
+news: 조국혁신당 공식 웹자보·보도자료, 미추홀구·인천 보도(2026.12.01~12.06 확인)
+policy: 카드뉴스 7장·3장 갤러리 + 칼럼·화영피셜 전문
+solidarity: 가톨릭아동청소년재단 '우리별' (가톨릭신문·재단 공식 안내 확인)
+"""
+
+# 확인된 원문 링크 (2026-12-06 확인)
+U_ROAD_CARD = f"{HOME}/board/view/54/381"
+U_ROAD_CARD_BLOG = "https://blog.naver.com/hwayoung-k/224505025260"
+U_ROAD_SHORTS = "https://youtube.com/shorts/xcK0M-wQiXA"
+U_RIGHTS_CARD = "https://blog.naver.com/hwayoung-k/224500350672"
+U_RIGHTS_SHORTS = "https://youtube.com/shorts/_c6SiBtMD7Q"
+U_KCHANNEL = "https://www.kchannel.kr/news/articleView.html?idxno=213874"
+U_PARTY_NOTICE = f"{HOME}/board/view/53"
+U_EVENT_APPLY = "https://naver.me/GRDrsyLg"
+U_YISM = "http://www.yism.or.kr/"
+U_YISM_GUIDE = "http://www.yism.or.kr/page/page90"
+U_URIBYEOL = "https://www.catholictimes.org/article/20261113500047"
+U_YISM_GROUPHOME = "https://www.catholictimes.org/article/20260126500191"
+
+# --------------------------------------------------------------------------
+# 이슈 & 뉴스 항목 (썸네일 · 제목 · 한 줄 요약 · 출처 · 원문)
+# --------------------------------------------------------------------------
+NEWS_ITEMS = [
+    {
+        "cat": "조국혁신당",
+        "date": "2026.12.06",
+        "title": "조국혁신당, 독도 방문 프로그램 일정 연기",
+        "summary": "동해상 풍랑주의보로 12월 7~9일 2박 3일 일정을 연기했습니다. 선박 예약까지 마쳤지만 기상 악화로 참여자 안전을 먼저 판단했다고 밝혔습니다.",
+        "img": "news-party-1.jpg",
+        "alt": "조국혁신당 독도 방문 일정 연기 안내 웹자보",
+        "src": "조국혁신당 웹자보 · 보도자료",
+        "url": "https://rebuildingkoreaparty.kr/media/webzine/detail/10001",
+    },
+    {
+        "cat": "조국혁신당",
+        "date": "2026.12.06",
+        "title": "“법관 여러분, 자중하십시오” — 조희대 탄핵 반대 움직임 규탄",
+        "summary": "조희대 대법원장 탄핵에 반대하는 법관들의 집단행동을 규탄하고, 민주당에는 9일 의원총회 보고와 당일 국회 본회의 처리를 촉구했습니다.",
+        "img": "news-party-2.jpg",
+        "alt": "법관 여러분 자중하십시오 조국혁신당 웹자보",
+        "src": "조국혁신당 웹자보",
+        "url": "https://rebuildingkoreaparty.kr/media/webzine/detail/9998",
+    },
+    {
+        "cat": "조국혁신당",
+        "date": "2026.12.03",
+        "title": "“내란 청산·사법 개혁은 물론 민생 돌봄을 본격화해야”",
+        "summary": "이재명 대통령의 민생대전환위원회 구성 지시를 환영하며, 불평등 해소와 민생·복지 대연합을 지금 정치가 해야 할 일로 꼽았습니다.",
+        "img": "news-party-3.jpg",
+        "alt": "내란 청산과 사법 개혁은 물론 민생 돌봄을 본격화해야 합니다 웹자보",
+        "src": "조국혁신당 웹자보",
+        "url": "https://rebuildingkoreaparty.kr/media/webzine/detail/9977",
+    },
+    {
+        "cat": "미추홀구",
+        "date": "2026.12.05",
+        "title": "미추홀구 신청사 설계안 공개…연면적 3만5,200㎡·주차 737대",
+        "summary": "4일 주민설명회에서 새 설계안을 공개했습니다. 연면적을 2만5,750㎡에서 3만5,200㎡로 늘리고 주차는 630대에서 737대로 확충합니다. 총사업비는 기존 800억 원을 넘을 전망입니다.",
+        "img": "news-michu-1.jpg",
+        "alt": "미추홀구 신청사 건립 주민설명회 장면",
+        "src": "경인일보 2026.12.05",
+        "url": "https://www.kyeongin.com/article/1776030",
+    },
+    {
+        "cat": "미추홀구",
+        "date": "2026.12.04",
+        "title": "미추홀구의회, 제3회 추경 수정 가결…난임시술비 2억 원 증액",
+        "summary": "기정예산보다 약 320억 원 늘어난 1조2,874억 원 규모 추경을 처리했습니다. 난임시술비 지원에 구비 2억 원을 더했고, 내년 본예산 심사는 12월 18일 본회의에서 마무리됩니다.",
+        "img": "news-michu-2.jpg",
+        "alt": "미추홀구의회 본회의 장면",
+        "src": "자치의정 2026.12.04",
+        "url": "https://www.jachiuijeong.co.kr/ko-kr/articles/7590",
+    },
+    {
+        "cat": "미추홀구",
+        "date": "2026.12.04",
+        "title": "포레나미추홀 공개공지, 금연구역으로 지정",
+        "summary": "12월 1일부터 아인병원 앞 공개공지가 금연구역이 됐습니다. 내년 2월 말까지 계도한 뒤 3월부터 과태료를 부과합니다. 개정 조례를 현장에 적용한 첫 사례입니다.",
+        "img": "news-michu-3.jpg",
+        "alt": "포레나미추홀 공개공지 전경",
+        "src": "인천교육일보 2026.12.04",
+        "url": "https://www.in-ed.co.kr/news/articleView.html?idxno=35658",
+    },
+    {
+        "cat": "미추홀구",
+        "date": "2026.12.01",
+        "title": "영화공간주안, 12월 3일부터 장르 영화 6편 상영",
+        "summary": "‘완벽한 초대’, 4K 리마스터링 ‘인사이드 르윈’, ‘고래의 바다’ 등 6편을 상영합니다. 상영 시간표와 예매는 영화공간주안 누리집에서 확인할 수 있습니다.",
+        "img": "news-michu-4.jpg",
+        "alt": "영화 고래의 바다 포스터",
+        "src": "국제뉴스 2026.12.01",
+        "url": "https://www.gukjenews.com/news/articleView.html?idxno=3768605",
+    },
+    {
+        "cat": "인천시·의정",
+        "date": "2026.12.04",
+        "title": "인천시의회 교육위, 2027년 시교육청 본예산 심의 완료",
+        "summary": "5조 5,811억 원 규모 예산안을 12시간 넘는 심사 끝에 수정 가결했습니다. 2026년 본예산보다 2,923억 원(5.5%) 늘어난 규모입니다.",
+        "img": "news-incheon-1.jpg",
+        "alt": "인천시의회 교육위원회 회의 장면",
+        "src": "인천광역시의회 보도자료 2026.12.04",
+        "url": "https://www.icouncil.go.kr/bbs/bbsMsgDetail.do?bcd=report&msg_seq=4526",
+    },
+    {
+        "cat": "기고",
+        "date": "2026.12.05",
+        "title": "[칼럼] 골목상권이 살아야 지역경제가 산다",
+        "summary": "고물가와 임대료·인건비 부담, 소비 위축까지 겹친 골목상권의 현실을 짚고, 소상공인이 체감할 수 있는 네 가지 민생경제 정책을 제안했습니다.",
+        "img": "news-column-1.jpg",
+        "alt": "K채널 칼럼 필자 강화영",
+        "src": "K채널 · 문상수 기자 2026.12.05",
+        "url": U_KCHANNEL,
+    },
+]
+
+# 당 웹자보 모음 (공식 웹자보 이미지 · 라이트박스)
+WEBZINES = [
+    {
+        "title": "[2026.12.6] 개혁과 민생에는 연말 휴가가 없습니다",
+        "img": "wz-1.jpg",
+        "alt": "개혁과 민생에는 연말 휴가가 없습니다 — 조국혁신당 웹자보",
+        "url": "https://rebuildingkoreaparty.kr/media/webzine/detail/9999",
+        "date": "2026.12.06",
+    },
+    {
+        "title": "[2026.12.03] 빛의 혁명 2주년 기념 최고위원회·국회의원 연석회의 모두발언",
+        "img": "wz-2.jpg",
+        "alt": "빛의 혁명 2주년 기념 최고위원회 및 국회의원 연석회의 모두발언 웹자보",
+        "url": "https://rebuildingkoreaparty.kr/media/webzine/detail/9978",
+        "date": "2026.12.03",
+    },
+    {
+        "title": "[2026.12.01] 노무현 정신 훼손하는 ‘진영 갈라치기’를 강력 규탄한다 ①",
+        "img": "wz-3.jpg",
+        "alt": "노무현 정신 훼손하는 진영 갈라치기를 강력 규탄한다 웹자보",
+        "url": "https://rebuildingkoreaparty.kr/media/webzine/detail/9953",
+        "date": "2026.12.01",
+    },
+]
+
+
+def _news_card(n: dict) -> str:
+    return f"""        <a class="news-card" href="{n['url']}" target="_blank" rel="noopener" data-cat="{n['cat']}">
+          <figure class="thumb"><img src="assets/img/{n['img']}" alt="{n['alt']}" loading="lazy" width="600" height="750"></figure>
+          <p class="meta"><span class="cat">{n['cat']}</span> &middot; {n['date']}</p>
+          <h3>{n['title']}</h3>
+          <p class="summary">{n['summary']}</p>
+          <p class="src">{n['src']} &middot; 원문 보기 &rarr;</p>
+        </a>"""
+
+
+def _wz_card(w: dict) -> str:
+    return f"""        <figure class="wz">
+          <button type="button" data-lightbox data-gallery="wz">
+            <img src="assets/img/{w['img']}" alt="{w['alt']}" loading="lazy" width="480" height="600">
+          </button>
+          <figcaption><a href="{w['url']}" target="_blank" rel="noopener">{w['title']}</a></figcaption>
+        </figure>"""
 
 
 # --------------------------------------------------------------------------
@@ -185,7 +356,7 @@ INDEX_BODY = f"""    <h1 class="visually-hidden">월간 미추 — 조국혁신�
           <figure class="ph ratio-43"><div><span>당원 활동사진 ②</span><small>12월 15일 창간호</small></div></figure>
         </a>
       </div>
-      <p class="act-note">활동사진은 12월 15일 창간호에서 처음 공개합니다. 그날의 사진을 보내주시면 바로 올립니다.</p>
+      <p class="act-note">활동사진은 12월 15일 창간호에서 처음 공개합니다.</p>
     </section>
 
     <section class="section" aria-labelledby="pages-title">
@@ -197,17 +368,17 @@ INDEX_BODY = f"""    <h1 class="visually-hidden">월간 미추 — 조국혁신�
       </div>
       <div class="rows">
         <a class="row" href="news.html">
-          <figure class="thumb"><img src="assets/img/card-road-report-wide.jpg" alt="미추홀 도로안전 리포트 No.1 카드뉴스 표지"></figure>
+          <figure class="thumb"><img src="assets/img/news-michu-1.jpg" alt="미추홀구 신청사 건립 주민설명회 장면" loading="lazy"></figure>
           <div class="row-body">
-            <p class="label">이슈 &amp; 뉴스 &middot; 당 소식 &middot; 미추홀 &middot; 안전</p>
-            <h3 class="row-title">조국혁신당 인천시당 소식과 미추홀구 의정&middot;현안</h3>
+            <p class="label">이슈 &amp; 뉴스 &middot; 미추홀구 &middot; 인천시당</p>
+            <h3 class="row-title">신청사 설계안 공개, 구의회는 난임시술비 2억 원 증액</h3>
             <p class="row-go">읽기 &rarr;</p>
           </div>
         </a>
         <a class="row" href="policy.html">
-          <figure class="thumb"><img src="assets/img/card-rights-thumb.jpg" alt="예술인의 창작권 카드뉴스 1장"></figure>
+          <figure class="thumb"><img src="assets/img/news-column-1.jpg" alt="K채널 칼럼 필자 강화영" loading="lazy"></figure>
           <div class="row-body">
-            <p class="label">정책 &amp; 칼럼 &middot; 카드뉴스 &middot; 쇼츠 &middot; 언론기고</p>
+            <p class="label">정책 &amp; 칼럼 &middot; 카드뉴스 &middot; 칼럼 &middot; 화영피셜</p>
             <h3 class="row-title">[K채널] 골목상권이 살아야 지역경제가 산다</h3>
             <p class="row-go">읽기 &rarr;</p>
           </div>
@@ -221,10 +392,10 @@ INDEX_BODY = f"""    <h1 class="visually-hidden">월간 미추 — 조국혁신�
           </div>
         </a>
         <a class="row" href="solidarity.html">
-          <figure class="thumb ph"><div><span>연대</span><small>12월 15일</small></div></figure>
+          <figure class="thumb"><img src="assets/img/solidarity-uribyeol.jpg" alt="여아 공동생활가정 우리별 축복식 장면" loading="lazy"></figure>
           <div class="row-body">
-            <p class="label">연대 &amp; 나눔 &middot; 자립청년 &middot; 가톨릭재단</p>
-            <h3 class="row-title">순수하게 소개하고 후원을 잇는 우리 동네 연대</h3>
+            <p class="label">연대 &amp; 나눔 &middot; 우리별 &middot; 가톨릭아동청소년재단</p>
+            <h3 class="row-title">퇴소하는 아이들을 위한 집, 용현동 ‘우리별’</h3>
             <p class="row-go">읽기 &rarr;</p>
           </div>
         </a>
@@ -245,120 +416,224 @@ INDEX_BODY = f"""    <h1 class="visually-hidden">월간 미추 — 조국혁신�
 # --------------------------------------------------------------------------
 # 이슈 & 뉴스
 # --------------------------------------------------------------------------
+NEWS_CARDS = "\n".join(_news_card(n) for n in NEWS_ITEMS)
+WZ_CARDS = "\n".join(_wz_card(w) for w in WEBZINES)
+
 NEWS_BODY = f"""    <div class="page-head">
       <p class="label">ISSUE &amp; NEWS &middot; 12월호</p>
       <h1>이슈 &amp; 뉴스</h1>
-      <p class="lead">조국혁신당(중앙&middot;인천시당), 미추홀구와 인천의 핵심 소식을 추려 전합니다.</p>
+      <p class="lead">조국혁신당 중앙당의 공식 발표와 미추홀구&middot;인천의 소식을 추려 전합니다. 사진과 제목을 누르면 원문으로 바로 열립니다.</p>
     </div>
 
     <div class="filters" data-filters="#news-scope" role="group" aria-label="소식 분류">
-      <button type="button" data-filter="all" aria-pressed="true">전체 2</button>
-      <button type="button" data-filter="조국혁신당" aria-pressed="false">조국혁신당 1</button>
-      <button type="button" data-filter="미추홀구" aria-pressed="false">미추홀구 1</button>
-      <button type="button" data-filter="인천시·의정" aria-pressed="false">인천시&middot;의정 0</button>
+      <button type="button" data-filter="all" aria-pressed="true">전체 9</button>
+      <button type="button" data-filter="조국혁신당" aria-pressed="false">조국혁신당 3</button>
+      <button type="button" data-filter="미추홀구" aria-pressed="false">미추홀구 4</button>
+      <button type="button" data-filter="인천시·의정" aria-pressed="false">인천시&middot;의정 1</button>
+      <button type="button" data-filter="기고" aria-pressed="false">기고 1</button>
     </div>
 
-    <div id="news-scope">
-      <article class="feature" data-cat="미추홀구">
-        <figure class="feature-photo" data-lightbox>
-          <img src="assets/img/card-road-report-wide.jpg" alt="미추홀 도로안전 리포트 No.1 카드뉴스 표지 — 빙판길 위, 그리고 땅 아래">
-        </figure>
-        <p class="meta"><span class="cat">미추홀구</span> &middot; 지역 현안 &middot; 2026.12.05</p>
-        <h2>미추홀 도로안전 리포트 No.1 &mdash; 빙판길 위, 그리고 땅 아래</h2>
-        <p class="summary">겨울 아침 빙판길과 지반침하, 미추홀구의 대비는 어디까지일까. 확인한 자료를 안전 점검, 정보공개, 대책 마련의 순서로 7장에 정리했습니다.</p>
-        <p class="source">출처: 강화영 가치생각 &middot; <a href="{U_ROAD_CARD}" target="_blank" rel="noopener">카드뉴스 전문 읽기 &rarr;</a> &nbsp;|&nbsp; <a href="{U_ROAD_CARD_BLOG}" target="_blank" rel="noopener">네이버 블로그 &rarr;</a></p>
-      </article>
-
-      <article class="row-item" data-cat="조국혁신당">
-        <figure class="thumb ph"><div><span>공지</span><small>인천시당</small></div></figure>
-        <div>
-          <p class="meta"><span class="cat">조국혁신당</span> &middot; 인천시당 &middot; 2026.12.04</p>
-          <h3>당원이 주인공인 2026 조국혁신당 인천광역시당 송년회 안내</h3>
-          <p class="summary">12월 26일(토) 15시~18시, 조국혁신당 인천광역시당. 등록&middot;교류 한 시간 뒤에 활동 영상과 시당 현황 보고, 당원 문화공연&middot;기부 물품 경매가 이어집니다.</p>
-          <p class="source">출처: 미추홀구지역위원회 공지 &middot; <a href="{U_PARTY_NOTICE}" target="_blank" rel="noopener">원문 보기 &rarr;</a></p>
-        </div>
-      </article>
-
+    <div class="news-grid" id="news-scope">
+{NEWS_CARDS}
       <div class="empty" data-empty hidden>
-        이 분류의 소식은 아직 없습니다. 12월 15일 창간호에서 인천시&middot;의정 소식을 정리해 전합니다.
+        이 분류의 소식은 아직 없습니다. 다음 호에서 더 채웁니다.
       </div>
     </div>
 
-    <p class="notice">12월 15일 창간호 전까지는 확인된 소식만 싣습니다. 12월 한 달 소식은 창간호에서 한 번에 정리합니다.</p>"""
+    <section class="section" aria-labelledby="wz-title">
+      <div class="sec-head">
+        <div>
+          <p class="label">WEBZINE</p>
+          <h2 class="sec-title" id="wz-title">당 웹자보</h2>
+        </div>
+        <a class="more" href="https://rebuildingkoreaparty.kr/media/webzine" target="_blank" rel="noopener">조국혁신당 웹자보 전체 &rarr;</a>
+      </div>
+      <div class="wz-grid">
+{WZ_CARDS}
+      </div>
+      <p class="notice">이미지를 누르면 크게 볼 수 있습니다. 웹자보는 조국혁신당 공식 홈페이지에 올라온 카드입니다.</p>
+    </section>
+
+    <p class="notice">조국혁신당 소식은 중앙당 공식 홈페이지(2026.12.06 확인)에서, 지역 소식은 해당 언론사 보도에서 그대로 옮겼습니다. 카드뉴스와 칼럼 전문은 <a href="policy.html">정책 &amp; 칼럼</a> 지면에 있습니다.</p>"""
 
 # --------------------------------------------------------------------------
 # 정책 & 칼럼
 # --------------------------------------------------------------------------
+ROAD_TEXT = """<p><strong>미추홀 도로안전 리포트 No.1 「빙판길 위, 그리고 땅 아래」</strong><br>미추홀구 도로 안전, 얼마나 대비돼 있을까요?</p>
+        <h3 class="sub">1. 먼저 우리 구를 숫자로 봅니다</h3>
+        <p>미추홀구 주민 418,211명, 평균연령 45.9세. 65세 이상 비율(동별): 문학동 18.8% &middot; 학익동 19.6% &middot; 용현동 21.5% &middot; 숭의동 22.8% &middot; 주안동 23.4% &middot; 관교동 27.0%. 같은 빙판도 누구에게는 불편이고, 누구에게는 골절입니다.</p>
+        <h3 class="sub">2. 땅 아래는 어떨까요?</h3>
+        <p>인천 땅꺼짐 61건(2018~2026.4), 그중 미추홀구 3건. 원인(인천 61건): 하수관 손상 16 &middot; 상수관 손상 8 &middot; 다짐 불량 13 &middot; 굴착공사 부실 2 &middot; 기타 22. 인천 하수관 55.4%는 설치 20년 초과입니다. 건수가 적어도 점검이 필요한 이유입니다.</p>
+        <p>(쉬운 말) 땅꺼짐(싱크홀)은 땅속 빈 공간 때문에 땅이 갑자기 꺼지는 현상입니다.</p>
+        <h3 class="sub">3. 다른 곳은 이미 움직이고 있습니다</h3>
+        <p>인천시: GPR로 도로 229km 탐사(2026.5~11, 구청 요청지 포함). 연수구: AI+GPR 자체 점검 체계 구축 발표(2026.2). 서울 중구: 73개 구간 41.8km 망속 점검, 통학로 포함. 관악구: 도로열선 설치 위치를 지도로 공개.</p>
+        <p>(쉬운 말) GPR(지표투과레이더)은 땅속을 엑스레이처럼 찍어 빈 공간을 찾는 장비입니다.</p>
+        <h3 class="sub">4. 신기술: 땅속을 보는 레이더(GPR)</h3>
+        <p>도로를 파지 않고 땅속을 찍어 빈 공간(공동)을 찾습니다. 지하 약 2m까지는 80~90% 이상 정확도이고, 더 깊은 곳은 한계가 있습니다. 메운 뒤 다시 꺼진 곳이 서울에서 11곳 확인됐습니다. 그래서 이어져야 합니다: 탐사 &rarr; 복구 &rarr; 재점검 &rarr; 공개.</p>
+        <h3 class="sub">5. 그럼 미추홀구는?</h3>
+        <p><strong>확인된 것</strong>: 인천 땅꺼짐 3건(2018~2026.4) &middot; 도로열선 3곳과 자동 염수분사 1곳 설치, 3곳 추가 계획(2024.11 구 발표) &middot; 11/27 경찰과 폭설&middot;결빙 합동훈련.</p>
+        <p><strong>공개 자료에서 확인되지 않은 것</strong>: 열선&middot;염수분사 설치 위치와 가동 기준 &middot; 2025년 이후 추가 설치 현황 &middot; 정기적인 지반(GPR) 점검 계획과 결과 &middot; 인천시 공동탐사에 요청한 구간.</p>
+        <p>&lsquo;확인 안 됨&rsquo;은 &lsquo;안 한다&rsquo;가 아닙니다. 그래서 정보공개를 청구합니다. (정보공개청구: 공공기관 자료를 국민이 공식 요청해 받는 제도)</p>
+        <h3 class="sub">6. 세 가지를 요청합니다</h3>
+        <p>① 점검 계획과 결과를 주민에게 공개 ② 열선&middot;염수분사 위치와 가동 기준을 지도로 공개 ③ 인천시 공동탐사에 통학로&middot;노후 하수관&middot;공사장 주변부터 요청.</p>
+        <h3 class="sub">같이 풀어요</h3>
+        <p>우리 동네에서 겨울에 가장 미끄러운 길은 어디인가요? 댓글로 알려주세요.</p>
+        <p class="srcline">출처: 경인일보 2026.4.15 &middot; 경인매일 2024.11.26 &middot; 뉴스타운 2026.11.27 &middot; 서울시 설명자료 2025 &middot; 서울신문 2026.11.4 &middot; 인천시 4.27 &middot; 아시아경제 2.24 &middot; 연합뉴스 11.12 &middot; 세계일보 4.26(2026) &middot; 행정안전부 주민등록 인구통계 2026.6(법정동 기준) &middot; 확인 2026.12.4</p>"""
+
+RIGHTS_TEXT = """<p><strong>1장 — 예술인 공제사업</strong><br>예술인 공제사업이 출범했습니다. 첫 상품은 예술사업자를 위한 것입니다.</p>
+        <p>예술인 1인 평균 연 소득은 1,055만 원입니다(2023년 한 해 창작활동 소득 기준). 소득이 불규칙한 프리랜서 예술인에게 은행 문턱은 높습니다. 재단 융자를 받은 예술인은 올해 상반기에만 2,596명(232억 원)으로, 지난해 한 해(2,015명&middot;180억 원)를 반년 만에 넘었습니다.</p>
+        <p><strong>2장 — 예술활동증명</strong><br>예술활동증명은 신청부터 심의 종료까지 10~15주 이상 걸립니다(한국예술인복지재단 접수 안내, 2026.11.28 기준). 누적 완료자는 201,544명(2025년 12월 4주 기준)입니다. 신청은 예술인경력정보시스템(kawfartist.kr)에서 합니다.</p>
+        <p><strong>3장 — 2027 인천 예술창작지원</strong><br>접수는 12월 1일 10:00부터 12월 23일 17:59까지, 국가문화예술지원시스템(NCAS) 온라인 접수입니다. 12월 15~18일에는 인천아트플랫폼 A동 1층에 안내 창구가 열립니다.</p>
+        <p class="srcline">카드마다 숫자의 출처와 확인 날짜(2026.11.29 기준)를 표시했습니다.</p>"""
+
+KCHANNEL_PARAS = [
+    "지역경제의 뿌리는 골목상권이다. 동네 골목마다 자리 잡은 작은 가게와 전통시장, 식당과 생활밀착형 점포들은 단순한 영업 공간을 넘어 지역 주민의 일자리이자 삶의 터전이며, 지역경제를 지탱하는 중요한 기반이다.",
+    "그러나 지금 소상공인들이 마주한 현실은 결코 가볍지 않다.",
+    "고물가와 임대료 상승, 인건비 부담, 소비 위축, 온라인 중심의 유통구조 변화까지 여러 어려움이 겹치면서 골목상권의 위기는 갈수록 깊어지고 있다. 매출은 줄어드는데 고정비용은 계속 늘어나고, 하루하루 가게 문을 여는 것조차 부담스러운 상인들이 적지 않다.",
+    "인천 미추홀구의 골목상권 역시 이러한 현실에서 자유롭지 않다. 오랜 시간 지역을 지켜온 전통시장과 동네 상점들이 활력을 잃는다면 이는 개별 상인의 어려움으로 끝나지 않는다. 지역 일자리가 줄어들고 소비가 위축되며, 결국 주민의 생활경제 전반에 영향을 미치게 된다.",
+    "이제는 보여주기식 행사나 일회성 지원을 넘어 소상공인이 실제로 체감할 수 있는 지속 가능한 민생경제 정책이 필요하다.",
+    "첫째, 소상공인의 경영 부담을 실질적으로 줄여야 한다. 임대료와 공공요금, 금융비용 등 고정비용 부담을 완화할 수 있는 지원책을 마련하고, 경영 위기에 놓인 영세 자영업자들이 필요한 정보를 쉽게 얻고 지원받을 수 있도록 행정적 접근성을 높여야 한다.",
+    "둘째, 지역화폐와 전통시장 활성화 정책을 내실화해야 한다. 지역 내 소비가 지역 상권으로 이어지는 선순환 구조를 만들고, 주민들이 가까운 동네 가게를 이용할 수 있도록 실질적인 소비 촉진 방안을 마련해야 한다.",
+    "셋째, 골목상권의 디지털 경쟁력을 높여야 한다. 온라인 홍보와 배달 플랫폼 활용, 디지털 결제 시스템 도입 등에 어려움을 겪는 소상공인에게 맞춤형 교육과 지원을 확대해야 한다. 변화하는 소비환경에 적응할 수 있도록 돕는 것 역시 공공의 중요한 역할이다.",
+    "넷째, 전통시장과 골목상권을 연결하는 지역경제 활성화 전략이 필요하다. 지역 축제와 문화행사, 주민 참여 프로그램을 지역 상권과 연계하고, 일회성 방문에 그치지 않고 지속적인 소비로 이어질 수 있는 기반을 조성해야 한다.",
+    "무엇보다 중요한 것은 정책을 만드는 과정에 소상공인의 목소리가 직접 반영되어야 한다는 점이다. 행정기관이 책상에 앉아 마련한 정책이 아니라 현장에서 상인들이 겪는 어려움을 듣고 함께 해결책을 찾아가는 정책이어야 한다.",
+    "정치는 어려운 사람들의 목소리를 듣는 데서 출발해야 한다. 노동 현장에서 일하는 사람들의 권리와 삶을 지키는 것처럼, 자신의 생계를 걸고 가게를 운영하는 소상공인들의 삶 역시 존중받아야 한다.",
+    "지역경제를 살리는 일은 거창한 구호에서 시작되지 않는다. 동네 가게 한 곳이 문을 닫지 않도록 돕고, 상인 한 사람의 걱정을 덜어주며, 주민들이 다시 골목을 찾게 만드는 작은 변화에서 시작된다.",
+    "조국혁신당 인천광역시당 미추홀구 지역위원회도 지역 소상공인과 주민들의 목소리에 귀 기울이고, 골목상권의 어려움을 지역 현안으로 공론화하며 실질적인 정책 대안을 마련하는 데 힘을 보태야 한다.",
+    "지역경제의 회복은 곧 주민의 삶을 지키는 일이다.",
+    "골목상권이 살아야 일자리가 살아나고, 일자리가 살아야 지역경제가 살아난다. 소상공인이 웃을 수 있는 지역, 주민이 안심하고 살아갈 수 있는 인천 미추홀구를 만들기 위해 이제는 말이 아닌 실천으로 답해야 한다.",
+]
+KCHANNEL_HTML = "\n          ".join(f"<p>{p}</p>" for p in KCHANNEL_PARAS)
+
+
+def _card_btn(group: str, i: int, total: int, img: str, alt: str) -> str:
+    return f"""          <button type="button" data-gallery="{group}" data-src="assets/img/{img}" data-alt="{alt}">
+            <img src="assets/img/{img}" alt="{alt}" loading="lazy" width="720" height="900">
+            <span class="gnum">{i} / {total}</span>
+          </button>"""
+
+
+ROAD_CARDS = "\n".join([
+    _card_btn("road", 1, 7, "card-road-1.jpg", "1/7 빙판길 위, 그리고 땅 아래 — 표지"),
+    _card_btn("road", 2, 7, "card-road-2.jpg", "2/7 먼저 우리 구를 숫자로 봅니다"),
+    _card_btn("road", 3, 7, "card-road-3.jpg", "3/7 땅 아래는 어떨까요?"),
+    _card_btn("road", 4, 7, "card-road-4.jpg", "4/7 다른 곳은 이미 움직이고 있습니다"),
+    _card_btn("road", 5, 7, "card-road-5.jpg", "5/7 신기술: 땅속을 보는 레이더(GPR)"),
+    _card_btn("road", 6, 7, "card-road-6.jpg", "6/7 그럼 미추홀구는?"),
+    _card_btn("road", 7, 7, "card-road-7.jpg", "7/7 세 가지를 요청합니다"),
+])
+RIGHTS_CARDS = "\n".join([
+    _card_btn("rights", 1, 3, "card-rights-1.jpg", "1/3 예술인 공제사업 출범"),
+    _card_btn("rights", 2, 3, "card-rights-2.jpg", "2/3 복지의 출발점, 예술활동증명"),
+    _card_btn("rights", 3, 3, "card-rights-3.jpg", "3/3 2027 인천 예술창작지원"),
+])
+
+NOTES_HTML = "\n".join(
+    f"""        <details class="note">
+          <summary><span class="n">노트 {n['num']}</span><span class="t">{n['title']}</span><span class="d">{n['date']}</span></summary>
+          <div class="note-body">
+            {"".join(f"<p>{p}</p>" for p in n['paras'])}
+            <p class="srcline">화영피셜 &middot; <a href="{n['url']}" target="_blank" rel="noopener">네이버 블로그 원문</a></p>
+          </div>
+        </details>"""
+    for n in sorted(NOTES, key=lambda x: -x["num"])
+)
+
 POLICY_BODY = f"""    <div class="page-head">
       <p class="label">POLICY &amp; COLUMN &middot; 12월호</p>
       <h1>정책 &amp; 칼럼</h1>
-      <p class="lead">정책&middot;의견&middot;칼럼을 카드뉴스와 50초 쇼츠, 언론 기고로 전합니다.</p>
+      <p class="lead">카드뉴스와 칼럼, 화영피셜을 매거진 안에서 그대로 폅니다. 카드를 누르면 장마다 크게 보고 넘겨 볼 수 있고, 글은 접힌 제목을 눌러 전문을 읽습니다.</p>
     </div>
 
-    <div class="filters" data-filters="#policy-scope" role="group" aria-label="지면 분류">
-      <button type="button" data-filter="all" aria-pressed="true">전체 5</button>
-      <button type="button" data-filter="예술문화" aria-pressed="false">예술문화 2</button>
-      <button type="button" data-filter="안전" aria-pressed="false">안전 2</button>
-      <button type="button" data-filter="현안" aria-pressed="false">현안 1</button>
-    </div>
+    <nav class="jump" aria-label="이 지면의 갈래">
+      <a href="#cards">카드뉴스</a>
+      <a href="#columns">칼럼 &middot; 기고</a>
+      <a href="#notes">화영피셜</a>
+      <a href="#videos">영상</a>
+    </nav>
 
-    <div id="policy-scope">
-      <article class="feature" data-cat="현안">
-        <p class="meta"><span class="cat">언론 기고</span> &middot; K채널 &middot; 2026.12.05</p>
-        <h2>[칼럼] 골목상권이 살아야 지역경제가 산다</h2>
-        <p class="sub">소상공인의 한숨을 외면하는 민생정책은 성공할 수 없다</p>
-        <p class="summary">고물가와 임대료&middot;인건비 부담, 소비 위축까지 겹친 골목상권의 현실을 짚고, 소상공인이 체감할 수 있는 네 가지 민생경제 정책을 제안했습니다.</p>
-        <p class="source">출처: K채널 (문상수 기자) &middot; <a href="{U_KCHANNEL}" target="_blank" rel="noopener">기고 전문 읽기 &rarr;</a></p>
-      </article>
-
-      <div class="card-grid">
-        <article class="card" data-cat="예술문화">
-          <a href="{U_RIGHTS_CARD}" target="_blank" rel="noopener">
-            <figure class="thumb" data-lightbox><img src="assets/img/card-rights.jpg" alt="예술인의 창작권 카드뉴스 1장 — 예술인 공제사업"></figure>
-            <p class="meta">카드뉴스 &middot; 예술문화 &middot; 2026.12.01</p>
-            <h3>[창작권 3/3] 예술인의 창작권 &mdash; 예술인 공제사업&middot;활동증명&middot;인천 창작지원</h3>
-            <p class="desc">평균 연 소득 1,055만 원(2023년 기준)이라는 개인 예술인의 현실에서 출발해 예술인 공제사업, 활동증명 대기, 인천 창작지원까지 세 장에 담았습니다.</p>
-            <p class="go">네이버 블로그에서 보기 &rarr;</p>
-          </a>
-        </article>
-
-        <article class="card" data-cat="안전">
-          <a href="{U_ROAD_CARD}" target="_blank" rel="noopener">
-            <figure class="thumb" data-lightbox><img src="assets/img/card-road-report.jpg" alt="미추홀 도로안전 리포트 No.1 카드뉴스 표지"></figure>
-            <p class="meta">카드뉴스 &middot; 안전 &middot; 2026.12.05</p>
-            <h3>미추홀 도로안전 리포트 No.1 &mdash; 빙판길 위, 그리고 땅 아래</h3>
-            <p class="desc">겨울철 빙판길과 지반침하, 확인한 자료를 7장 카드뉴스로 정리했습니다.</p>
-            <p class="go">홈페이지에서 보기 &rarr;</p>
-          </a>
-        </article>
+    <article class="story" id="cards">
+      <p class="label">CARD NEWS &middot; 안전 &middot; 7장</p>
+      <h2 class="story-title">미추홀 도로안전 리포트 No.1 &mdash; 빙판길 위, 그리고 땅 아래</h2>
+      <p class="story-dek">겨울 아침 빙판길과 지반침하. 미추홀구가 어디까지 대비했는지, 확인된 자료와 공개 자료에서 확인되지 않은 것을 나눠 7장에 담았습니다.</p>
+      <div class="card-gallery" data-cards="road">
+{ROAD_CARDS}
       </div>
+      <p class="gallery-hint">카드를 누르면 크게 보기 &middot; 좌우로 넘겨 7장을 이어서 볼 수 있습니다.</p>
+      <details class="story-text">
+        <summary>카드에 담은 글 전문 보기</summary>
+        <div class="article-body">
+        {ROAD_TEXT}
+        </div>
+      </details>
+      <p class="source">출처: 강화영 가치생각 &middot; <a href="{U_ROAD_CARD}" target="_blank" rel="noopener">홈페이지 원문</a> &nbsp;|&nbsp; <a href="{U_ROAD_CARD_BLOG}" target="_blank" rel="noopener">네이버 블로그</a></p>
+    </article>
 
+    <article class="story">
+      <p class="label">CARD NEWS &middot; 예술문화 &middot; 3장</p>
+      <h2 class="story-title">예술인의 창작권 &mdash; 예술인 공제사업&middot;활동증명&middot;인천 창작지원</h2>
+      <p class="story-dek">평균 연 소득 1,055만 원(2023년 기준)이라는 개인 예술인의 현실에서 출발해 예술인 공제사업, 활동증명 대기, 인천 창작지원까지 세 장에 담았습니다.</p>
+      <div class="card-gallery" data-cards="rights">
+{RIGHTS_CARDS}
+      </div>
+      <p class="gallery-hint">카드를 누르면 크게 보기 &middot; 좌우로 넘겨 3장을 이어서 볼 수 있습니다.</p>
+      <details class="story-text">
+        <summary>카드에 담은 글 전문 보기</summary>
+        <div class="article-body">
+        {RIGHTS_TEXT}
+        </div>
+      </details>
+      <p class="source">출처: 강화영 가치생각 &middot; <a href="{U_RIGHTS_CARD}" target="_blank" rel="noopener">네이버 블로그 원문</a></p>
+    </article>
+
+    <article class="story" id="columns">
+      <p class="label">COLUMN &middot; 언론 기고</p>
+      <h2 class="story-title">[칼럼] 골목상권이 살아야 지역경제가 산다</h2>
+      <p class="story-dek">소상공인의 한숨을 외면하는 민생정책은 성공할 수 없다</p>
+      <p class="byline">K채널 &middot; 문상수 기자 &middot; 2026.12.05 &middot; 조국혁신당 인천광역시당 미추홀구 지역위원장 강화영</p>
+      <details class="story-text column" open>
+        <summary>칼럼 전문 읽기</summary>
+        <div class="article-body">
+          {KCHANNEL_HTML}
+          <p class="sign">2026년 12월 5일 &middot; 조국혁신당 인천광역시당 미추홀구 지역위원장 강화영</p>
+        </div>
+      </details>
+      <p class="source">출처: <a href="{U_KCHANNEL}" target="_blank" rel="noopener">K채널 기사 원문 &rarr;</a></p>
+    </article>
+
+    <article class="story" id="notes">
+      <p class="label">화영피셜 &middot; 노트 20편</p>
+      <h2 class="story-title">현장에서 쓴 노트, 2026년 4월에서 5월</h2>
+      <p class="story-dek">네이버 블로그 화영피셜에 올린 노트 20편을 매거진으로 옮겼습니다. 제목을 누르면 본문 전체가 펼쳐집니다.</p>
+      <div class="note-list">
+{NOTES_HTML}
+      </div>
+    </article>
+
+    <article class="story" id="videos">
+      <p class="label">SHORTS</p>
+      <h2 class="story-title">50초 쇼츠</h2>
       <div class="video-rows">
-        <a class="video-row" href="{U_RIGHTS_SHORTS}" target="_blank" rel="noopener" data-cat="예술문화">
-          <figure class="thumb"><img src="assets/img/shorts-rights.jpg" alt="예술인의 창작권 쇼츠 썸네일"></figure>
-          <div>
-            <p class="meta">쇼츠 &middot; 예술문화 &middot; 2026.12.01</p>
-            <h3>[영상] 예술인의 창작권 &mdash; 50초 쇼츠</h3>
-            <p class="go">유튜브에서 보기 &rarr;</p>
-          </div>
-        </a>
-
         <a class="video-row" href="{U_ROAD_SHORTS}" target="_blank" rel="noopener" data-cat="안전">
-          <figure class="thumb"><img src="assets/img/shorts-road.jpg" alt="미추홀 도로안전 리포트 쇼츠 썸네일"></figure>
+          <figure class="thumb"><img src="assets/img/shorts-road.jpg" alt="미추홀 도로안전 리포트 쇼츠 썸네일" loading="lazy"></figure>
           <div>
             <p class="meta">쇼츠 &middot; 안전 &middot; 2026.12.05</p>
             <h3>[영상] 미추홀 도로안전 리포트 No.1 &mdash; 겨울 아침 빙판길, 그리고 발밑의 땅</h3>
             <p class="go">유튜브에서 보기 &rarr;</p>
           </div>
         </a>
+        <a class="video-row" href="{U_RIGHTS_SHORTS}" target="_blank" rel="noopener" data-cat="예술문화">
+          <figure class="thumb"><img src="assets/img/shorts-rights.jpg" alt="예술인의 창작권 쇼츠 썸네일" loading="lazy"></figure>
+          <div>
+            <p class="meta">쇼츠 &middot; 예술문화 &middot; 2026.12.01</p>
+            <h3>[영상] 예술인의 창작권 &mdash; 50초 쇼츠</h3>
+            <p class="go">유튜브에서 보기 &rarr;</p>
+          </div>
+        </a>
       </div>
+    </article>
 
-      <div class="empty" data-empty hidden>
-        이 분류의 지면은 아직 없습니다. 12월 15일 창간호에서 채웁니다.
-      </div>
-    </div>
-
-    <p class="notice">카드뉴스와 쇼츠는 원문(홈페이지&middot;블로그&middot;유튜브)으로 연결됩니다. 이 지면에는 확인된 자료만 싣습니다.</p>"""
+    <p class="notice">카드뉴스와 칼럼, 노트는 원문(홈페이지&middot;블로그&middot;K채널)에 실린 그대로 옮겼습니다. 숫자와 출처는 각 글에 적힌 확인 날짜를 따릅니다.</p>"""
 
 # --------------------------------------------------------------------------
 # 역사 연재
@@ -391,42 +666,85 @@ HISTORY_BODY = """    <div class="page-head">
     </div>"""
 
 # --------------------------------------------------------------------------
-# 연대 & 나눔
+# 연대 & 나눔 — 우리별
 # --------------------------------------------------------------------------
-SOLIDARITY_BODY = """    <div class="page-head">
+SOLIDARITY_BODY = f"""    <div class="page-head">
       <p class="label">SOLIDARITY &amp; SHARING</p>
       <h1>연대 &amp; 나눔</h1>
-      <p class="lead">혼자서는 서기 어려운 사람 곁에 서는 일. 자립청년, 보편복지, 그리고 순수 후원의 길을 이 지면에서 소개합니다.</p>
+      <p class="lead">혼자서는 서기 어려운 사람 곁에 서는 일. 이달에는 바로 우리 골목에서 문을 연 아이들의 집을 소개합니다.</p>
     </div>
 
-    <div class="info-grid">
-      <a class="info-card" href="voice.html">
-        <p class="label">YOUTH</p>
-        <h3>자립청년</h3>
-        <p>보호가 끝난 뒤 홀로 첫 삶을 시작하는 청년들. 지역에서 무엇을 함께할 수 있을지 살펴보고, 필요한 연결을 찾아봅니다.</p>
-        <span class="soon">12월 15일 창간호에서 소개</span>
-      </a>
-      <a class="info-card" href="voice.html">
-        <p class="label">WELFARE</p>
-        <h3>보편복지</h3>
-        <p>저소득층 지원에만 머물지 않고, 중간층이 겪는 역차별을 줄이는 보편복지의 관점으로 지역 현안을 다시 봅니다.</p>
-        <span class="soon">12월 15일 창간호에서 소개</span>
-      </a>
-      <a class="info-card" href="voice.html">
-        <p class="label">SHARING</p>
-        <h3>가톨릭재단 순수 후원 연계</h3>
-        <p>가톨릭재단을 통한 순수 후원의 구조와 전달 과정을 확인해 소개합니다. 후원이 어디로 어떻게 가는지 밝히는 일을 먼저 봅니다.</p>
-        <span class="soon">12월 15일 창간호에서 소개</span>
-      </a>
-      <a class="info-card" href="activities.html">
-        <p class="label">TOGETHER</p>
-        <h3>함께하는 자리</h3>
-        <p>12월 26일 인천광역시당 송년회처럼 당원과 주민이 한자리에 모이는 자리를 이 지면에서 함께 안내합니다.</p>
-        <span class="soon">우리의 활동 보기 &rarr;</span>
-      </a>
-    </div>
+    <article class="story lead-story">
+      <p class="label">이달의 연대 &middot; 인천 미추홀구 용현동</p>
+      <h2 class="story-title">퇴소하는 아이들을 위한 집, ‘우리별’</h2>
+      <p class="story-dek">가톨릭아동청소년재단이 해성보육원 곁에 연 여아 공동생활가정. 학령기가 되면 보육원을 떠나야 하는 아이들이 관계를 끊지 않고 자랄 수 있도록 만든 집입니다.</p>
+      <figure class="story-photo">
+        <img src="assets/img/solidarity-uribyeol.jpg" alt="여아 공동생활가정 우리별 축복식에서 김현수 신부와 사제단이 성수를 뿌리며 축복하고 있다" loading="lazy" width="1000" height="667">
+        <figcaption>2026년 11월 12일, 인천 미추홀구 인하로91번길 26에서 열린 ‘우리별’ 축복식. &copy; 가톨릭아동청소년재단 제공</figcaption>
+      </figure>
 
-    <p class="notice">이번 호는 코너 소개 시안입니다. 후원 계좌&middot;금액&middot;단체 협약 내용은 확인된 뒤에만 싣습니다.</p>"""
+      <div class="article-body">
+        <h3 class="sub">왜 필요한 집인가</h3>
+        <p>해성보육원은 1894년 인천에서 시작한 영유아 보육시설입니다. 지금도 용현동 인하로91번길 15에서 아이들을 키웁니다. 다만 영유아 시설에 머물 수 있는 기간은 정해져 있습니다. 학령기가 되면 학령기 아동시설로 옮겨야 하고, 이 전원은 아이의 형편과 관계없이 행정적으로 이뤄집니다.</p>
+        <p>가톨릭아동청소년재단은 이 과정에서 생기는 문제를 직접 확인했습니다. 옮겨 간 시설에서 학대를 겪은 아동, 반복된 전원으로 정서&middot;심리적 외상을 입은 아동이 있었습니다. 생애 초기 양육자였던 수녀들과 갑작스럽게 헤어지는 일이 아이에게 남기는 상처도 컸습니다. 재단은 2026년 1월 이 문제를 공개하며 아동공동생활가정(그룹홈) 두 곳을 만들겠다고 밝혔고, 그중 여아 그룹홈이 ‘우리별’입니다.</p>
+
+        <h3 class="sub">지금의 모습</h3>
+        <p>우리별은 2026년 11월 12일 인천 미추홀구 인하로91번길 26에서 축복식을 열고 문을 열었습니다. 해성보육원과 같은 골목, 걸어서 닿는 거리입니다. 보호가 필요한 여아 7명이 가정형 환경에서 생활하고, 시설장과 생활지도원 등 종사자 4명이 24시간 아이들을 돌봅니다. 아이들은 11월 말부터 차례로 입소했습니다.</p>
+        <p>종사자들은 ‘시설처럼 보이지 않는 집’을 목표로 생활환경을 꾸몄습니다. 운영은 인천교구 재단법인 가톨릭아동청소년재단이 맡고, 이사장은 김현수 신부, 우리별 원장은 김재우 신부입니다.</p>
+
+        <h3 class="sub">남은 일</h3>
+        <p>재단은 초기 시설 조성과 운영에 필요한 재원을 자체적으로 마련해 사업을 시작했습니다. 앞으로 지자체와 협력해 운영비를 확보하는 것이 과제로 남아 있습니다. 김재우 원장은 “집을 마련하는 것보다 더 어려운 일은 그 안을 사랑으로 채우고, 그 사랑이 오랫동안 지속될 수 있도록 하는 일”이라며 의식주뿐 아니라 교육, 상담, 의료, 문화체험, 정서지원까지 아이들의 성장에 필요한 자원이 계속 필요하다고 말했습니다.</p>
+      </div>
+
+      <div class="donate">
+        <h3>후원과 문의</h3>
+        <dl>
+          <dt>후원 문의</dt><dd>우리별 032-233-1318</dd>
+          <dt>재단 후원</dt><dd>032-766-7942 &middot; 010-6499-1318 (전화&middot;문자)</dd>
+          <dt>후원 계좌</dt><dd>신한은행 100-024-226501 (재)가톨릭아동청소년재단</dd>
+          <dt>재단 주소</dt><dd>인천 제물포구 박문로 1 (송림동) 가톨릭청소년센터 4층 &middot; 대표전화 032-766-1318</dd>
+        </dl>
+        <p class="donate-note">계좌는 가톨릭신문 2026년 1월 28일 보도에서 확인한 것입니다. 정기후원&middot;카드후원&middot;물품후원은 재단 후원 안내에서 신청할 수 있고, 입금 전 재단 후원 담당자에게 한 번 더 확인하실 수 있습니다.</p>
+        <div class="event-links">
+          <a href="{U_YISM_GUIDE}" target="_blank" rel="noopener">가톨릭아동청소년재단 후원 안내 &rarr;</a>
+          <a href="{U_YISM}" target="_blank" rel="noopener">재단 홈페이지 &rarr;</a>
+          <a href="{U_URIBYEOL}" target="_blank" rel="noopener">우리별 축복 보도 &rarr;</a>
+        </div>
+      </div>
+
+      <p class="source">출처: 가톨릭신문 2026.11.13 &middot; 가톨릭신문 2026.1.28 &middot; 가톨릭아동청소년재단 공식 안내(2026.12.06 확인) &middot; 사진 가톨릭아동청소년재단 제공</p>
+    </article>
+
+    <section class="section" aria-labelledby="values-title">
+      <div class="sec-head">
+        <div>
+          <p class="label">OUR VALUES</p>
+          <h2 class="sec-title" id="values-title">이 지면이 향하는 곳</h2>
+        </div>
+      </div>
+      <div class="info-grid">
+        <a class="info-card" href="policy.html">
+          <p class="label">YOUTH</p>
+          <h3>자립청년</h3>
+          <p>보호가 끝난 뒤 홀로 첫 삶을 시작하는 청년들. 지역에서 무엇을 함께할 수 있을지 살펴보고, 필요한 연결을 찾아봅니다.</p>
+          <span class="soon">정책 &amp; 칼럼 보기 &rarr;</span>
+        </a>
+        <a class="info-card" href="policy.html">
+          <p class="label">WELFARE</p>
+          <h3>보편복지</h3>
+          <p>저소득층 지원에만 머물지 않고, 중간층이 겪는 역차별을 줄이는 보편복지의 관점으로 지역 현안을 다시 봅니다.</p>
+          <span class="soon">정책 &amp; 칼럼 보기 &rarr;</span>
+        </a>
+        <a class="info-card" href="activities.html">
+          <p class="label">TOGETHER</p>
+          <h3>함께하는 자리</h3>
+          <p>12월 26일 인천광역시당 송년회처럼 당원과 주민이 한자리에 모이는 자리를 함께 안내합니다.</p>
+          <span class="soon">우리의 활동 보기 &rarr;</span>
+        </a>
+      </div>
+    </section>
+
+    <p class="notice">이 지면은 확인된 자료만 싣습니다. 후원 계좌&middot;금액&middot;단체 협약 내용은 공식 출처에서 확인된 것만 적고, 확인되지 않은 항목은 공식 안내로 연결합니다.</p>"""
 
 # --------------------------------------------------------------------------
 # 우리의 활동
@@ -434,7 +752,7 @@ SOLIDARITY_BODY = """    <div class="page-head">
 ACTIVITIES_BODY = f"""    <div class="page-head">
       <p class="label">OUR ACTIVITIES &middot; 12월호</p>
       <h1>우리의 활동</h1>
-      <p class="lead">당원 활동사진과 현장 기록, 다음 모임 공지를 모았습니다.</p>
+      <p class="lead">당원 활동사진과 다음 모임 공지를 모았습니다. 카드뉴스와 칼럼은 정책 &amp; 칼럼 지면에서 봅니다.</p>
     </div>
 
     <section class="section" aria-labelledby="act-photos">
@@ -448,26 +766,18 @@ ACTIVITIES_BODY = f"""    <div class="page-head">
         <figure class="ph ratio-43"><div><span>당원 활동사진 ①</span><small>12월 15일 창간호</small></div></figure>
         <figure class="ph ratio-43"><div><span>당원 활동사진 ②</span><small>12월 15일 창간호</small></div></figure>
       </div>
-      <p class="act-note">12월 15일 창간호에서 당원 활동사진을 처음 공개합니다. 그날의 사진을 보내주시면 바로 올립니다.</p>
+      <p class="act-note">12월 15일 창간호에서 당원 활동사진을 처음 공개합니다.</p>
     </section>
 
-    <section class="section" aria-labelledby="act-logs">
-      <div class="sec-head">
-        <div>
-          <p class="label">FIELD NOTE</p>
-          <h2 class="sec-title" id="act-logs">현장 기록</h2>
+    <section class="section" aria-label="카드뉴스 안내">
+      <a class="row" href="policy.html">
+        <figure class="thumb"><img src="assets/img/card-road-report-wide.jpg" alt="미추홀 도로안전 리포트 No.1 카드뉴스 표지" loading="lazy"></figure>
+        <div class="row-body">
+          <p class="label">CARD NEWS &middot; 칼럼 &middot; 화영피셜</p>
+          <h3 class="row-title">카드뉴스와 칼럼은 ‘정책 &amp; 칼럼’에 모았습니다</h3>
+          <p class="row-go">정책 &amp; 칼럼으로 &rarr;</p>
         </div>
-      </div>
-      <div class="rows">
-        <a class="row" href="{U_ROAD_CARD}" target="_blank" rel="noopener">
-          <figure class="thumb"><img src="assets/img/card-road-report-wide.jpg" alt="미추홀 도로안전 리포트 No.1 카드뉴스 표지"></figure>
-          <div class="row-body">
-            <p class="label">지역 현안 기록 &middot; 2026.12.05</p>
-            <h3 class="row-title">미추홀 도로안전 리포트 No.1 &mdash; 빙판길 위, 그리고 땅 아래</h3>
-            <p class="row-go">기록 보기 &rarr;</p>
-          </div>
-        </a>
-      </div>
+      </a>
     </section>
 
     <section class="section" aria-labelledby="next-meeting">
@@ -515,7 +825,6 @@ GALLERY_BODY = """    <div class="page-head">
       <figure class="ph ratio-43 gallery-feature">
         <div><span>이달의 사진</span><small>12월 15일 창간호</small></div>
       </figure>
-      <p class="gallery-feature caption">이달의 사진은 12월 15일 창간호에서 처음 공개합니다.</p>
     </section>
 
     <section class="section" aria-labelledby="one-line">
@@ -526,9 +835,9 @@ GALLERY_BODY = """    <div class="page-head">
         </div>
       </div>
       <div class="pending-box">
-        <p class="label">준비 중</p>
+        <p class="label">12월 15일</p>
         <h2>사진 한 장에 생각 한 줄</h2>
-        <p>12월 15일 창간호부터 이 자리에 쌓입니다. 한 줄 생각은 발행인이 쓴 문장 그대로 싣고, 다듬지 않습니다.</p>
+        <p>12월 15일 창간호부터 사진 한 장에 생각 한 줄을 함께 싣습니다.</p>
       </div>
     </section>
 
@@ -544,7 +853,6 @@ GALLERY_BODY = """    <div class="page-head">
         <figure class="ph ratio-43"><div><span>02</span></div></figure>
         <figure class="ph ratio-43"><div><span>03</span></div></figure>
       </div>
-      <p class="act-note">사진을 보내주시면 그날 바로 올립니다. 사진을 누르면 크게 볼 수 있습니다.</p>
     </section>"""
 
 # --------------------------------------------------------------------------
@@ -570,12 +878,13 @@ VOICE_BODY = f"""    <div class="page-head">
           <p>당원끼리 크고 작은 소식과 의견을 나누는 오픈채팅방입니다. 가볍게 인사만 남기셔도 좋습니다.</p>
           <span class="soon">오픈채팅 입장 &rarr;</span>
         </a>
-        <div class="info-card">
+        <a class="info-card" href="https://naver.me/x3cpc7hN" target="_blank" rel="noopener">
           <p class="label">FORM</p>
           <h3>제보&middot;민원&middot;제안 전용 창구</h3>
-          <p>이름과 연락처 없이도 보낼 수 있는 제보&middot;민원&middot;제안 접수 창구를 12월 15일 창간호에서 안내합니다.</p>
-          <span class="soon">12월 15일 안내 예정</span>
-        </div>
+          <p>지역에 관한 의견, 아이디어, 고충을 이름과 연락처&middot;의견으로 남기면 지역위원회가 확인해 답변합니다.</p>
+          <p class="form-privacy">수집 항목: 이름&middot;연락처 &middot; 수집 목적: 지역위원회 운영 &middot; 보유 기간: 지역위원회 운영기간 내</p>
+          <span class="soon">네이버 폼으로 남기기 &rarr;</span>
+        </a>
       </div>
     </section>
 
