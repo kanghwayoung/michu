@@ -162,7 +162,7 @@ def page(filename: str, title: str, desc: str, body: str, active: str) -> None:
 """월간 미추 지면 본문 — 2026-12-06 개편분.
 
 news: 조국혁신당 공식 웹자보·보도자료, 미추홀구·인천 보도(2026.12.01~12.06 확인)
-policy: 카드뉴스 7장·3장 갤러리 + 칼럼·화영피셜 전문
+policy: 카드뉴스 7장·3장 갤러리 + 칼럼·현장 노트 전문
 solidarity: 가톨릭아동청소년재단 '우리별' (가톨릭신문·재단 공식 안내 확인)
 """
 
@@ -379,8 +379,8 @@ INDEX_BODY = f"""    <h1 class="visually-hidden">월간 미추 — 조국혁신�
         <a class="row" href="policy.html">
           <figure class="thumb"><img src="assets/img/card-road-1.jpg" alt="미추홀 도로안전 리포트 카드뉴스 1장" loading="lazy"></figure>
           <div class="row-body">
-            <p class="label">정책 &amp; 칼럼 &middot; 카드뉴스 &middot; 화영피셜</p>
-            <h3 class="row-title">빙판길 위, 그리고 땅 아래 &mdash; 카드 7장과 화영피셜 20편</h3>
+            <p class="label">정책 &amp; 칼럼 &middot; 카드뉴스 &middot; 현장 노트</p>
+            <h3 class="row-title">빙판길 위, 그리고 땅 아래 &mdash; 카드 7장과 현장 노트 20편</h3>
             <p class="row-go">읽기 &rarr;</p>
           </div>
         </a>
@@ -455,7 +455,7 @@ NEWS_BODY = f"""    <div class="page-head">
       <p class="notice">이미지를 누르면 크게 볼 수 있습니다. 웹자보는 조국혁신당 공식 홈페이지에 올라온 카드입니다.</p>
     </section>
 
-    <p class="notice">조국혁신당 소식은 중앙당 공식 홈페이지(2026.12.06 확인)에서, 지역 소식은 해당 언론사 보도에서 그대로 옮겼습니다. 카드뉴스와 화영피셜 전문은 <a href="policy.html">정책 &amp; 칼럼</a> 지면에, 언론 기고는 이 지면의 링크 카드로 실었습니다.</p>"""
+    <p class="notice">조국혁신당 소식은 중앙당 공식 홈페이지(2026.12.06 확인)에서, 지역 소식은 해당 언론사 보도에서 그대로 옮겼습니다. 카드뉴스와 현장 노트 전문은 <a href="policy.html">정책 &amp; 칼럼</a> 지면에, 언론 기고는 이 지면의 링크 카드로 실었습니다.</p>"""
 
 # --------------------------------------------------------------------------
 # 정책 & 칼럼
@@ -519,7 +519,7 @@ NOTES_HTML = "\n".join(
           <summary><span class="n">노트 {n['num']}</span><span class="t">{n['title']}</span><span class="d">{n['date']}</span></summary>
           <div class="note-body">
             {"".join(_para_html(p) for p in n['paras'])}
-            <p class="srcline">화영피셜 &middot; <a href="{n['url']}" target="_blank" rel="noopener">네이버 블로그 원문</a></p>
+            <p class="srcline">현장 노트 &middot; <a href="{n['url']}" target="_blank" rel="noopener">네이버 블로그 원문</a></p>
           </div>
         </details>"""
     for n in sorted(NOTES, key=lambda x: -x["num"])
@@ -528,13 +528,13 @@ NOTES_HTML = "\n".join(
 POLICY_BODY = f"""    <div class="page-head">
       <p class="label">POLICY &amp; COLUMN &middot; 12월호</p>
       <h1>정책 &amp; 칼럼</h1>
-      <p class="lead">카드뉴스와 화영피셜 노트를 매거진 안에서 그대로 폅니다. 카드를 누르면 장마다 크게 보고 넘겨 볼 수 있고, 글은 접힌 제목을 눌러 전문을 읽습니다.</p>
+      <p class="lead">카드뉴스와 현장 노트를 매거진 안에서 그대로 폅니다. 카드를 누르면 장마다 크게 보고 넘겨 볼 수 있고, 글은 접힌 제목을 눌러 전문을 읽습니다.</p>
     </div>
 
     <nav class="jump" aria-label="이 지면의 갈래">
       <a href="#cards">카드뉴스</a>
       <a href="#columns">언론 기고</a>
-      <a href="#notes">화영피셜</a>
+      <a href="#notes">현장 노트</a>
       <a href="#videos">영상</a>
     </nav>
 
@@ -588,9 +588,9 @@ POLICY_BODY = f"""    <div class="page-head">
     </article>
 
     <article class="story" id="notes">
-      <p class="label">화영피셜 &middot; 노트 20편</p>
+      <p class="label">현장 노트 &middot; 20편</p>
       <h2 class="story-title">현장에서 쓴 노트, 2026년 4월에서 5월</h2>
-      <p class="story-dek">네이버 블로그 화영피셜에 올린 노트 20편을 매거진으로 옮겼습니다. 제목을 누르면 본문 전체가 펼쳐집니다.</p>
+      <p class="story-dek">네이버 블로그에 올린 현장 노트 20편을 매거진으로 옮겼습니다. 제목을 누르면 본문 전체가 펼쳐집니다.</p>
       <div class="note-list">
 {NOTES_HTML}
       </div>
@@ -792,7 +792,7 @@ ACTIVITIES_BODY = f"""    <div class="page-head">
       <a class="row" href="policy.html">
         <figure class="thumb"><img src="assets/img/card-road-report-wide.jpg" alt="미추홀 도로안전 리포트 No.1 카드뉴스 표지" loading="lazy"></figure>
         <div class="row-body">
-          <p class="label">CARD NEWS &middot; 칼럼 &middot; 화영피셜</p>
+          <p class="label">CARD NEWS &middot; 칼럼 &middot; 현장 노트</p>
           <h3 class="row-title">카드뉴스와 칼럼은 ‘정책 &amp; 칼럼’에 모았습니다</h3>
           <p class="row-go">정책 &amp; 칼럼으로 &rarr;</p>
         </div>
@@ -960,7 +960,7 @@ def main() -> None:
          "조국혁신당(중앙·인천시당), 미추홀구와 인천의 핵심 소식을 추려 전합니다.",
          NEWS_BODY, "news.html")
     page("policy.html", "정책 & 칼럼 — 월간 미추",
-         "카드뉴스와 칼럼, 화영피셜을 매거진 안에서 읽습니다.",
+         "카드뉴스와 칼럼, 현장 노트를 매거진 안에서 읽습니다.",
          POLICY_BODY, "policy.html")
     page("history.html", "역사 연재 — 월간 미추",
          "1019 여순사건 심층 연재. 확인된 자료로 다시 읽는 기록.",
