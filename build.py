@@ -106,8 +106,8 @@ def page(filename: str, title: str, desc: str, body: str, active: str) -> None:
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/css/style.css">
 
 <!-- ▼ 방문 통계 자리 — 아래 스크립트는 주석이라 지금은 동작하지 않습니다.
@@ -162,7 +162,7 @@ INDEX_BODY = f"""    <h1 class="visually-hidden">월간 미추 — 조국혁신�
       </figure>
       <div class="cover-text">
         <p class="label">COVER STORY &middot; 이달의 사진</p>
-        <p class="cover-quote">12월 15일 창간호에서, 대표님이 담은 미추홀의 한 장면과 짧은 생각을 처음 싣습니다.</p>
+        <p class="cover-quote">12월 15일 창간호에서, 발행인이 담은 미추홀의 한 장면과 짧은 생각을 처음 싣습니다.</p>
         <p class="cover-note">직접 찍은 사진과 그날의 한 줄 생각이 포토 갤러리에 차곡차곡 쌓입니다.</p>
         <a class="cover-link" href="gallery.html">포토 갤러리 &rarr;</a>
       </div>
@@ -196,7 +196,7 @@ INDEX_BODY = f"""    <h1 class="visually-hidden">월간 미추 — 조국혁신�
       </div>
       <div class="rows">
         <a class="row" href="news.html">
-          <figure class="thumb"><img src="assets/img/card-road-report.jpg" alt="미추홀 도로안전 리포트 No.1 카드뉴스 표지"></figure>
+          <figure class="thumb"><img src="assets/img/card-road-report-wide.jpg" alt="미추홀 도로안전 리포트 No.1 카드뉴스 표지"></figure>
           <div class="row-body">
             <p class="label">이슈 &amp; 뉴스 &middot; 당 소식 &middot; 미추홀 &middot; 안전</p>
             <h3 class="row-title">조국혁신당 인천시당 소식과 미추홀구 의정&middot;현안</h3>
@@ -204,7 +204,7 @@ INDEX_BODY = f"""    <h1 class="visually-hidden">월간 미추 — 조국혁신�
           </div>
         </a>
         <a class="row" href="policy.html">
-          <figure class="thumb"><img src="assets/img/card-rights.jpg" alt="예술인의 창작권 카드뉴스 1장"></figure>
+          <figure class="thumb"><img src="assets/img/card-rights-thumb.jpg" alt="예술인의 창작권 카드뉴스 1장"></figure>
           <div class="row-body">
             <p class="label">정책 &amp; 칼럼 &middot; 카드뉴스 &middot; 쇼츠 &middot; 언론기고</p>
             <h3 class="row-title">[K채널] 골목상권이 살아야 지역경제가 산다</h3>
@@ -220,7 +220,7 @@ INDEX_BODY = f"""    <h1 class="visually-hidden">월간 미추 — 조국혁신�
           </div>
         </a>
         <a class="row" href="solidarity.html">
-          <figure class="thumb ph"><div><span>연대</span><small>창간호</small></div></figure>
+          <figure class="thumb ph"><div><span>연대</span><small>12월 15일</small></div></figure>
           <div class="row-body">
             <p class="label">연대 &amp; 나눔 &middot; 자립청년 &middot; 가톨릭재단</p>
             <h3 class="row-title">순수하게 소개하고 후원을 잇는 우리 동네 연대</h3>
@@ -260,7 +260,7 @@ NEWS_BODY = f"""    <div class="page-head">
     <div id="news-scope">
       <article class="feature" data-cat="미추홀구">
         <figure class="feature-photo" data-lightbox>
-          <img src="assets/img/card-road-report.jpg" alt="미추홀 도로안전 리포트 No.1 카드뉴스 표지 — 빙판길 위, 그리고 땅 아래">
+          <img src="assets/img/card-road-report-wide.jpg" alt="미추홀 도로안전 리포트 No.1 카드뉴스 표지 — 빙판길 위, 그리고 땅 아래">
         </figure>
         <p class="meta"><span class="cat">미추홀구</span> &middot; 지역 현안 &middot; 2026.12.05</p>
         <h2>미추홀 도로안전 리포트 No.1 &mdash; 빙판길 위, 그리고 땅 아래</h2>
@@ -444,8 +444,8 @@ ACTIVITIES_BODY = f"""    <div class="page-head">
         </div>
       </div>
       <div class="two-up">
-        <figure class="ph ratio-43"><div><span>당원 활동사진 ①</span><small>창간호</small></div></figure>
-        <figure class="ph ratio-43"><div><span>당원 활동사진 ②</span><small>창간호</small></div></figure>
+        <figure class="ph ratio-43"><div><span>당원 활동사진 ①</span><small>12월 15일 창간호</small></div></figure>
+        <figure class="ph ratio-43"><div><span>당원 활동사진 ②</span><small>12월 15일 창간호</small></div></figure>
       </div>
       <p class="act-note">12월 15일 창간호에서 당원 활동사진을 처음 공개합니다. 그날의 사진을 보내주시면 바로 올립니다.</p>
     </section>
@@ -459,7 +459,7 @@ ACTIVITIES_BODY = f"""    <div class="page-head">
       </div>
       <div class="rows">
         <a class="row" href="{U_ROAD_CARD}" target="_blank" rel="noopener">
-          <figure class="thumb"><img src="assets/img/card-road-report.jpg" alt="미추홀 도로안전 리포트 No.1 카드뉴스 표지"></figure>
+          <figure class="thumb"><img src="assets/img/card-road-report-wide.jpg" alt="미추홀 도로안전 리포트 No.1 카드뉴스 표지"></figure>
           <div class="row-body">
             <p class="label">지역 현안 기록 &middot; 2026.12.05</p>
             <h3 class="row-title">미추홀 도로안전 리포트 No.1 &mdash; 빙판길 위, 그리고 땅 아래</h3>
@@ -501,7 +501,7 @@ ACTIVITIES_BODY = f"""    <div class="page-head">
 GALLERY_BODY = """    <div class="page-head">
       <p class="label">PHOTO GALLERY</p>
       <h1>포토 갤러리</h1>
-      <p class="lead">대표님이 직접 찍은 이달의 사진과, 그 사진에 붙인 한 줄 생각을 모읍니다.</p>
+      <p class="lead">발행인 강화영이 직접 찍은 이달의 사진과, 그 사진에 붙인 한 줄 생각을 모읍니다.</p>
     </div>
 
     <section class="section" aria-labelledby="this-month">
@@ -527,7 +527,7 @@ GALLERY_BODY = """    <div class="page-head">
       <div class="pending-box">
         <p class="label">준비 중</p>
         <h2>사진 한 장에 생각 한 줄</h2>
-        <p>12월 15일 창간호부터 이 자리에 쌓입니다. 한 줄 생각은 대표님이 쓴 문장 그대로 싣고, 다듬지 않습니다.</p>
+        <p>12월 15일 창간호부터 이 자리에 쌓입니다. 한 줄 생각은 발행인이 쓴 문장 그대로 싣고, 다듬지 않습니다.</p>
       </div>
     </section>
 
@@ -572,7 +572,7 @@ VOICE_BODY = f"""    <div class="page-head">
         <div class="info-card">
           <p class="label">FORM</p>
           <h3>제보&middot;민원&middot;제안 전용 창구</h3>
-          <p>이름과 연락처를 남기지 않아도 되는 접수 창구를 12월 15일 창간호에서 안내합니다.</p>
+          <p>이름과 연락처 없이도 보낼 수 있는 제보&middot;민원&middot;제안 접수 창구를 12월 15일 창간호에서 안내합니다.</p>
           <span class="soon">12월 15일 안내 예정</span>
         </div>
       </div>
@@ -643,7 +643,7 @@ def main() -> None:
          "당원 활동사진과 현장 기록, 다음 모임 공지.",
          ACTIVITIES_BODY, "activities.html")
     page("gallery.html", "포토 갤러리 — 월간 미추",
-         "대표님이 찍은 이달의 사진과 한 줄 생각 아카이브.",
+         "발행인이 찍은 이달의 사진과 한 줄 생각 아카이브.",
          GALLERY_BODY, "gallery.html")
     page("voice.html", "목소리 — 월간 미추",
          "주민 제보·민원·제안을 듣는 창구 안내.",

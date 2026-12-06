@@ -106,6 +106,13 @@
         item.hidden = !match;
         if (match) shown += 1;
       });
+      // 분류를 걸었을 때 비게 되는 묶음(카드 묶음·쇼츠 묶음)은 통째로 감춘다
+      scope.querySelectorAll('.card-grid, .video-rows').forEach(function (box) {
+        var hasVisible = Array.prototype.some.call(box.children, function (child) {
+          return !child.hidden;
+        });
+        box.hidden = !hasVisible;
+      });
       if (empty) empty.hidden = shown !== 0;
       buttons.forEach(function (b) {
         b.setAttribute('aria-pressed', String(b.getAttribute('data-filter') === filter));

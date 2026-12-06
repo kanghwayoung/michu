@@ -12,11 +12,11 @@
   --rule: #D8D6D2;
   --box: #F5F4F1;
   --pink: #D6287B;
-  --max: 820px;
+  --max: 864px;
   --serif-en: "DM Serif Display", "Playfair Display", Georgia, serif;
   --serif-kr: "Noto Serif KR", "Nanum Myeongjo", serif;
-  --sans: "Pretendard", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-  --sans-en: "Inter", "Pretendard", sans-serif;
+  --sans: "Pretendard Variable", "Pretendard", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --sans-en: "Inter", "Pretendard Variable", "Pretendard", sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -531,7 +531,7 @@ main { display: block; }
   font-size: clamp(14.5px, 3.5vw, 17px);
   line-height: 1.55;
 }
-.video-row a:hover h3 { color: var(--pink); }
+.video-row:hover h3 { color: var(--pink); }
 
 /* ---------- 안내 상자 · 빈 상태 ---------- */
 
