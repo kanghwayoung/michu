@@ -14,10 +14,24 @@
 </head>
 <body>
 <div class="row">
-  <div class="col"><div class="cap">index 390</div><iframe src="index.html"></iframe></div>
-  <div class="col"><div class="cap">news 390</div><iframe src="news.html"></iframe></div>
-  <div class="col"><div class="cap">policy 390</div><iframe src="policy.html"></iframe></div>
-  <div class="col"><div class="cap">solidarity 390</div><iframe src="solidarity.html"></iframe></div>
+  <div class="col"><div class="cap">policy #cards</div><iframe src="policy.html#cards" data-y="700"></iframe></div>
+  <div class="col"><div class="cap">policy #notes</div><iframe src="policy.html#notes" data-y="2000"></iframe></div>
+  <div class="col"><div class="cap">news #wz</div><iframe src="news.html" data-y="3200"></iframe></div>
+  <div class="col"><div class="cap">solidarity #youth</div><iframe src="solidarity.html" data-y="2300"></iframe></div>
 </div>
+<div class="row">
+  <div class="col"><div class="cap">gallery</div><iframe src="gallery.html" data-y="300"></iframe></div>
+  <div class="col"><div class="cap">activities</div><iframe src="activities.html" data-y="400"></iframe></div>
+  <div class="col"><div class="cap">voice</div><iframe src="voice.html" data-y="300"></iframe></div>
+  <div class="col"><div class="cap">index</div><iframe src="index.html" data-y="900"></iframe></div>
+</div>
+<script>
+  document.querySelectorAll('iframe').forEach(function (f) {
+    f.addEventListener('load', function () {
+      var y = parseInt(f.getAttribute('data-y'), 10) || 0;
+      try { f.contentWindow.scrollTo(0, y); } catch (e) {}
+    });
+  });
+</script>
 </body>
 </html>
