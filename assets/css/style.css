@@ -31,9 +31,13 @@ body {
   font-size: 16px;
   line-height: 1.8;
   letter-spacing: -0.01em;
+  word-break: keep-all;
+  overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
+
+[hidden] { display: none !important; }
 
 img { max-width: 100%; display: block; }
 a { color: inherit; text-decoration: none; }
@@ -96,7 +100,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   text-align: center;
   font-family: var(--serif-en);
   font-weight: 400;
-  font-size: clamp(50px, 10.5vw, 82px);
+  font-size: clamp(44px, 10vw, 80px);
   line-height: 0.92;
   letter-spacing: 0.035em;
   color: var(--ink);
@@ -122,6 +126,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   font-size: 11.5px;
   color: var(--gray);
   letter-spacing: 0.01em;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--rule);
 }
 
 .site-head { padding-bottom: 0; }
@@ -132,7 +138,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 5px;
-  margin: 20px 0 0;
+  margin: 15px 0 0;
   padding: 0;
 }
 
@@ -447,7 +453,7 @@ main { display: block; }
   letter-spacing: 0.06em;
   color: var(--gray);
 }
-.meta .cat { color: var(--ink); }
+.meta .cat { color: var(--pink); }
 
 .row-item {
   display: grid;
@@ -697,7 +703,7 @@ a.info-card:hover h3 { color: var(--pink); }
 @media (max-width: 560px) { .gallery-grid { grid-template-columns: repeat(2, 1fr); } }
 
 .gallery-feature { margin-top: 26px; }
-.gallery-feature .caption {
+.gallery-feature.caption {
   margin: 12px 0 0;
   font-size: 12.5px;
   color: var(--gray);

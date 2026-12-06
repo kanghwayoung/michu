@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kanghwayoung.github.io/michu/sitemap.xml

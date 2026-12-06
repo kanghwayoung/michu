@@ -13,6 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 SITE = "https://kanghwayoung.github.io/michu"
 OG_IMAGE = f"{SITE}/assets/img/og-cover.png"
+DATE = "2026-12-06"
 
 HOME = "https://kanghwayoung.com"
 KAKAO = "https://open.kakao.com/o/gtXM7IVi"
@@ -177,12 +178,10 @@ INDEX_BODY = f"""    <h1 class="visually-hidden">월간 미추 — 조국혁신�
       </div>
       <div class="two-up">
         <a href="activities.html">
-          <figure class="ph ratio-43"><div><span>당원 활동사진 ①</span><small>창간호</small></div></figure>
-          <p class="act-cap">당원 활동사진 ①</p>
+          <figure class="ph ratio-43"><div><span>당원 활동사진 ①</span><small>12월 15일 창간호</small></div></figure>
         </a>
         <a href="activities.html">
-          <figure class="ph ratio-43"><div><span>당원 활동사진 ②</span><small>창간호</small></div></figure>
-          <p class="act-cap">당원 활동사진 ②</p>
+          <figure class="ph ratio-43"><div><span>당원 활동사진 ②</span><small>12월 15일 창간호</small></div></figure>
         </a>
       </div>
       <p class="act-note">활동사진은 12월 15일 창간호에서 처음 공개합니다. 그날의 사진을 보내주시면 바로 올립니다.</p>
@@ -599,6 +598,31 @@ ARCHIVE_BODY = """    <div class="page-head">
     <p class="future-list">VOL. 02 &mdash; 2027년 1월호 준비 중. 이전 호는 아직 없습니다.</p>"""
 
 
+# --------------------------------------------------------------------------
+# 404
+# --------------------------------------------------------------------------
+NOT_FOUND_BODY = """    <div class="page-head">
+      <p class="label">404</p>
+      <h1>페이지를 찾을 수 없습니다</h1>
+      <p class="lead">주소가 바뀌었거나 아직 올라오지 않은 지면입니다.</p>
+    </div>
+
+    <div class="info-grid">
+      <a class="info-card" href="index.html">
+        <p class="label">COVER</p>
+        <h3>표지로 돌아가기</h3>
+        <p>이달의 사진과 한 줄 생각, 이달의 지면을 한눈에 봅니다.</p>
+        <span class="soon">표지 &rarr;</span>
+      </a>
+      <a class="info-card" href="archive.html">
+        <p class="label">ARCHIVE</p>
+        <h3>지난 호 보기</h3>
+        <p>호별로 모아 둔 지면을 봅니다.</p>
+        <span class="soon">아카이브 &rarr;</span>
+      </a>
+    </div>"""
+
+
 def main() -> None:
     page("index.html", "월간 미추 — VOL. 01 · DECEMBER 2026",
          "조국혁신당 미추홀구지역위원회 온라인 매거진. 지역의 소식과 사람, 기록을 담습니다.",
@@ -627,6 +651,22 @@ def main() -> None:
     page("archive.html", "지난 호 보기 — 월간 미추",
          "월간 미추 호별 아카이브.",
          ARCHIVE_BODY, "archive.html")
+    page("404.html", "페이지를 찾을 수 없습니다 — 월간 미추",
+         "주소가 바뀌었거나 아직 올라오지 않은 지면입니다.",
+         NOT_FOUND_BODY, "")
+
+    pages = [("", "1.0")] + [(f"{href}", "0.8") for _, href in NAV if href != "index.html"] + [("archive.html", "0.5")]
+    urls = "\n".join(
+        f"  <url><loc>{SITE}/{p}</loc><lastmod>{DATE}</lastmod><priority>{prio}</priority></url>"
+        for p, prio in pages
+    )
+    (ROOT / "sitemap.xml").write_text(
+        f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n',
+        encoding="utf-8",
+    )
+    (ROOT / "robots.txt").write_text(
+        f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8"
+    )
     print("built:", ", ".join(sorted(p.name for p in ROOT.glob("*.html"))))
 
 
