@@ -1036,7 +1036,7 @@ a.info-card:hover h3 { color: var(--pink); }
 }
 
 .story-photo { margin: 22px 0 0; }
-.story-photo img { width: 100%; }
+.story-photo img { width: 100%; height: auto; }
 .story-photo figcaption {
   margin-top: 8px;
   font-size: 11px;
