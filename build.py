@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parent
 SITE = "https://kanghwayoung.github.io/michu"
 OG_IMAGE = f"{SITE}/assets/img/og-cover.png"
 DATE = "2026-12-06"
+ASSET_V = "20261206"
 
 HOME = "https://kanghwayoung.com"
 KAKAO = "https://open.kakao.com/o/gtXM7IVi"
@@ -111,7 +112,7 @@ def page(filename: str, title: str, desc: str, body: str, active: str) -> None:
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/style.css?v={ASSET_V}">
 
 <!-- ▼ 방문 통계 자리 — 아래 스크립트는 주석이라 지금은 동작하지 않습니다.
      Cloudflare Web Analytics 를 쓰려면 Cloudflare 대시보드에서 받은 토큰을 넣고 주석을 풀어 주세요.
@@ -147,7 +148,7 @@ def page(filename: str, title: str, desc: str, body: str, active: str) -> None:
   <p class="lb-count" aria-live="polite"></p>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="assets/js/main.js"></script>
+<script src="assets/js/main.js?v={ASSET_V}"></script>
 </body>
 </html>
 """
