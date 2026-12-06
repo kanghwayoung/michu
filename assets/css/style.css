@@ -1295,3 +1295,41 @@ a.info-card:hover h3 { color: var(--pink); }
   .donate-box { padding: 20px 16px; }
   .donate-box dl { grid-template-columns: 68px 1fr; }
 }
+
+/* ---------- 언론 기고 링크 카드 ---------- */
+
+.link-card {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 18px;
+  align-items: start;
+  margin-top: 20px;
+  padding: 16px 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+.link-card .thumb { aspect-ratio: 4 / 5; overflow: hidden; background: var(--box); }
+.link-card .thumb img { width: 100%; height: 100%; object-fit: cover; }
+.link-card h3 {
+  margin: 6px 0 0;
+  font-family: var(--serif-kr);
+  font-weight: 600;
+  font-size: clamp(16px, 3.8vw, 19px);
+  line-height: 1.55;
+  letter-spacing: -0.02em;
+}
+.link-card:hover h3 { color: var(--pink); }
+.link-card .summary {
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: #4E4E55;
+}
+.link-card .src {
+  margin: 10px 0 0;
+  font-size: 11.5px;
+  color: var(--gray);
+}
+@media (max-width: 520px) {
+  .link-card { grid-template-columns: 104px 1fr; gap: 14px; }
+}
