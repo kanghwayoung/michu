@@ -509,11 +509,16 @@ RIGHTS_CARDS = "\n".join([
     _card_btn("rights", 3, 3, "card-rights-3.jpg", "3/3 2027 인천 예술창작지원"),
 ])
 
+def _para_html(p: str) -> str:
+    """글 한 문단. 원문의 줄바꿈은 <br>로 살린다."""
+    return "<p>" + "<br>".join(p.split("\n")) + "</p>"
+
+
 NOTES_HTML = "\n".join(
     f"""        <details class="note">
           <summary><span class="n">노트 {n['num']}</span><span class="t">{n['title']}</span><span class="d">{n['date']}</span></summary>
           <div class="note-body">
-            {"".join(f"<p>{p}</p>" for p in n['paras'])}
+            {"".join(_para_html(p) for p in n['paras'])}
             <p class="srcline">화영피셜 &middot; <a href="{n['url']}" target="_blank" rel="noopener">네이버 블로그 원문</a></p>
           </div>
         </details>"""
