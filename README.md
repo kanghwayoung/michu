@@ -68,6 +68,20 @@ python3 -m http.server 8000   # http://localhost:8000 에서 미리보기
 - 미추홀당원소통방 오픈채팅 — <https://open.kakao.com/o/gtXM7IVi>
 - 조국혁신당 당원가입 — <https://rebuildingkoreaparty.kr/signup/agree-terms>
 
+## 창간 전 미리보기 상태 (2026-12-15까지)
+
+- 모든 지면 `<head>`에 `<meta name="robots" content="noindex, nofollow">`가 들어 있습니다.
+- `robots.txt`는 `User-agent: * / Disallow: /`로 검색엔진 수집을 막아 둡니다.
+- **정식 오픈(12월 15일) 때 할 일**: `build.py`의 robots 메타 한 줄을 지우고,
+  `robots.txt`를 아래처럼 되돌린 뒤 다시 빌드해 push합니다.
+
+```
+User-agent: *
+Allow: /
+
+Sitemap: https://kanghwayoung.github.io/michu/sitemap.xml
+```
+
 ## 방문 통계
 
 `build.py`의 `<head>` 안에 Cloudflare Web Analytics와 GA4 스크립트 자리를 주석으로 두었습니다.

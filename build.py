@@ -88,6 +88,7 @@ def page(filename: str, title: str, desc: str, body: str, active: str) -> None:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
+<meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="{SITE}/{filename if filename != 'index.html' else ''}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="월간 미추">
@@ -664,8 +665,10 @@ def main() -> None:
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n',
         encoding="utf-8",
     )
+    # 창간 전 미리보기 기간: 검색엔진 수집 차단. 12월 15일 정식 오픈 때
+    # "User-agent: *\nAllow: /\n\nSitemap: ..." 형태로 되돌린다.
     (ROOT / "robots.txt").write_text(
-        f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8"
+        "User-agent: *\nDisallow: /\n", encoding="utf-8"
     )
     print("built:", ", ".join(sorted(p.name for p in ROOT.glob("*.html"))))
 
