@@ -720,7 +720,12 @@ a.info-card:hover h3 { color: var(--pink); }
   padding: 16px;
   margin-top: 24px;
 }
-.issue-card img { width: 100%; }
+.issue-card img {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  border: 1px solid var(--rule);
+}
 .issue-card h2 {
   margin: 14px 0 0;
   font-family: var(--serif-kr);
