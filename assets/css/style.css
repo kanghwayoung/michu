@@ -326,6 +326,7 @@ main { display: block; }
   grid-template-columns: 1fr 1fr;
   gap: clamp(12px, 2.6vw, 22px);
 }
+@media (max-width: 480px) { .two-up { grid-template-columns: 1fr; } }
 
 /* 활동사진 카드 — 정사각으로 잘라 두고, 누르면 원본을 크게 본다 */
 .act-teaser { display: block; }
