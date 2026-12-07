@@ -326,9 +326,45 @@ main { display: block; }
   grid-template-columns: 1fr 1fr;
   gap: clamp(12px, 2.6vw, 22px);
 }
+
+/* 활동사진 카드 — 정사각으로 잘라 두고, 누르면 원본을 크게 본다 */
+.act-teaser { display: block; }
+.act-card { display: block; }
+.act-card img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center 50%;
+}
+/* 세로 사진은 인물 머리가 잘리지 않도록 위쪽을 남긴다 */
+.act-card--candle img { object-position: center 12%; }
+.act-card--top img { object-position: center 20%; }
+.act-card button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  line-height: 0;
+  cursor: zoom-in;
+}
+
+/* 활동 페이지 갤러리: 두 장은 반씩, 세 장은 삼분의 일씩 */
+.act-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: clamp(14px, 2.8vw, 24px);
+}
+.act-grid .act-card:nth-child(-n+2) { grid-column: span 3; }
+.act-grid .act-card:nth-child(n+3) { grid-column: span 2; }
+@media (max-width: 560px) {
+  .act-grid .act-card { grid-column: 1 / -1; }
+}
+
 .act-cap {
   margin: 10px 0 0;
   font-size: clamp(11px, 2.7vw, 12.5px);
+  line-height: 1.6;
   color: var(--ink);
   letter-spacing: -0.01em;
 }

@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/css/style.css?v=20261207d">
+<link rel="stylesheet" href="assets/css/style.css?v=20261207e">
 
 <!-- ▼ 방문 통계 자리 — 아래 스크립트는 주석이라 지금은 동작하지 않습니다.
      Cloudflare Web Analytics 를 쓰려면 Cloudflare 대시보드에서 받은 토큰을 넣고 주석을 풀어 주세요.
@@ -90,11 +90,38 @@
           <h2 class="sec-title" id="act-photos">당원 활동사진</h2>
         </div>
       </div>
-      <div class="two-up">
-        <figure class="ph ratio-43"><div><span>당원 활동사진 ①</span><small>12월 15일 창간호</small></div></figure>
-        <figure class="ph ratio-43"><div><span>당원 활동사진 ②</span><small>12월 15일 창간호</small></div></figure>
+      <div class="act-grid">
+        <figure class="act-card">
+          <button type="button" data-lightbox data-gallery="act">
+            <img src="assets/img/act-1000days-group.jpg" alt="‘국민과 함께 한 1000일’ 케이크 앞에서 인천광역시당 당원들이 기념촬영한 모습" width="1200" height="800" loading="lazy">
+          </button>
+          <figcaption class="act-cap">‘국민과 함께 한 1000일’ 케이크 앞, 인천광역시당 당원 단체사진</figcaption>
+        </figure>
+        <figure class="act-card act-card--candle">
+          <button type="button" data-lightbox data-gallery="act">
+            <img src="assets/img/act-candle.jpg" alt="‘내란동조 조희대 탄핵하라!’ 손팻말을 들고 촛불 집회에 참석한 모습" width="1020" height="1200" loading="lazy">
+          </button>
+          <figcaption class="act-cap">‘내란동조 조희대 탄핵하라!’ 손팻말을 든 촛불 집회 현장</figcaption>
+        </figure>
+        <figure class="act-card">
+          <button type="button" data-lightbox data-gallery="act">
+            <img src="assets/img/act-1000days-cake.jpg" alt="‘국민과 함께 한 1000일’ 현수막 앞에서 케이크를 자르는 모습" width="1200" height="800" loading="lazy">
+          </button>
+          <figcaption class="act-cap">‘국민과 함께 한 1000일’ 현수막 앞 케이크 커팅</figcaption>
+        </figure>
+        <figure class="act-card act-card--top">
+          <button type="button" data-lightbox data-gallery="act">
+            <img src="assets/img/act-appointment.jpg" alt="신장식 당대표로부터 조국혁신당 인천광역시 미추홀구지역위원회 위원장 임명장을 받는 모습" width="1161" height="1200" loading="lazy">
+          </button>
+          <figcaption class="act-cap">신장식 당대표로부터 위원장 임명장을 받고 (2026. 11. 29.)</figcaption>
+        </figure>
+        <figure class="act-card act-card--top">
+          <button type="button" data-lightbox data-gallery="act">
+            <img src="assets/img/act-chokuk.jpg" alt="1000일 행사장에서 조국 전 대표와 함께한 기념사진" width="1071" height="1200" loading="lazy">
+          </button>
+          <figcaption class="act-cap">1000일 행사장에서 조국 전 대표와 함께</figcaption>
+        </figure>
       </div>
-      <p class="act-note">12월 15일 창간호에서 당원 활동사진을 처음 공개합니다.</p>
     </section>
 
     <section class="section" aria-label="카드뉴스 안내">
@@ -163,6 +190,6 @@
   <p class="lb-count" aria-live="polite"></p>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="assets/js/main.js?v=20261207d"></script>
+<script src="assets/js/main.js?v=20261207e"></script>
 </body>
 </html>
