@@ -69,66 +69,103 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* ---------- 머리글 ---------- */
 
 .site-head {
-  border-top: 1px solid var(--ink);
-  padding-top: 12px;
-  margin-top: 18px;
+  padding-top: 10px;
+  margin-top: 8px;
+  padding-bottom: 0;
 }
 
-.head-top {
+.head-utility {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  font-family: var(--sans-en);
-  font-size: 10.5px;
-  letter-spacing: 0.2em;
-  color: var(--gray);
-  text-transform: uppercase;
+  justify-content: flex-end;
+  margin-bottom: 6px;
 }
-.head-top .archive-link {
+.head-utility .archive-link {
   font-family: var(--sans);
   font-size: 11px;
   letter-spacing: 0.02em;
   color: var(--gray);
   white-space: nowrap;
 }
-.head-top .archive-link:hover,
-.head-top .archive-link[aria-current="page"] { color: var(--pink); }
+.head-utility .archive-link:hover,
+.head-utility .archive-link[aria-current="page"] { color: var(--pink); }
+
+.rule-double-top {
+  height: 6px;
+  border-top: 2px solid #2E2E34;
+  border-bottom: 1px solid var(--pink);
+}
+
+.head-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: clamp(12px, 2.8vw, 22px);
+  font-family: var(--sans-en);
+  font-size: clamp(8.5px, 2.2vw, 11px);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+.head-kicker { color: #2E2E34; }
+.head-vol { color: #707078; letter-spacing: 0.22em; }
 
 .masthead {
-  margin: 24px 0 0;
+  margin: clamp(16px, 3.6vw, 32px) 0 clamp(20px, 4.4vw, 38px);
   text-align: center;
 }
 .masthead a { display: block; }
 .masthead img {
   display: block;
-  width: min(86%, 560px);
+  width: min(88%, 720px);
   height: auto;
   margin: 0 auto;
 }
 
+.rule-double-mid {
+  height: 6px;
+  border-top: 2px solid #2E2E34;
+  border-bottom: 1px solid #2E2E34;
+}
+
 .masthead-kr {
-  margin-top: 14px;
+  margin: clamp(14px, 3.2vw, 26px) 0 0;
   text-align: center;
   font-family: var(--serif-kr);
-  font-weight: 500;
-  font-size: clamp(16px, 4.4vw, 22px);
+  font-weight: 400;
+  font-size: clamp(18px, 4.6vw, 27px);
   letter-spacing: 0.24em;
   text-indent: 0.24em;
-  color: var(--ink);
+  line-height: 1.3;
+  color: #2E2E34;
 }
 
 .publisher {
-  margin: 9px 0 0;
+  margin: clamp(6px, 1.4vw, 10px) 0 0;
   text-align: center;
-  font-size: 11.5px;
-  color: var(--gray);
-  letter-spacing: 0.01em;
-  padding-bottom: 16px;
-  border-bottom: 1px solid var(--rule);
+  font-family: var(--serif-kr);
+  font-weight: 400;
+  font-size: clamp(10.5px, 2.6vw, 13.5px);
+  color: #707078;
+  letter-spacing: 0.06em;
+  padding-bottom: clamp(14px, 3vw, 24px);
+  border-bottom: 1px solid #2E2E34;
 }
 
-.site-head { padding-bottom: 0; }
+.head-tagline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: clamp(10px, 2.2vw, 16px) 0 clamp(12px, 2.6vw, 18px);
+  font-family: var(--sans-en);
+  font-size: clamp(8.5px, 2.1vw, 10.5px);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.tag-lcp { color: var(--pink); }
+.tag-we { color: #2E2E34; }
+.tag-we .heart { color: var(--pink); margin: 0 2px; }
 
 /* ---------- 메뉴 (4열 × 2행) ---------- */
 

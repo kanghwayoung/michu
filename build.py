@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parent
 SITE = "https://kanghwayoung.github.io/michu"
 OG_IMAGE = f"{SITE}/assets/img/og-cover.png"
 DATE = "2026-12-06"
-ASSET_V = "20261207a"
+ASSET_V = "20261207b"
 
 HOME = "https://kanghwayoung.com"
 KAKAO = "https://open.kakao.com/o/gtXM7IVi"
@@ -52,13 +52,24 @@ def header(active: str) -> str:
     menu = "\n".join(items)
     archive_cur = ' aria-current="page"' if active == "archive.html" else ""
     return f"""  <header class="site-head">
-    <div class="head-top">
-      <span>VOL. 01 · DECEMBER 2026</span>
-      <a class="archive-link" href="archive.html"{archive_cur}>지난 호 보기</a>
+    <div class="head-utility">
+      <a class="archive-link" href="archive.html"{archive_cur}>지난 호 보기 &rarr;</a>
     </div>
-    <p class="masthead"><a href="index.html"><img src="assets/img/michu-wordmark.svg" alt="MICHU — 월간 미추" width="1067" height="237"></a></p>
-    <p class="masthead-kr">월간 미추</p>
-    <p class="publisher">발행인 강화영 &mdash; 조국혁신당 미추홀구지역위원장</p>
+    <div class="masthead-block">
+      <div class="rule-double-top" aria-hidden="true"></div>
+      <div class="head-top">
+        <span class="head-kicker">MONTHLY MAGAZINE</span>
+        <span class="head-vol">VOL. 01 &middot; DECEMBER 2026</span>
+      </div>
+      <h1 class="masthead"><a href="index.html"><img src="assets/img/michu-wordmark.svg" alt="MICHU — 월간 미추" width="1067" height="237"></a></h1>
+      <div class="rule-double-mid" aria-hidden="true"></div>
+      <p class="masthead-kr">월간 미추</p>
+      <p class="publisher">발행인 강화영 &mdash; 조국혁신당 미추홀구지역위원장</p>
+      <div class="head-tagline">
+        <span class="tag-lcp">LOCAL &middot; CULTURE &middot; PEOPLE</span>
+        <span class="tag-we">WE <span class="heart" aria-label="사랑">&hearts;</span> MICHU</span>
+      </div>
+    </div>
     <nav class="menu" aria-label="주요 메뉴">
 {menu}
     </nav>
