@@ -332,6 +332,7 @@ main { display: block; }
 .act-card { display: block; }
 .act-card img {
   width: 100%;
+  height: auto;
   aspect-ratio: 1 / 1;
   object-fit: cover;
   object-position: center 50%;
