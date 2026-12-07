@@ -96,18 +96,16 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .head-top .archive-link[aria-current="page"] { color: var(--pink); }
 
 .masthead {
-  margin: 22px 0 0;
+  margin: 24px 0 0;
   text-align: center;
-  font-family: var(--serif-en);
-  font-weight: 400;
-  font-size: clamp(44px, 10vw, 80px);
-  line-height: 0.92;
-  letter-spacing: 0.035em;
-  color: var(--ink);
 }
-.masthead a { color: inherit; }
-.masthead a:hover { color: var(--ink); }
-.masthead .i { color: var(--pink); }
+.masthead a { display: block; }
+.masthead img {
+  display: block;
+  width: min(86%, 560px);
+  height: auto;
+  margin: 0 auto;
+}
 
 .masthead-kr {
   margin-top: 14px;
@@ -115,8 +113,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   font-family: var(--serif-kr);
   font-weight: 500;
   font-size: clamp(16px, 4.4vw, 22px);
-  letter-spacing: 0.44em;
-  text-indent: 0.44em;
+  letter-spacing: 0.24em;
+  text-indent: 0.24em;
   color: var(--ink);
 }
 
