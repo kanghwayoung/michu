@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parent
 SITE = "https://kanghwayoung.github.io/michu"
 OG_IMAGE = f"{SITE}/assets/img/og-cover.png"
 DATE = "2026-12-06"
-ASSET_V = "20261207f"
+ASSET_V = "20261207g"
 
 HOME = "https://kanghwayoung.com"
 KAKAO = "https://open.kakao.com/o/gtXM7IVi"
@@ -824,7 +824,7 @@ ACTIVITIES_BODY = f"""    <div class="page-head">
           <button type="button" data-lightbox data-gallery="act">
             <img src="assets/img/act-appointment.jpg" alt="신장식 당대표로부터 조국혁신당 인천광역시 미추홀구지역위원회 위원장 임명장을 받는 모습" width="1161" height="1200" loading="lazy">
           </button>
-          <figcaption class="act-cap">신장식 당대표로부터 위원장 임명장을 받고 (2026. 11. 29.)</figcaption>
+          <figcaption class="act-cap">신장식 당대표로부터 위원장 임명장을 받고 (2026.&nbsp;11.&nbsp;29.)</figcaption>
         </figure>
         <figure class="act-card act-card--top">
           <button type="button" data-lightbox data-gallery="act">

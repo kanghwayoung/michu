@@ -359,7 +359,7 @@ main { display: block; }
 .act-grid .act-card:nth-child(-n+2) { grid-column: span 3; }
 .act-grid .act-card:nth-child(n+3) { grid-column: span 2; }
 @media (max-width: 560px) {
-  .act-grid .act-card { grid-column: 1 / -1; }
+  .act-grid > .act-card:nth-child(n) { grid-column: 1 / -1; }
 }
 
 .act-cap {
