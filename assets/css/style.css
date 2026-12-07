@@ -116,7 +116,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .masthead a { display: block; }
 .masthead img {
   display: block;
-  width: min(88%, 720px);
+  width: min(78%, 620px);
   height: auto;
   margin: 0 auto;
 }
@@ -818,14 +818,32 @@ a.info-card:hover h3 { color: var(--pink); }
 }
 .foot-tag .heart { color: var(--pink); }
 .foot-tag .bar { color: var(--rule); padding: 0 4px; }
+.foot-brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 4vw, 24px);
+}
+.foot-party-logo {
+  flex: 0 0 auto;
+  display: block;
+}
+.foot-party-logo img {
+  display: block;
+  width: clamp(68px, 18vw, 90px);
+  height: auto;
+}
 .foot-links {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: baseline;
-  gap: 6px 12px;
-  margin-top: 18px;
-  font-size: 12.5px;
+  gap: 4px 10px;
+  font-size: clamp(11.5px, 3vw, 12.5px);
+  text-align: left;
+}
+@media (min-width: 640px) {
+  .foot-links { justify-content: center; }
 }
 .foot-links .sep { color: var(--rule); }
 .copyright {

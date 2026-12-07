@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parent
 SITE = "https://kanghwayoung.github.io/michu"
 OG_IMAGE = f"{SITE}/assets/img/og-cover.png"
 DATE = "2026-12-06"
-ASSET_V = "20261207b"
+ASSET_V = "20261207c"
 
 HOME = "https://kanghwayoung.com"
 KAKAO = "https://open.kakao.com/o/gtXM7IVi"
@@ -77,13 +77,17 @@ def header(active: str) -> str:
 
 
 FOOTER = f"""  <footer class="site-foot">
-    <p class="foot-tag">LOCAL &middot; CULTURE &middot; PEOPLE <span class="bar">|</span> WE <span class="heart">&hearts;</span> MICHU</p>
-    <div class="foot-links">
-      <a href="{HOME}" target="_blank" rel="noopener">미추홀구지역위원회 홈페이지</a>
-      <span class="sep" aria-hidden="true">&middot;</span>
-      <a href="{KAKAO}" target="_blank" rel="noopener">미추홀당원소통방</a>
-      <span class="sep" aria-hidden="true">&middot;</span>
-      <a href="{JOIN}" target="_blank" rel="noopener">조국혁신당 당원가입</a>
+    <div class="foot-brand-row">
+      <a class="foot-party-logo" href="{JOIN}" target="_blank" rel="noopener" aria-label="조국혁신당 당원가입">
+        <img src="assets/img/party-logo.png" alt="조국혁신당" width="400" height="179">
+      </a>
+      <div class="foot-links">
+        <a href="{HOME}" target="_blank" rel="noopener">미추홀구지역위원회 홈페이지</a>
+        <span class="sep" aria-hidden="true">&middot;</span>
+        <a href="{KAKAO}" target="_blank" rel="noopener">미추홀당원소통방</a>
+        <span class="sep" aria-hidden="true">&middot;</span>
+        <a href="{JOIN}" target="_blank" rel="noopener">조국혁신당 당원가입</a>
+      </div>
     </div>
     <p class="copyright">&copy; 2026 월간 미추 &middot; 발행인 강화영 &mdash; 조국혁신당 미추홀구지역위원장</p>
     <p class="foot-domain">magazine.kanghwayoung.com</p>
