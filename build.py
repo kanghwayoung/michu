@@ -373,8 +373,8 @@ INDEX_BODY = f"""    <h1 class="visually-hidden">월간 미추 — 조국혁신�
         </a>
         <a class="act-teaser" href="activities.html">
           <figure class="act-card act-card--candle">
-            <img src="assets/img/act-candle.jpg" alt="‘내란동조 조희대 탄핵하라!’ 손팻말을 들고 촛불 집회에 참석한 모습" width="1020" height="1200" loading="lazy">
-            <figcaption class="act-cap">‘내란동조 조희대 탄핵하라!’ 손팻말을 든 촛불 집회 현장</figcaption>
+            <img src="assets/img/act-candle.jpg" alt="차규근 의원님과 ‘내란동조 조희대 탄핵하라!’ 손팻말을 들고 촛불 집회에 참석한 모습" width="1020" height="1200" loading="lazy">
+            <figcaption class="act-cap">차규근 의원님과 ‘내란동조 조희대 탄핵하라!’ 촛불 집회 현장</figcaption>
           </figure>
         </a>
       </div>
@@ -810,9 +810,9 @@ ACTIVITIES_BODY = f"""    <div class="page-head">
         </figure>
         <figure class="act-card act-card--candle">
           <button type="button" data-lightbox data-gallery="act">
-            <img src="assets/img/act-candle.jpg" alt="‘내란동조 조희대 탄핵하라!’ 손팻말을 들고 촛불 집회에 참석한 모습" width="1020" height="1200" loading="lazy">
+            <img src="assets/img/act-candle.jpg" alt="차규근 의원님과 ‘내란동조 조희대 탄핵하라!’ 손팻말을 들고 촛불 집회에 참석한 모습" width="1020" height="1200" loading="lazy">
           </button>
-          <figcaption class="act-cap">‘내란동조 조희대 탄핵하라!’ 손팻말을 든 촛불 집회 현장</figcaption>
+          <figcaption class="act-cap">차규근 의원님과 ‘내란동조 조희대 탄핵하라!’ 촛불 집회 현장</figcaption>
         </figure>
         <figure class="act-card">
           <button type="button" data-lightbox data-gallery="act">
@@ -828,9 +828,9 @@ ACTIVITIES_BODY = f"""    <div class="page-head">
         </figure>
         <figure class="act-card act-card--top">
           <button type="button" data-lightbox data-gallery="act">
-            <img src="assets/img/act-chokuk.jpg" alt="1000일 행사장에서 조국 전 대표와 함께한 기념사진" width="1071" height="1200" loading="lazy">
+            <img src="assets/img/act-chokuk.jpg" alt="1000일 행사장에서 조국 원장님과 함께한 기념사진" width="1071" height="1200" loading="lazy">
           </button>
-          <figcaption class="act-cap">1000일 행사장에서 조국 전 대표와 함께</figcaption>
+          <figcaption class="act-cap">1000일 행사장에서 조국 원장님과 함께</figcaption>
         </figure>
       </div>
     </section>
