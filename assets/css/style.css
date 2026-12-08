@@ -442,6 +442,19 @@ main { display: block; }
 .duo p { margin: 6px 0 0; font-size: 11.5px; color: var(--gray); }
 .duo a:hover h3 { color: var(--pink); }
 
+/* ---------- 카카오톡 채널 안내 ---------- */
+
+.kakao-add {
+  margin: 10px 0 0;
+  font-size: 11.5px;
+  color: var(--gray);
+}
+.kakao-add a {
+  padding-bottom: 1px;
+  border-bottom: 1px solid var(--rule);
+}
+.kakao-add a:hover { color: var(--pink); border-color: var(--pink); }
+
 /* ---------- 하위 지면 머리 ---------- */
 
 .page-head {

@@ -28,10 +28,11 @@ ROOT = Path(__file__).resolve().parent
 SITE = "https://kanghwayoung.github.io/michu"
 OG_IMAGE = f"{SITE}/assets/img/og-cover.png"
 DATE = "2026-12-06"
-ASSET_V = "20261208c"
+ASSET_V = "20261208d"
 
 HOME = "https://kanghwayoung.com"
 KAKAO = "https://open.kakao.com/o/gtXM7IVi"
+KAKAO_CHANNEL = "https://pf.kakao.com/_xdYKxmX"
 JOIN = "https://rebuildingkoreaparty.kr/signup/agree-terms"
 
 # 확인된 원문 링크 (2026-12-06 확인, 모두 HTTP 200)
@@ -94,6 +95,8 @@ FOOTER = f"""  <footer class="site-foot">
         <img src="assets/img/party-logo.png" alt="조국혁신당" width="400" height="179">
       </a>
       <div class="foot-links">
+        <a href="{KAKAO_CHANNEL}" target="_blank" rel="noopener">카카오톡 채널 추가</a>
+        <span class="sep" aria-hidden="true">&middot;</span>
         <a href="{HOME}" target="_blank" rel="noopener">미추홀구지역위원회 홈페이지</a>
         <span class="sep" aria-hidden="true">&middot;</span>
         <a href="{KAKAO}" target="_blank" rel="noopener">미추홀당원소통방</a>
@@ -428,7 +431,9 @@ INDEX_BODY = f"""    <h1 class="visually-hidden">월간 미추 — 조국혁신�
         <h3>포토 갤러리</h3>
         <p>이달의 사진 아카이브 &rarr;</p>
       </a>
-    </div>"""
+    </div>
+
+    <p class="kakao-add"><a href="{KAKAO_CHANNEL}" target="_blank" rel="noopener">카카오톡 채널 추가</a></p>"""
 
 # --------------------------------------------------------------------------
 # 이슈 & 뉴스
@@ -1183,7 +1188,7 @@ def main() -> None:
          POLICY_BODY, "policy.html")
     page("history.html", "여순 10·19, 기억과 기록 — 월간 미추",
          "여순 10·19 심층 연재. 제1편 여순 10·19는 무엇인가 — 확인된 자료로 다시 읽는 기록.",
-         history_body(), "history.html", "20261208j")
+         history_body(), "history.html", "20261208k")
     page("solidarity.html", "연대 & 나눔 — 월간 미추",
          "자립청년, 보편복지, 가톨릭재단 순수 후원 연계를 소개하는 지면입니다.",
          SOLIDARITY_BODY, "solidarity.html")
