@@ -40,12 +40,14 @@ def shoot(page, sel, dy, path):
 SHOTS_PC = [
     (".page-head", 0, "1-머리와-리드"),
     (".lead-story", -140, "2-첫기사-머리"),
-    (".donate-box", -120, "3-후원안내"),
+    ("#values-title", -140, "3-이지면이-향하는-곳"),
+    (".donate-box", -120, "4-후원안내"),
 ]
 SHOTS_MO = [
     (".page-head", 0, "1-머리와-리드"),
     (".lead-story", -70, "2-첫기사-머리"),
-    (".donate-box", -60, "3-후원안내"),
+    ("#values-title", -70, "3-이지면이-향하는-곳"),
+    (".donate-box", -60, "4-후원안내"),
 ]
 
 with sync_playwright() as p:

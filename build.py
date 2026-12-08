@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parent
 SITE = "https://kanghwayoung.github.io/michu"
 OG_IMAGE = f"{SITE}/assets/img/og-cover.png"
 DATE = "2026-12-06"
-ASSET_V = "20261208g"
+ASSET_V = "20261208h"
 
 # 표지 '이달의 지면'의 역사 연재 줄은 회차 목록에서 만든다.
 _EP = sorted(YEOSU_EPISODES, key=lambda e: e["num"])
@@ -916,18 +916,16 @@ SOLIDARITY_BODY = f"""    <div class="page-head">
         </div>
       </div>
       <div class="info-grid">
-        <a class="info-card" href="policy.html">
+        <div class="info-card">
           <p class="label">YOUTH</p>
           <h3>자립청년</h3>
           <p>보호가 끝난 뒤 홀로 첫 삶을 시작하는 청년들. 지역에서 무엇을 함께할 수 있을지 살펴보고, 필요한 연결을 찾아봅니다.</p>
-          <span class="soon">정책 &amp; 칼럼 보기 &rarr;</span>
-        </a>
-        <a class="info-card" href="policy.html">
+        </div>
+        <div class="info-card">
           <p class="label">WELFARE</p>
           <h3>보편복지</h3>
           <p>저소득층 지원에만 머물지 않고, 중간층이 겪는 역차별을 줄이는 보편복지의 관점으로 지역 현안을 다시 봅니다.</p>
-          <span class="soon">정책 &amp; 칼럼 보기 &rarr;</span>
-        </a>
+        </div>
         <a class="info-card" href="activities.html">
           <p class="label">TOGETHER</p>
           <h3>함께하는 자리</h3>
