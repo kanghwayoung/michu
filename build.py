@@ -242,8 +242,17 @@ def _ongoing_block(o):
     new_paras = "".join(
         f'      <p class="new-para">{t}</p>\n' for t in o.get("new", [])
     )
+    extra_img = ""
+    if o.get("img2"):
+        extra_img = (
+            f'        <figure class="follow-media follow-media--half">\n'
+            f'          <img src="assets/img/{o["img2"]}" alt="{o["alt2"]}" width="900" height="600" loading="lazy">\n'
+            f'          <figcaption><span class="cap">{o["caption2"]}</span>'
+            f'<span class="credit">{o["credit2"]}</span></figcaption>\n'
+            f'        </figure>\n'
+        )
     return f"""      <article class="follow">
-        <figure class="follow-media">
+        <figure class="follow-media {o.get('media_class', '')}">
           <img src="assets/img/{o['img']}" alt="{o['alt']}" width="{o['img_w']}" height="{o['img_h']}" loading="lazy">
           <figcaption><span class="cap">{o['caption']}</span><span class="credit">{o['credit']}</span></figcaption>
         </figure>
@@ -256,6 +265,7 @@ def _ongoing_block(o):
           <p>&ldquo;{o['quote']}&rdquo;</p>
           <cite>{o['who']}</cite>
         </blockquote>
+{extra_img}
         <div class="follow-cols">
           <div>
             <h4 class="mini">경과와 예정</h4>
