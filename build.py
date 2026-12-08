@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parent
 SITE = "https://kanghwayoung.github.io/michu"
 OG_IMAGE = f"{SITE}/assets/img/og-cover.png"
 DATE = "2026-12-06"
-ASSET_V = "20261208h"
+ASSET_V = "20261208i"
 
 # 표지 '이달의 지면'의 역사 연재 줄은 회차 목록에서 만든다.
 _EP = sorted(YEOSU_EPISODES, key=lambda e: e["num"])
@@ -853,7 +853,6 @@ def history_body() -> str:
 SOLIDARITY_BODY = f"""    <div class="page-head">
       <p class="label">SOLIDARITY &amp; SHARING &middot; 시리즈</p>
       <h1>연대 &amp; 나눔</h1>
-      <p class="lead">혼자서는 서기 어려운 사람 곁에 서는 일. 12월 창간호부터 매달 한 곳씩, 우리 동네에서 그 일을 하는 사람들과 그곳을 찾아갑니다.</p>
     </div>
 
     <article class="story lead-story">
