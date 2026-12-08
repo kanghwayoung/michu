@@ -797,7 +797,7 @@ def history_body() -> str:
     for e in eps:
         read = "\n".join(f"          <li>{_inline(x)}</li>" for x in e["readbox"][1:])
         arts.append(
-            f'    <article class="ep" id="ep{e["num"]}">\n'
+            f'    <article class="episode" id="ep{e["num"]}">\n'
             f'      <header class="ep-head">\n'
             f'        <h2 class="ep-title">{_inline(e["title"])}</h2>\n'
             f'        <p class="ep-meta">{_inline(e["meta"])}</p>\n'
@@ -1168,7 +1168,7 @@ def main() -> None:
          POLICY_BODY, "policy.html")
     page("history.html", "여순 10·19, 기억과 기록 — 월간 미추",
          "여순 10·19 심층 연재. 제1편 여순 10·19는 무엇인가 — 확인된 자료로 다시 읽는 기록.",
-         history_body(), "history.html", "20261208h")
+         history_body(), "history.html", "20261208i")
     page("solidarity.html", "연대 & 나눔 — 월간 미추",
          "자립청년, 보편복지, 가톨릭재단 순수 후원 연계를 소개하는 지면입니다.",
          SOLIDARITY_BODY, "solidarity.html")

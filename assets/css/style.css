@@ -1730,7 +1730,7 @@ a.info-card:hover h3 { color: var(--pink); }
 }
 
 /* 편 본문 */
-.ep { margin-top: 46px; }
+.episode { margin-top: 46px; }
 .ep-head {
   border-bottom: 1px solid var(--ink);
   padding-bottom: 14px;
@@ -2035,7 +2035,7 @@ a.info-card:hover h3 { color: var(--pink); }
 
 @media (max-width: 560px) {
   .readbox { padding: 16px 16px 18px; }
-  .ep { margin-top: 36px; }
+  .episode { margin-top: 36px; }
   .longform h2.ep-h2 { margin-top: 42px; }
   .ep-fig { max-width: 100%; }
   .tbl th, .tbl td { padding: 7px 8px; }
