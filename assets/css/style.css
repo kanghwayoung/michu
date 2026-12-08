@@ -2018,6 +2018,12 @@ a.info-card:hover h3 { color: var(--pink); }
   .tbl--terms { min-width: 560px; }
   .tbl--photos { min-width: 520px; }
   .tbl--sources { min-width: 820px; }
+  /* 제2편 표 */
+  .tbl--sources2 { min-width: 820px; }
+  .tbl--names13 { min-width: 700px; }
+  .tbl--grades { min-width: 700px; }
+  .tbl--nametimeline { min-width: 560px; }
+  .tbl--usages { min-width: 480px; }
 }
 .tbl a {
   color: inherit;

@@ -28,7 +28,20 @@ ROOT = Path(__file__).resolve().parent
 SITE = "https://kanghwayoung.github.io/michu"
 OG_IMAGE = f"{SITE}/assets/img/og-cover.png"
 DATE = "2026-12-06"
-ASSET_V = "20261208d"
+ASSET_V = "20261208e"
+
+# 표지 '이달의 지면'의 역사 연재 줄은 회차 목록에서 만든다.
+_EP = sorted(YEOSU_EPISODES, key=lambda e: e["num"])
+_EP_LAST = _EP[-1]
+_EP_LABEL = "역사 연재 &middot; 1019 여순사건 &middot; " + (
+    "제1편" if len(_EP) == 1 else f"제1편~제{_EP_LAST['num']}편"
+)
+_EP_TITLE = (
+    _EP[0]["list_title"]
+    if len(_EP) == 1
+    else " &middot; ".join(e["list_title"] for e in _EP)
+)
+_EP_DESC = ", ".join(f"제{e['num']}편 {e['list_title']}" for e in _EP)
 
 HOME = "https://kanghwayoung.com"
 KAKAO = "https://open.kakao.com/o/gtXM7IVi"
@@ -404,8 +417,8 @@ INDEX_BODY = f"""    <h1 class="visually-hidden">월간 미추 — 조국혁신�
         <a class="row" href="history.html">
           <figure class="thumb"><img src="assets/img/yeosu-ep1-photo1.jpg" alt="여수·순천 10·19사건 당시 검거된 사람들 (한국민족문화대백과사전)" width="699" height="1200" loading="lazy"></figure>
           <div class="row-body">
-            <p class="label">역사 연재 &middot; 1019 여순사건 &middot; 제1편</p>
-            <h3 class="row-title">여순 10·19는 무엇인가</h3>
+            <p class="label">{_EP_LABEL}</p>
+            <h3 class="row-title">{_EP_TITLE}</h3>
             <p class="row-dek">여순 10·19, 기억과 기록 &mdash; 확인된 자료로 다시 읽는 연재</p>
             <p class="row-go">읽기 &rarr;</p>
             <p class="row-credit">사진 한국민족문화대백과사전 (저작권 중앙일보, 공공누리 제0유형)</p>
@@ -714,10 +727,11 @@ def _tbl(key: str) -> str:
     for r, row in enumerate(t["rows"]):
         cells = []
         for i, c in enumerate(row):
-            cls = ' class="num"' if (i == 0 and key in ("sources", "chrono")) else ""
+            first = i == 0 and key in ("sources", "sources2", "chrono")
+            cls = ' class="num"' if first else ""
             label = labels.get((r, i))
             cells.append(
-                f"<td{cls}>{_inline(c, fn=not (i == 0 and key == 'sources'), url_label=label)}</td>"
+                f"<td{cls}>{_inline(c, fn=not (i == 0 and key in ('sources', 'sources2')), url_label=label)}</td>"
             )
         rows.append("            <tr>" + "".join(cells) + "</tr>")
     return (
@@ -1187,8 +1201,8 @@ def main() -> None:
          "카드뉴스와 칼럼, 현장 노트를 매거진 안에서 읽습니다.",
          POLICY_BODY, "policy.html")
     page("history.html", "여순 10·19, 기억과 기록 — 월간 미추",
-         "여순 10·19 심층 연재. 제1편 여순 10·19는 무엇인가 — 확인된 자료로 다시 읽는 기록.",
-         history_body(), "history.html", "20261208k")
+         f"여순 10·19 심층 연재. {_EP_DESC} — 확인된 자료로 다시 읽는 기록.",
+         history_body(), "history.html", "20261208l")
     page("solidarity.html", "연대 & 나눔 — 월간 미추",
          "자립청년, 보편복지, 가톨릭재단 순수 후원 연계를 소개하는 지면입니다.",
          SOLIDARITY_BODY, "solidarity.html")
