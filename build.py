@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parent
 SITE = "https://kanghwayoung.github.io/michu"
 OG_IMAGE = f"{SITE}/assets/img/og-cover.png"
 DATE = "2026-12-06"
-ASSET_V = "20261208m"
+ASSET_V = "20261208n"
 
 # 표지 '이달의 지면'의 역사 연재 줄은 회차 목록에서 만든다.
 _EP = sorted(YEOSU_EPISODES, key=lambda e: e["num"])
@@ -359,10 +359,12 @@ INDEX_BODY = f"""    <h1 class="visually-hidden">월간 미추 — 조국혁신�
       </div>
     </section>
 
-    <section class="section act-sec" aria-labelledby="activities-title">
-      <div class="act-head">
-        <p class="label">OUR ACTIVITIES</p>
-        <h2 class="sec-title" id="activities-title">우리의 활동</h2>
+    <section class="section" aria-labelledby="activities-title">
+      <div class="sec-head">
+        <div>
+          <p class="label">OUR ACTIVITIES</p>
+          <h2 class="sec-title" id="activities-title">우리의 활동</h2>
+        </div>
         <a class="more" href="activities.html">전체 보기 &rarr;</a>
       </div>
       <div class="act-mini">

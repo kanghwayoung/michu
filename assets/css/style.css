@@ -329,27 +329,14 @@ main { display: block; }
 [data-lightbox] { cursor: zoom-in; }
 
 /* 표지 '우리의 활동' — 표지 사진이 주인공이 되도록 2×2 작은 썸네일 */
-.act-sec {
-  display: grid;
-  grid-template-columns: 1fr 360px;
-  gap: clamp(20px, 4vw, 46px);
-  align-items: start;
-  border-top: 1px solid var(--rule);
-  padding-top: 18px;
-}
-.act-head .sec-title { margin: 6px 0 0; }
-.act-head .more { display: inline-block; margin-top: 16px; }
 .act-mini {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: clamp(10px, 1.6vw, 14px);
+  gap: clamp(9px, 1.5vw, 13px);
+  max-width: 360px;
 }
 .act-mini a { display: block; }
 .act-mini figure { margin: 0; }
-@media (max-width: 620px) {
-  .act-sec { grid-template-columns: 1fr; gap: 16px; }
-  .act-head .more { margin-top: 12px; }
-}
 .act-mini-thumb {
   aspect-ratio: 3 / 2;
   overflow: hidden;

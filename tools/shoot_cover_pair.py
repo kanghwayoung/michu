@@ -16,7 +16,7 @@ with sync_playwright() as p:
     pg.wait_for_timeout(800)
     y = pg.evaluate("""() => {
       const c=document.querySelector('.cover').getBoundingClientRect();
-      const s=document.querySelector('.act-sec').getBoundingClientRect();
+      const s=document.querySelector('#activities-title').closest('section').getBoundingClientRect();
       return {top: c.top + window.scrollY - 10, bottom: s.bottom + window.scrollY + 10,
               left: c.left - 10, width: c.width + 20};
     }""")
