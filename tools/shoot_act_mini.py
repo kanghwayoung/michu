@@ -8,7 +8,7 @@ from playwright.sync_api import sync_playwright
 
 PREFIX = sys.argv[1] if len(sys.argv) > 1 else "actmini"
 MODE = sys.argv[2] if len(sys.argv) > 2 else "file"
-CB = sys.argv[3] if len(sys.argv) > 3 else "20261208m"
+CB = sys.argv[3] if len(sys.argv) > 3 else "20261208n"
 OUT = "/workspace/attachments/2026-12-08"
 
 if MODE == "live":
@@ -29,11 +29,11 @@ with sync_playwright() as p:
         pg.screenshot(path=f"{OUT}/{PREFIX}-{tag}-표지.png", full_page=True)
         m = pg.evaluate("""() => {
           const q=s=>document.querySelector(s); const r=e=>e?e.getBoundingClientRect():null;
-          const box=e=>e?[Math.round(e.width),Math.round(e.height)]:null;
+          const box=e=>e?[e.offsetWidth,e.offsetHeight]:null;
           const cov=r(q('.cover .ph')), mini=r(q('.act-mini')), th=r(q('.act-mini-thumb'));
-          const sec=q('.act-sec');
+          const sec=q('#activities-title').closest('section');
           return {coverPhoto:box(cov), miniGrid:box(mini), thumb:box(th),
-                  sectionHeight:sec&&Math.round(sec.getBoundingClientRect().height),
+                  sectionHeight:sec?sec.offsetHeight:null,
                   caps:[...document.querySelectorAll('.act-mini-cap')].map(e=>Math.round(e.getBoundingClientRect().height)),
                   thumbs:document.querySelectorAll('.act-mini-thumb').length};
         }""")

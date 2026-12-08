@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 
 OUT = "/workspace/attachments/2026-12-08"
 BASE = "https://kanghwayoung.github.io/michu"
-CB = "20261208m"
+CB = "20261208n"
 
 with sync_playwright() as p:
     env = {"LD_LIBRARY_PATH": "/workspace/sysroot/usr/lib/x86_64-linux-gnu:"
@@ -18,14 +18,14 @@ with sync_playwright() as p:
         pg.wait_for_timeout(300)
         pg.screenshot(path=f"{OUT}/live-{tag}-표지.png", full_page=True)
         m = pg.evaluate("""() => {
-          const q=s=>document.querySelector(s); const box=e=>e?[Math.round(e.width),Math.round(e.height)]:null;
+          const q=s=>document.querySelector(s); const box=e=>e?[e.offsetWidth,e.offsetHeight]:null;
           const cov=q('.cover .ph'), mini=q('.act-mini'), th=q('.act-mini-thumb');
           const links=[...document.querySelectorAll('.act-mini a')].map(a=>a.getAttribute('href'));
           const caps=[...document.querySelectorAll('.act-mini-cap')].map(c=>c.textContent.trim());
           const imgs=[...document.querySelectorAll('.act-mini img')].map(i=>({src:i.getAttribute('src'),ok:i.complete&&i.naturalWidth>0}));
-          const css=getComputedStyle(q('.act-sec')).gridTemplateColumns;
-          return {coverPhoto:box(cov), miniGrid:box(mini), thumb:box(th), cols:css,
-                  links, caps, imgs, sectionH:Math.round(q('.act-sec').getBoundingClientRect().height)};
+          const sec=q('#activities-title').closest('section');
+          return {coverPhoto:box(cov), miniGrid:box(mini), thumb:box(th),
+                  links, caps, imgs, sectionH:sec?sec.offsetHeight:null};
         }""")
         print(tag, m)
         # 활동 지면: 사진 5장 그대로인지

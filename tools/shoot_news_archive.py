@@ -4,7 +4,7 @@ import sys
 from playwright.sync_api import sync_playwright
 
 MODE = sys.argv[1] if len(sys.argv) > 1 else "file"
-URL = ("https://kanghwayoung.github.io/michu/news.html?v=20261208m"
+URL = ("https://kanghwayoung.github.io/michu/news.html?v=20261208n"
        if MODE == "live" else "file:///workspace/work/michu-web/news.html")
 OUT = "/workspace/attachments/2026-12-08"
 
