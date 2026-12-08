@@ -8,6 +8,8 @@ gallery·voice·archive)과 404 페이지를 만든다. 공통 머리글·메뉴
 본문 문자열을 고치고 `python3 build.py`를 다시 실행하면 된다.
 """
 
+import html
+import re
 from pathlib import Path
 
 from _content import (
@@ -20,6 +22,7 @@ from _content import (
     UPCOMING,
     ARCHIVE_NOTE,
 )
+from _yeosu import FIG_NOTE, SERIES, TABLES, YEOSU_EPISODES
 
 ROOT = Path(__file__).resolve().parent
 SITE = "https://kanghwayoung.github.io/michu"
@@ -107,7 +110,8 @@ SHARE = """  <div class="share">
   </div>"""
 
 
-def page(filename: str, title: str, desc: str, body: str, active: str) -> None:
+def page(filename: str, title: str, desc: str, body: str, active: str, asset_v: str = "") -> None:
+    v = asset_v or ASSET_V
     html = f"""<!doctype html>
 <html lang="ko">
 <head>
@@ -136,7 +140,7 @@ def page(filename: str, title: str, desc: str, body: str, active: str) -> None:
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/css/style.css?v={ASSET_V}">
+<link rel="stylesheet" href="assets/css/style.css?v={v}">
 
 <!-- ▼ 방문 통계 자리 — 아래 스크립트는 주석이라 지금은 동작하지 않습니다.
      Cloudflare Web Analytics 를 쓰려면 Cloudflare 대시보드에서 받은 토큰을 넣고 주석을 풀어 주세요.
@@ -172,7 +176,7 @@ def page(filename: str, title: str, desc: str, body: str, active: str) -> None:
   <p class="lb-count" aria-live="polite"></p>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="assets/js/main.js?v={ASSET_V}"></script>
+<script src="assets/js/main.js?v={v}"></script>
 </body>
 </html>
 """
@@ -663,34 +667,166 @@ POLICY_BODY = f"""    <div class="page-head">
     <p class="notice">카드뉴스와 노트는 원문(홈페이지&middot;블로그)에 실린 그대로 옮겼습니다. 언론사 기고는 링크로만 안내합니다. 숫자와 출처는 각 글에 적힌 확인 날짜를 따릅니다.</p>"""
 
 # --------------------------------------------------------------------------
-# 역사 연재
+# 역사 연재 — 여순 10·19, 기억과 기록
 # --------------------------------------------------------------------------
-HISTORY_BODY = """    <div class="page-head">
-      <p class="label">HISTORY &middot; 1019 여순사건 심층 연재</p>
-      <h1>역사 연재</h1>
-      <p class="lead">1948년 10월 19일, 여수&middot;순천에서 시작된 사건을 확인된 자료로 다시 읽는 심층 연재입니다.</p>
-    </div>
+_FN = re.compile(r"\[(\d{1,2})\]")
+_MK = re.compile(r"\((?:해석|증언|미확인)(?::[^)]*)?\)")
+_BOLD = re.compile(r"\*\*(.+?)\*\*", re.S)
+_URL = re.compile(r"https?://[^\s,<]+")
 
-    <div class="article-body">
-      <p>여순사건은 1948년 10월 19일 여수&middot;순천 일대에서 일어난 사건입니다. 이 연재는 그날의 기록과 그 이후를 살아낸 사람들의 삶을, 확인된 자료를 중심으로 차분히 따라갑니다.</p>
-      <p>지역에서 역사를 읽는 일은 지금 우리가 어디에 서 있는지를 확인하는 일입니다. 연재는 매 호 한 회씩 이어집니다.</p>
 
-      <div class="pending-box">
-        <p class="label">제1화</p>
-        <h2>준비 중</h2>
-        <p>12월 15일 창간호에서 제1화를 시작합니다. 자료 확인과 원고 준비가 끝나는 대로 이 자리에 올리고, 아래 회차 목록에 차례로 쌓습니다.</p>
-      </div>
+def _inline(text: str, fn: bool = True) -> str:
+    """원고 문장은 그대로 두고 표시만 입힌다(각주 번호·표식·굵게·링크)."""
+    t = html.escape(text, quote=False)
+    if fn:
+        t = _FN.sub(r'<sup class="fn">[\1]</sup>', t)
+    t = _MK.sub(lambda m: f'<span class="mk">{m.group(0)}</span>', t)
+    t = _BOLD.sub(r"<strong>\1</strong>", t)
+    t = _URL.sub(
+        lambda m: f'<a href="{m.group(0)}" target="_blank" rel="noopener">{m.group(0)}</a>', t
+    )
+    return t
 
-      <h3 class="sub">회차 목록</h3>
-      <ol class="episode-list">
-        <li>
-          <span class="ep">제1화</span>
-          <span class="ep-title">연재 예고 &mdash; 자료 확인&middot;원고 준비 중</span>
-          <span class="ep-date">창간호 예정</span>
-        </li>
-      </ol>
-      <p class="notice">연재가 시작되면 회차가 이 목록에 차례로 쌓입니다.</p>
-    </div>"""
+
+def _tbl(key: str) -> str:
+    t = TABLES[key]
+    widths = t.get("widths") or []
+    cols = "".join(f'<col style="width:{w}">' for w in widths)
+    head = "".join(f'<th scope="col">{_inline(h)}</th>' for h in t["head"])
+    rows = []
+    for row in t["rows"]:
+        cells = []
+        for i, c in enumerate(row):
+            cls = ' class="num"' if (i == 0 and key in ("sources", "chrono")) else ""
+            cells.append(f"<td{cls}>{_inline(c, fn=not (i == 0 and key == 'sources'))}</td>")
+        rows.append("            <tr>" + "".join(cells) + "</tr>")
+    return (
+        f'      <div class="tbl-wrap">\n'
+        f'        <table class="tbl tbl--{key}">\n'
+        f"          <colgroup>{cols}</colgroup>\n"
+        f"          <thead><tr>{head}</tr></thead>\n"
+        f"          <tbody>\n" + "\n".join(rows) + "\n          </tbody>\n"
+        f"        </table>\n"
+        f"      </div>"
+    )
+
+
+def _figures(fig: dict, ep_no: int) -> str:
+    items = []
+    for it in fig["items"]:
+        cap = f'[{it["name"]}] 한국민족문화대백과사전 (저작권 중앙일보, 공공누리 제0유형)'
+        items.append(
+            f'        <figure class="ep-fig">\n'
+            f'          <a href="{it["src"]}" data-gallery="ep{ep_no}" data-src="{it["src"]}">'
+            f'<img src="{it["src"]}" alt="{it["name"]} (한국민족문화대백과사전)" '
+            f'width="{it["w"]}" height="{it["h"]}" loading="lazy"></a>\n'
+            f'          <figcaption>{_inline(cap)}</figcaption>\n'
+            f'        </figure>'
+        )
+    return (
+        f'      <div class="ep-figs">\n'
+        f'        <p class="fig-label">{_inline(fig["label"].replace("**", ""))}</p>\n'
+        f'        <div class="fig-grid">\n' + "\n".join(items) + "\n        </div>\n"
+        f'        <p class="fig-credit">{_inline(fig["credit"])}</p>\n'
+        f'      </div>'
+    )
+
+
+def _blocks(blocks: list, ep_no: int) -> str:
+    out = []
+    for b in blocks:
+        kind = b[0]
+        if kind == "h2":
+            out.append(f'      <h2 class="ep-h2">{_inline(b[1])}</h2>')
+        elif kind == "h3":
+            out.append(f'      <h3 class="ep-h3">{_inline(b[1])}</h3>')
+        elif kind == "p":
+            out.append(f'      <p>{_inline(b[1])}</p>')
+        elif kind == "quote":
+            out.append(f'      <blockquote><p>{_inline(b[1])}</p></blockquote>')
+        elif kind == "ul":
+            items = "\n".join(f"        <li>{_inline(x)}</li>" for x in b[1])
+            out.append("      <ul>\n" + items + "\n      </ul>")
+        elif kind == "figure":
+            out.append(_figures(b[1], ep_no))
+        elif kind == "fig-note":
+            out.append(
+                f'      <p class="fig-note">{_inline(FIG_NOTE["text"], fn=False)} &mdash; '
+                f'<a href="{FIG_NOTE["href"]}" target="_blank" rel="noopener">'
+                f'{FIG_NOTE["link_text"]}</a></p>'
+            )
+        elif kind == "preview":
+            out.append(
+                f'      <div class="next-ep">\n'
+                f'        <p class="label">{b[2]}</p>\n'
+                f'        <p class="next-line">{_inline(b[1])}</p>\n'
+                f"      </div>"
+            )
+        elif kind == "details":
+            out.append(
+                f'      <details class="data-block">\n'
+                f'        <summary>{_inline(b[1])}</summary>\n'
+                f'        <div class="db-body">\n' + _blocks(b[2], ep_no) + "\n        </div>\n"
+                f"      </details>"
+            )
+        elif kind == "table":
+            out.append(_tbl(b[1]))
+        else:
+            raise ValueError(f"알 수 없는 블록: {kind}")
+    return "\n".join(out)
+
+
+def history_body() -> str:
+    """여순 10·19 연재 지면. YEOSU_EPISODES 를 그대로 그린다."""
+    eps = YEOSU_EPISODES
+    total = SERIES["total"]
+    latest = max(e["num"] for e in eps)
+
+    toc = []
+    for e in eps:
+        cur = " is-current" if e["num"] == latest else ""
+        toc.append(
+            f'        <li class="ep-row{cur}">\n'
+            f'          <span class="ep">제{e["num"]}편</span>\n'
+            f'          <a class="ep-title" href="#ep{e["num"]}">{e["list_title"]}</a>\n'
+            f'          <span class="ep-date">{e["issue"]}</span>\n'
+            f"        </li>"
+        )
+
+    arts = []
+    for e in eps:
+        read = "\n".join(f"          <li>{_inline(x)}</li>" for x in e["readbox"][1:])
+        arts.append(
+            f'    <article class="ep" id="ep{e["num"]}">\n'
+            f'      <header class="ep-head">\n'
+            f'        <h2 class="ep-title">{_inline(e["title"])}</h2>\n'
+            f'        <p class="ep-meta">{_inline(e["meta"])}</p>\n'
+            f"      </header>\n"
+            f'      <p class="standfirst">{_inline(e["standfirst"])}</p>\n'
+            f'      <div class="readbox">\n'
+            f'        <p class="readbox-title">{_inline(e["readbox"][0])}</p>\n'
+            f"        <ul>\n{read}\n        </ul>\n"
+            f"      </div>\n"
+            f'      <div class="article-body longform">\n'
+            + _blocks(e["blocks"], e["num"]) + "\n"
+            f"      </div>\n"
+            f'      <p class="ep-colophon">{_inline(e["colophon"])}</p>\n'
+            f"    </article>"
+        )
+
+    return (
+        f'    <div class="page-head series-head">\n'
+        f'      <p class="label">{SERIES["label"]}</p>\n'
+        f'      <h1>{SERIES["title"]}</h1>\n'
+        f'      <p class="lead">{SERIES["lead"]}</p>\n'
+        f'      <p class="series-count">제{latest}편 / 전 {total}편 예정</p>\n'
+        f"    </div>\n\n"
+        f'    <nav class="ep-toc" aria-label="회차 목록">\n'
+        f'      <p class="toc-title">회차 목록</p>\n'
+        f'      <ol class="episode-list">\n' + "\n".join(toc) + "\n      </ol>\n"
+        f'      <p class="notice">{SERIES["next_due"]}</p>\n'
+        f"    </nav>\n\n" + "\n\n".join(arts)
+    )
 
 # --------------------------------------------------------------------------
 # 연대 & 나눔 — 우리별
@@ -1030,9 +1166,9 @@ def main() -> None:
     page("policy.html", "정책 & 칼럼 — 월간 미추",
          "카드뉴스와 칼럼, 현장 노트를 매거진 안에서 읽습니다.",
          POLICY_BODY, "policy.html")
-    page("history.html", "역사 연재 — 월간 미추",
-         "1019 여순사건 심층 연재. 확인된 자료로 다시 읽는 기록.",
-         HISTORY_BODY, "history.html")
+    page("history.html", "여순 10·19, 기억과 기록 — 월간 미추",
+         "여순 10·19 심층 연재. 제1편 여순 10·19는 무엇인가 — 확인된 자료로 다시 읽는 기록.",
+         history_body(), "history.html", "20261208d")
     page("solidarity.html", "연대 & 나눔 — 월간 미추",
          "자립청년, 보편복지, 가톨릭재단 순수 후원 연계를 소개하는 지면입니다.",
          SOLIDARITY_BODY, "solidarity.html")
