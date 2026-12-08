@@ -455,9 +455,7 @@ INDEX_BODY = f"""    <h1 class="visually-hidden">월간 미추 — 조국혁신�
         <h3>포토 갤러리</h3>
         <p>이달의 사진 아카이브 &rarr;</p>
       </a>
-    </div>
-
-    <p class="kakao-add"><a href="{KAKAO_CHANNEL}" target="_blank" rel="noopener">카카오톡 채널 추가</a></p>"""
+    </div>"""
 
 # --------------------------------------------------------------------------
 # 이슈 & 뉴스
