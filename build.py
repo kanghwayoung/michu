@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parent
 SITE = "https://kanghwayoung.github.io/michu"
 OG_IMAGE = f"{SITE}/assets/img/og-cover.png"
 DATE = "2026-12-06"
-ASSET_V = "20261208j"
+ASSET_V = "20261208k"
 
 # 표지 '이달의 지면'의 역사 연재 줄은 회차 목록에서 만든다.
 _EP = sorted(YEOSU_EPISODES, key=lambda e: e["num"])
@@ -578,7 +578,6 @@ NOTES_HTML = "\n".join(
 POLICY_BODY = f"""    <div class="page-head">
       <p class="label">POLICY &amp; COLUMN &middot; 12월호</p>
       <h1>정책 &amp; 칼럼</h1>
-      <p class="lead">카드뉴스와 현장 노트를 매거진 안에서 그대로 폅니다. 카드를 누르면 장마다 크게 보고 넘겨 볼 수 있고, 글은 접힌 제목을 눌러 전문을 읽습니다.</p>
     </div>
 
     <nav class="jump" aria-label="이 지면의 갈래">
