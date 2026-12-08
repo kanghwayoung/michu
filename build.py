@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parent
 SITE = "https://kanghwayoung.github.io/michu"
 OG_IMAGE = f"{SITE}/assets/img/og-cover.png"
 DATE = "2026-12-06"
-ASSET_V = "20261208e"
+ASSET_V = "20261208f"
 
 # 표지 '이달의 지면'의 역사 연재 줄은 회차 목록에서 만든다.
 _EP = sorted(YEOSU_EPISODES, key=lambda e: e["num"])
@@ -276,7 +276,7 @@ def _ongoing_block(o):
           <img src="assets/img/{o['img']}" alt="{o['alt']}" width="{o['img_w']}" height="{o['img_h']}" loading="lazy">
           <figcaption><span class="cap">{o['caption']}</span><span class="credit">{o['credit']}</span></figcaption>
         </figure>
-        <p class="story-flag"><span class="flag-no">진행 중 {o['no']}</span><span class="flag-round">{o['round']}</span><span class="flag-kicker">{o['kicker']}</span></p>
+        <p class="story-flag"><span class="flag-no">FOLLOW-UP {o['no']}</span><span class="flag-round">{o['round']}</span><span class="flag-kicker">{o['kicker']}</span></p>
         <h3 class="follow-title">{o['title']}</h3>
         <p class="follow-dek">{o['dek']}</p>
 {new_paras}        <dl class="facts">
@@ -292,11 +292,6 @@ def _ongoing_block(o):
             <ol class="tl">
 {_timeline_rows(o['timeline'])}            </ol>
           </div>
-          <div>
-            <h4 class="mini">다음 호에 확인할 것</h4>
-            <ul class="checks">
-{_check_rows(o['checks'])}            </ul>
-          </div>
         </div>
         <p class="srcline">출처: {_source_line(o['sources'])}</p>
       </article>
@@ -305,10 +300,9 @@ def _ongoing_block(o):
 
 def _brief_block(b):
     return f"""      <article class="brief">
-        <p class="story-flag"><span class="flag-no">진행 중 {b['no']}</span><span class="flag-round">{b['round']}</span><span class="flag-kicker">{b['kicker']}</span></p>
+        <p class="story-flag"><span class="flag-no">FOLLOW-UP {b['no']}</span><span class="flag-round">{b['round']}</span><span class="flag-kicker">{b['kicker']}</span></p>
         <h3 class="brief-title">{b['title']}</h3>
         <p class="brief-body">{b['body']}</p>
-        <p class="brief-check"><b>다음 호에 확인</b> &mdash; {b['check']}</p>
         <p class="srcline">출처: {_source_line(b['sources'])}</p>
       </article>
 """
@@ -465,26 +459,23 @@ NEWS_BODY = f"""    <div class="page-head">
     </div>
 
     <nav class="jump" aria-label="이 지면의 갈래">
-      <a href="#ongoing">진행 중 &mdash; 계속 따라가는 꼭지</a>
-      <a href="#archive">쌓이는 자료 &mdash; 웹자보&middot;보도자료</a>
+      <a href="#ongoing">FOLLOW-UP &mdash; 계속 따라가는 꼭지</a>
+      <a href="#archive">ARCHIVE &mdash; 웹자보&middot;보도자료</a>
       <a href="#upcoming">다가오는 일정 &mdash; 12월 15일 이후</a>
     </nav>
 
     <section class="section" id="ongoing" aria-labelledby="ongoing-title">
       <div class="sec-head">
         <div>
-          <p class="label">FOLLOW-UP</p>
-          <h2 class="sec-title" id="ongoing-title">진행 중</h2>
+          <h2 class="sec-title sec-title--en" id="ongoing-title">FOLLOW-UP</h2>
         </div>
-        <p class="sec-note">다음 호에 같은 자리에서 이어집니다.<br>새 보도가 나오면 덧붙이고, 없으면 그대로 둡니다.</p>
       </div>
 {ONGOING_HTML}{BRIEF_HTML}    </section>
 
     <section class="section" id="archive" aria-labelledby="archive-title">
       <div class="sec-head">
         <div>
-          <p class="label">ARCHIVE</p>
-          <h2 class="sec-title" id="archive-title">쌓이는 자료</h2>
+          <h2 class="sec-title sec-title--en" id="archive-title">ARCHIVE</h2>
         </div>
         <a class="more" href="https://rebuildingkoreaparty.kr/media/webzine" target="_blank" rel="noopener">조국혁신당 웹자보 전체 &rarr;</a>
       </div>
