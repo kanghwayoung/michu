@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parent
 SITE = "https://kanghwayoung.github.io/michu"
 OG_IMAGE = f"{SITE}/assets/img/og-cover.png"
 DATE = "2026-12-06"
-ASSET_V = "20261208i"
+ASSET_V = "20261208j"
 
 # 표지 '이달의 지면'의 역사 연재 줄은 회차 목록에서 만든다.
 _EP = sorted(YEOSU_EPISODES, key=lambda e: e["num"])
@@ -455,7 +455,7 @@ CAL_HTML = "\n".join(_cal_card(e) for e in UPCOMING)
 NEWS_BODY = f"""    <div class="page-head">
       <p class="label">ISSUE &amp; NEWS &middot; 12월호</p>
       <h1>이슈 &amp; 뉴스</h1>
-      <p class="lead">한 달에 한 번, 미추홀과 인천의 소식을 세 층으로 나눠 싣습니다. 계속 따라가는 꼭지와 쌓아 두는 자료, 12월 15일 이후에 열리는 일정입니다. 기사 원문은 옮기지 않고 제목&middot;요약&middot;출처&middot;원문 링크로 두었습니다.</p>
+      <p class="lead">기사 원문은 옮기지 않고 제목&middot;요약&middot;출처&middot;원문 링크로 두었습니다.</p>
     </div>
 
     <section class="section" id="ongoing" aria-labelledby="ongoing-title">
