@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parent
 SITE = "https://kanghwayoung.github.io/michu"
 OG_IMAGE = f"{SITE}/assets/img/og-cover.png"
 DATE = "2026-12-06"
-ASSET_V = "20261208f"
+ASSET_V = "20261208g"
 
 # 표지 '이달의 지면'의 역사 연재 줄은 회차 목록에서 만든다.
 _EP = sorted(YEOSU_EPISODES, key=lambda e: e["num"])
@@ -856,8 +856,6 @@ SOLIDARITY_BODY = f"""    <div class="page-head">
       <p class="lead">혼자서는 서기 어려운 사람 곁에 서는 일. 12월 창간호부터 매달 한 곳씩, 우리 동네에서 그 일을 하는 사람들과 그곳을 찾아갑니다.</p>
     </div>
 
-    <p class="series"><span class="series-tag">12월 창간호 &middot; 시리즈 1편</span> 다음 호에 2편이 이어집니다.</p>
-
     <article class="story lead-story">
       <p class="label">이달의 연대 &middot; 인천 미추홀구 용현동</p>
       <h2 class="story-title">퇴소하는 아이들을 위한 집, ‘우리별’</h2>
@@ -942,7 +940,7 @@ SOLIDARITY_BODY = f"""    <div class="page-head">
     <section class="donate-box" aria-labelledby="donate-title">
       <p class="label">SUPPORT &middot; 공식 안내</p>
       <h2 class="sec-title" id="donate-title">후원 안내</h2>
-      <p class="donate-lead">이 지면에 소개한 곳을 돕는 길은 각 기관의 공식 창구로 열려 있습니다. 이 안내는 다음 호에서도 같은 자리에 둡니다.</p>
+      <p class="donate-lead">이 지면에 소개한 곳을 돕는 길은 각 기관의 공식 창구로 열려 있습니다.</p>
       <dl>
         <dt>우리별</dt><dd>032-233-1318</dd>
         <dt>재단 후원</dt><dd>032-766-7942 &middot; 010-6499-1318 (전화&middot;문자)</dd>
