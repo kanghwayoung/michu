@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>검수용 (임시)</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #d9d9d9; }
+  iframe { display: block; border: 0; background: #FCFBF9; }
+</style>
+</head>
+<body>
+<script>
+  var q = new URLSearchParams(location.search);
+  var w = q.get('w') || '1440';
+  var f = document.createElement('iframe');
+  f.src = 'history.html';
+  f.width = w;
+  f.height = q.get('h') || '24000';
+  document.body.appendChild(f);
+</script>
+</body>
+</html>
