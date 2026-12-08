@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parent
 SITE = "https://kanghwayoung.github.io/michu"
 OG_IMAGE = f"{SITE}/assets/img/og-cover.png"
 DATE = "2026-12-06"
-ASSET_V = "20261208b"
+ASSET_V = "20261208c"
 
 HOME = "https://kanghwayoung.com"
 KAKAO = "https://open.kakao.com/o/gtXM7IVi"
@@ -465,7 +465,7 @@ NEWS_BODY = f"""    <div class="page-head">
         <a class="more" href="https://rebuildingkoreaparty.kr/media/webzine" target="_blank" rel="noopener">조국혁신당 웹자보 전체 &rarr;</a>
       </div>
       <p class="sec-lead">중앙당 웹자보와 보도자료는 보고 자료로 모읍니다. 이번 호에는 대표 두 건만 이미지로 싣고, 나머지는 목록으로 두었습니다. 이미지를 누르면 크게 볼 수 있습니다.</p>
-      <div class="wz-grid">
+      <div class="wz-grid arch-grid">
 {ARCHIVE_HTML}      </div>
       <div class="arch-cols">
         <div>
