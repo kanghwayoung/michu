@@ -13,7 +13,7 @@ from xml.etree import ElementTree as ET
 
 W = '{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
 SRC = sys.argv[1]
-PAGE = 'history.html'
+PAGE = sys.argv[2] if len(sys.argv) > 2 else 'history.html'
 
 z = zipfile.ZipFile(SRC)
 root = ET.fromstring(z.read('word/document.xml'))
