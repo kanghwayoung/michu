@@ -1710,7 +1710,15 @@ a.info-card:hover h3 { color: var(--pink); }
   color: var(--gray);
   text-transform: uppercase;
 }
-.ep-toc .episode-list li { align-items: center; padding: 12px 0; }
+.ep-toc .episode-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 12px 0;
+}
+.ep-toc .episode-list li .ep { flex: 0 0 52px; }
+.ep-toc .episode-list li .ep-name { flex: 1 1 auto; }
+.ep-toc .episode-list li .ep-date { flex: 0 0 auto; }
 .episode-list .ep-row.is-current .ep { color: var(--pink); }
 .episode-list a.ep-name { color: var(--ink); font-size: 13.5px; }
 .episode-list a.ep-name:hover { color: var(--pink); }
