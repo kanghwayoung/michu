@@ -458,12 +458,6 @@ NEWS_BODY = f"""    <div class="page-head">
       <p class="lead">한 달에 한 번, 미추홀과 인천의 소식을 세 층으로 나눠 싣습니다. 계속 따라가는 꼭지와 쌓아 두는 자료, 12월 15일 이후에 열리는 일정입니다. 기사 원문은 옮기지 않고 제목&middot;요약&middot;출처&middot;원문 링크로 두었습니다.</p>
     </div>
 
-    <nav class="jump" aria-label="이 지면의 갈래">
-      <a href="#ongoing">FOLLOW-UP &mdash; 계속 따라가는 꼭지</a>
-      <a href="#archive">ARCHIVE &mdash; 웹자보&middot;보도자료</a>
-      <a href="#upcoming">다가오는 일정 &mdash; 12월 15일 이후</a>
-    </nav>
-
     <section class="section" id="ongoing" aria-labelledby="ongoing-title">
       <div class="sec-head">
         <div>
