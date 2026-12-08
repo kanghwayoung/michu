@@ -402,6 +402,20 @@ main { display: block; }
   font-size: 11.5px;
   color: var(--gray);
 }
+.row-dek {
+  margin: 6px 0 0;
+  font-size: clamp(12px, 2.9vw, 13px);
+  line-height: 1.6;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.row-credit {
+  margin: 8px 0 0;
+  font-size: 10px;
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: var(--gray);
+}
 .row:hover .row-title { color: var(--pink); }
 @media (max-width: 430px) {
   .row { grid-template-columns: 96px 1fr; }

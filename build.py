@@ -399,11 +399,13 @@ INDEX_BODY = f"""    <h1 class="visually-hidden">월간 미추 — 조국혁신�
           </div>
         </a>
         <a class="row" href="history.html">
-          <figure class="thumb ph"><div><span>역사</span><small>제1화 준비 중</small></div></figure>
+          <figure class="thumb"><img src="assets/img/yeosu-ep1-photo1.jpg" alt="여수·순천 10·19사건 당시 검거된 사람들 (한국민족문화대백과사전)" width="699" height="1200" loading="lazy"></figure>
           <div class="row-body">
-            <p class="label">역사 연재 &middot; 1019 여순사건 &middot; 제1화</p>
-            <h3 class="row-title">우리가 기억해야 할 이름들 &mdash; 심층 연재 시작</h3>
+            <p class="label">역사 연재 &middot; 1019 여순사건 &middot; 제1편</p>
+            <h3 class="row-title">여순 10·19는 무엇인가</h3>
+            <p class="row-dek">여순 10·19, 기억과 기록 &mdash; 확인된 자료로 다시 읽는 연재</p>
             <p class="row-go">읽기 &rarr;</p>
+            <p class="row-credit">사진 한국민족문화대백과사전 (저작권 중앙일보, 공공누리 제0유형)</p>
           </div>
         </a>
         <a class="row" href="solidarity.html">
@@ -675,16 +677,25 @@ _BOLD = re.compile(r"\*\*(.+?)\*\*", re.S)
 _URL = re.compile(r"https?://[^\s,<]+")
 
 
-def _inline(text: str, fn: bool = True) -> str:
-    """원고 문장은 그대로 두고 표시만 입힌다(각주 번호·표식·굵게·링크)."""
+def _inline(text: str, fn: bool = True, url_label: str = None) -> str:
+    """원고 문장은 그대로 두고 표시만 입힌다(각주 번호·표식·굵게·링크).
+
+    url_label 을 주면 그 셀의 링크에 보이는 글자만 줄이고, href 와 title 에는
+    원문 주소를 그대로 둔다(표 폭을 잡기 위한 표시일 뿐, 데이터는 손대지 않는다).
+    """
     t = html.escape(text, quote=False)
     if fn:
         t = _FN.sub(r'<sup class="fn">[\1]</sup>', t)
     t = _MK.sub(lambda m: f'<span class="mk">{m.group(0)}</span>', t)
     t = _BOLD.sub(r"<strong>\1</strong>", t)
-    t = _URL.sub(
-        lambda m: f'<a href="{m.group(0)}" target="_blank" rel="noopener">{m.group(0)}</a>', t
-    )
+
+    def _a(m):
+        url = m.group(0)
+        shown = url_label or url
+        title = f' title="{url}"' if shown != url else ""
+        return f'<a href="{url}" target="_blank" rel="noopener"{title}>{shown}</a>'
+
+    t = _URL.sub(_a, t)
     return t
 
 
@@ -693,12 +704,16 @@ def _tbl(key: str) -> str:
     widths = t.get("widths") or []
     cols = "".join(f'<col style="width:{w}">' for w in widths)
     head = "".join(f'<th scope="col">{_inline(h)}</th>' for h in t["head"])
+    labels = t.get("url_labels") or {}
     rows = []
-    for row in t["rows"]:
+    for r, row in enumerate(t["rows"]):
         cells = []
         for i, c in enumerate(row):
             cls = ' class="num"' if (i == 0 and key in ("sources", "chrono")) else ""
-            cells.append(f"<td{cls}>{_inline(c, fn=not (i == 0 and key == 'sources'))}</td>")
+            label = labels.get((r, i))
+            cells.append(
+                f"<td{cls}>{_inline(c, fn=not (i == 0 and key == 'sources'), url_label=label)}</td>"
+            )
         rows.append("            <tr>" + "".join(cells) + "</tr>")
     return (
         f'      <div class="tbl-wrap">\n'
