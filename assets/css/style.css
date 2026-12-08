@@ -1710,6 +1710,7 @@ a.info-card:hover h3 { color: var(--pink); }
   color: var(--gray);
   text-transform: uppercase;
 }
+.ep-toc .episode-list li { align-items: center; padding: 12px 0; }
 .episode-list .ep-row.is-current .ep { color: var(--pink); }
 .episode-list a.ep-name { color: var(--ink); font-size: 13.5px; }
 .episode-list a.ep-name:hover { color: var(--pink); }
@@ -1857,8 +1858,9 @@ a.info-card:hover h3 { color: var(--pink); }
 
 /* 사진 */
 .ep-figs { margin: 28px 0 0; }
-.fig-label {
+.longform .fig-label {
   margin: 0 0 14px;
+  font-family: var(--sans);
   font-size: 11.5px;
   letter-spacing: 0.02em;
   color: var(--gray);
@@ -1886,13 +1888,14 @@ a.info-card:hover h3 { color: var(--pink); }
   color: var(--gray);
   text-align: left;
 }
-.fig-credit {
+.longform .fig-credit {
   margin: 14px 0 0;
+  font-family: var(--sans);
   font-size: 10.5px;
   line-height: 1.7;
   color: var(--gray);
 }
-.fig-note {
+.longform .fig-note {
   margin: 16px 0 0;
   padding: 12px 14px;
   border: 1px dashed var(--rule);
@@ -1901,11 +1904,11 @@ a.info-card:hover h3 { color: var(--pink); }
   line-height: 1.85;
   color: var(--gray);
 }
-.fig-note a {
+.longform .fig-note a {
   color: var(--ink);
   border-bottom: 1px solid var(--rule);
 }
-.fig-note a:hover { color: var(--pink); border-color: var(--pink); }
+.longform .fig-note a:hover { color: var(--pink); border-color: var(--pink); }
 
 /* 접이식 자료 블록 */
 .data-block {
@@ -1945,7 +1948,7 @@ a.info-card:hover h3 { color: var(--pink); }
 .tbl {
   border-collapse: collapse;
   width: 100%;
-  min-width: 520px;
+  min-width: 0;
   font-family: var(--sans);
 }
 .tbl th,
@@ -1973,11 +1976,14 @@ a.info-card:hover h3 { color: var(--pink); }
   color: #55555D;
   white-space: nowrap;
 }
-.tbl--numbers { min-width: 640px; }
-.tbl--chrono { min-width: 620px; }
-.tbl--terms { min-width: 560px; }
-.tbl--photos { min-width: 520px; }
-.tbl--sources { min-width: 900px; }
+.tbl a { font-size: 10px; line-height: 1.55; }
+@media (max-width: 700px) {
+  .tbl--numbers { min-width: 640px; }
+  .tbl--chrono { min-width: 620px; }
+  .tbl--terms { min-width: 560px; }
+  .tbl--photos { min-width: 520px; }
+  .tbl--sources { min-width: 820px; }
+}
 .tbl a {
   color: inherit;
   border-bottom: 1px solid var(--rule);
@@ -1991,8 +1997,14 @@ a.info-card:hover h3 { color: var(--pink); }
   padding-top: 18px;
   border-top: 1px solid var(--ink);
 }
-.next-ep .label { margin: 0 0 8px; color: var(--pink); }
-.next-line {
+.longform .next-ep .label {
+  margin: 0 0 8px;
+  font-family: var(--sans-en);
+  font-size: 9.5px;
+  letter-spacing: 0.18em;
+  color: var(--pink);
+}
+.longform .next-line {
   margin: 0;
   font-family: var(--serif-kr);
   font-size: clamp(15px, 3.9vw, 16.5px);
