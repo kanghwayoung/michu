@@ -1852,10 +1852,10 @@ a.info-card:hover h3 { color: var(--pink); }
 /* 각주 번호 · 표식 */
 .fn {
   font-family: var(--sans-en);
-  font-size: 9px;
+  font-size: 9.5px;
   letter-spacing: 0;
-  color: #9A9AA1;
-  vertical-align: 0.42em;
+  color: #8E8E96;
+  vertical-align: 0.4em;
 }
 .mk {
   font-size: 0.84em;
