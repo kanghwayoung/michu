@@ -20,7 +20,6 @@ from _content import (
     ARCHIVE_PARTY,
     ARCHIVE_LOCAL,
     UPCOMING,
-    ARCHIVE_NOTE,
 )
 from _yeosu import FIG_NOTE, SERIES, TABLES, YEOSU_EPISODES
 
@@ -506,7 +505,6 @@ NEWS_BODY = f"""    <div class="page-head">
 {LOCAL_HTML}          </ul>
         </div>
       </div>
-      <p class="notice">{ARCHIVE_NOTE}</p>
     </section>
 
     <section class="section" id="upcoming" aria-labelledby="upcoming-title">
