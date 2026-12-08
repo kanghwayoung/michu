@@ -788,7 +788,7 @@ def history_body() -> str:
         toc.append(
             f'        <li class="ep-row{cur}">\n'
             f'          <span class="ep">제{e["num"]}편</span>\n'
-            f'          <a class="ep-title" href="#ep{e["num"]}">{e["list_title"]}</a>\n'
+            f'          <a class="ep-name" href="#ep{e["num"]}">{e["list_title"]}</a>\n'
             f'          <span class="ep-date">{e["issue"]}</span>\n'
             f"        </li>"
         )
@@ -1168,7 +1168,7 @@ def main() -> None:
          POLICY_BODY, "policy.html")
     page("history.html", "여순 10·19, 기억과 기록 — 월간 미추",
          "여순 10·19 심층 연재. 제1편 여순 10·19는 무엇인가 — 확인된 자료로 다시 읽는 기록.",
-         history_body(), "history.html", "20261208e")
+         history_body(), "history.html", "20261208f")
     page("solidarity.html", "연대 & 나눔 — 월간 미추",
          "자립청년, 보편복지, 가톨릭재단 순수 후원 연계를 소개하는 지면입니다.",
          SOLIDARITY_BODY, "solidarity.html")

@@ -1711,8 +1711,8 @@ a.info-card:hover h3 { color: var(--pink); }
   text-transform: uppercase;
 }
 .episode-list .ep-row.is-current .ep { color: var(--pink); }
-.episode-list a.ep-title { color: var(--ink); }
-.episode-list a.ep-title:hover { color: var(--pink); }
+.episode-list a.ep-name { color: var(--ink); font-size: 13.5px; }
+.episode-list a.ep-name:hover { color: var(--pink); }
 .episode-list .ep-note {
   grid-column: 2 / -1;
   margin: 3px 0 0;
