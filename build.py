@@ -10,13 +10,22 @@ gallery·voice·archive)과 404 페이지를 만든다. 공통 머리글·메뉴
 
 from pathlib import Path
 
-from _content import NOTES
+from _content import (
+    NOTES,
+    ONGOING_FEATURES,
+    ONGOING_BRIEFS,
+    ARCHIVE_FEATURED,
+    ARCHIVE_PARTY,
+    ARCHIVE_LOCAL,
+    UPCOMING,
+    ARCHIVE_NOTE,
+)
 
 ROOT = Path(__file__).resolve().parent
 SITE = "https://kanghwayoung.github.io/michu"
 OG_IMAGE = f"{SITE}/assets/img/og-cover.png"
 DATE = "2026-12-06"
-ASSET_V = "20261207h"
+ASSET_V = "20261208a"
 
 HOME = "https://kanghwayoung.com"
 KAKAO = "https://open.kakao.com/o/gtXM7IVi"
@@ -196,144 +205,115 @@ U_URIBYEOL = "https://www.catholictimes.org/article/20261113500047"
 U_YISM_GROUPHOME = "https://www.catholictimes.org/article/20260126500191"
 
 # --------------------------------------------------------------------------
-# 이슈 & 뉴스 항목 (썸네일 · 제목 · 한 줄 요약 · 출처 · 원문)
+# 이슈 & 뉴스 — 세 층 구조 (2026-12-08 개편)
+#   본문 데이터는 _content.py의 ONGOING_FEATURES · ONGOING_BRIEFS ·
+#   ARCHIVE_FEATURED · ARCHIVE_PARTY · ARCHIVE_LOCAL · UPCOMING 에서 온다.
+#   지면을 고칠 때는 _content.py만 손대면 된다.
 # --------------------------------------------------------------------------
-NEWS_ITEMS = [
-    {
-        "cat": "조국혁신당",
-        "date": "2026.12.06",
-        "title": "조국혁신당, 독도 방문 프로그램 일정 연기",
-        "summary": "동해상 풍랑주의보로 12월 7~9일 2박 3일 일정을 연기했습니다. 선박 예약까지 마쳤지만 기상 악화로 참여자 안전을 먼저 판단했다고 밝혔습니다.",
-        "img": "news-party-1.jpg",
-        "alt": "조국혁신당 독도 방문 일정 연기 안내 웹자보",
-        "src": "조국혁신당 웹자보 · 보도자료",
-        "url": "https://rebuildingkoreaparty.kr/media/webzine/detail/10001",
-    },
-    {
-        "cat": "조국혁신당",
-        "date": "2026.12.06",
-        "title": "“법관 여러분, 자중하십시오” — 조희대 탄핵 반대 움직임 규탄",
-        "summary": "조희대 대법원장 탄핵에 반대하는 법관들의 집단행동을 규탄하고, 민주당에는 9일 의원총회 보고와 당일 국회 본회의 처리를 촉구했습니다.",
-        "img": "news-party-2.jpg",
-        "alt": "법관 여러분 자중하십시오 조국혁신당 웹자보",
-        "src": "조국혁신당 웹자보",
-        "url": "https://rebuildingkoreaparty.kr/media/webzine/detail/9998",
-    },
-    {
-        "cat": "조국혁신당",
-        "date": "2026.12.03",
-        "title": "“내란 청산·사법 개혁은 물론 민생 돌봄을 본격화해야”",
-        "summary": "이재명 대통령의 민생대전환위원회 구성 지시를 환영하며, 불평등 해소와 민생·복지 대연합을 지금 정치가 해야 할 일로 꼽았습니다.",
-        "img": "news-party-3.jpg",
-        "alt": "내란 청산과 사법 개혁은 물론 민생 돌봄을 본격화해야 합니다 웹자보",
-        "src": "조국혁신당 웹자보",
-        "url": "https://rebuildingkoreaparty.kr/media/webzine/detail/9977",
-    },
-    {
-        "cat": "미추홀구",
-        "date": "2026.12.05",
-        "title": "미추홀구 신청사 설계안 공개…연면적 3만5,200㎡·주차 737대",
-        "summary": "4일 주민설명회에서 새 설계안을 공개했습니다. 연면적을 2만5,750㎡에서 3만5,200㎡로 늘리고 주차는 630대에서 737대로 확충합니다. 총사업비는 기존 800억 원을 넘을 전망입니다.",
-        "img": "news-michu-1.jpg",
-        "alt": "미추홀구 신청사 건립 주민설명회 장면",
-        "src": "경인일보 2026.12.05",
-        "url": "https://www.kyeongin.com/article/1776030",
-    },
-    {
-        "cat": "미추홀구",
-        "date": "2026.12.04",
-        "title": "미추홀구의회, 제3회 추경 수정 가결…난임시술비 2억 원 증액",
-        "summary": "기정예산보다 약 320억 원 늘어난 1조2,874억 원 규모 추경을 처리했습니다. 난임시술비 지원에 구비 2억 원을 더했고, 내년 본예산 심사는 12월 18일 본회의에서 마무리됩니다.",
-        "img": "news-michu-2.jpg",
-        "alt": "미추홀구의회 본회의 장면",
-        "src": "자치의정 2026.12.04",
-        "url": "https://www.jachiuijeong.co.kr/ko-kr/articles/7590",
-    },
-    {
-        "cat": "미추홀구",
-        "date": "2026.12.04",
-        "title": "포레나미추홀 공개공지, 금연구역으로 지정",
-        "summary": "12월 1일부터 아인병원 앞 공개공지가 금연구역이 됐습니다. 내년 2월 말까지 계도한 뒤 3월부터 과태료를 부과합니다. 개정 조례를 현장에 적용한 첫 사례입니다.",
-        "img": "news-michu-3.jpg",
-        "alt": "포레나미추홀 공개공지 전경",
-        "src": "인천교육일보 2026.12.04",
-        "url": "https://www.in-ed.co.kr/news/articleView.html?idxno=35658",
-    },
-    {
-        "cat": "미추홀구",
-        "date": "2026.12.01",
-        "title": "영화공간주안, 12월 3일부터 장르 영화 6편 상영",
-        "summary": "‘완벽한 초대’, 4K 리마스터링 ‘인사이드 르윈’, ‘고래의 바다’ 등 6편을 상영합니다. 상영 시간표와 예매는 영화공간주안 누리집에서 확인할 수 있습니다.",
-        "img": "news-michu-4.jpg",
-        "alt": "영화 고래의 바다 포스터",
-        "src": "국제뉴스 2026.12.01",
-        "url": "https://www.gukjenews.com/news/articleView.html?idxno=3768605",
-    },
-    {
-        "cat": "인천시·의정",
-        "date": "2026.12.04",
-        "title": "인천시의회 교육위, 2027년 시교육청 본예산 심의 완료",
-        "summary": "5조 5,811억 원 규모 예산안을 12시간 넘는 심사 끝에 수정 가결했습니다. 2026년 본예산보다 2,923억 원(5.5%) 늘어난 규모입니다.",
-        "img": "news-incheon-1.jpg",
-        "alt": "인천시의회 교육위원회 회의 장면",
-        "src": "인천광역시의회 보도자료 2026.12.04",
-        "url": "https://www.icouncil.go.kr/bbs/bbsMsgDetail.do?bcd=report&msg_seq=4526",
-    },
-    {
-        "cat": "기고",
-        "date": "2026.12.05",
-        "title": "[칼럼] 골목상권이 살아야 지역경제가 산다",
-        "summary": "고물가와 임대료·인건비 부담, 소비 위축까지 겹친 골목상권의 현실을 짚고, 소상공인이 체감할 수 있는 네 가지 민생경제 정책을 제안했습니다.",
-        "img": "news-column-1.jpg",
-        "alt": "K채널 칼럼 필자 강화영",
-        "src": "K채널 · 문상수 기자 2026.12.05",
-        "url": U_KCHANNEL,
-    },
-]
-
-# 당 웹자보 모음 (공식 웹자보 이미지 · 라이트박스)
-WEBZINES = [
-    {
-        "title": "[2026.12.6] 개혁과 민생에는 연말 휴가가 없습니다",
-        "img": "wz-1.jpg",
-        "alt": "개혁과 민생에는 연말 휴가가 없습니다 — 조국혁신당 웹자보",
-        "url": "https://rebuildingkoreaparty.kr/media/webzine/detail/9999",
-        "date": "2026.12.06",
-    },
-    {
-        "title": "[2026.12.03] 빛의 혁명 2주년 기념 최고위원회·국회의원 연석회의 모두발언",
-        "img": "wz-2.jpg",
-        "alt": "빛의 혁명 2주년 기념 최고위원회 및 국회의원 연석회의 모두발언 웹자보",
-        "url": "https://rebuildingkoreaparty.kr/media/webzine/detail/9978",
-        "date": "2026.12.03",
-    },
-    {
-        "title": "[2026.12.01] 노무현 정신 훼손하는 ‘진영 갈라치기’를 강력 규탄한다 ①",
-        "img": "wz-3.jpg",
-        "alt": "노무현 정신 훼손하는 진영 갈라치기를 강력 규탄한다 웹자보",
-        "url": "https://rebuildingkoreaparty.kr/media/webzine/detail/9953",
-        "date": "2026.12.01",
-    },
-]
 
 
-def _news_card(n: dict) -> str:
-    return f"""        <a class="news-card" href="{n['url']}" target="_blank" rel="noopener" data-cat="{n['cat']}">
-          <figure class="thumb"><img src="assets/img/{n['img']}" alt="{n['alt']}" loading="lazy" width="600" height="750"></figure>
-          <p class="meta"><span class="cat">{n['cat']}</span> &middot; {n['date']}</p>
-          <h3>{n['title']}</h3>
-          <p class="summary">{n['summary']}</p>
-          <p class="src">{n['src']} &middot; 원문 보기 &rarr;</p>
-        </a>"""
+def _fact_rows(facts):
+    return "".join(
+        f'          <div class="fact"><dt>{k}</dt><dd>{v}</dd></div>\n'
+        for k, v in facts
+    )
 
 
-def _wz_card(w: dict) -> str:
+def _timeline_rows(rows):
+    return "".join(
+        f'            <li><span class="tl-date">{d}</span>'
+        f'<span class="tl-text">{t}</span>'
+        f'<span class="tl-src">{s}</span></li>\n'
+        for d, t, s in rows
+    )
+
+
+def _check_rows(items):
+    return "".join(f'            <li>{c}</li>\n' for c in items)
+
+
+def _source_line(sources):
+    return " &middot; ".join(
+        f'<a href="{u}" target="_blank" rel="noopener">{n} {d}</a>' for n, d, u in sources
+    )
+
+
+def _ongoing_block(o):
+    new_paras = "".join(
+        f'      <p class="new-para">{t}</p>\n' for t in o.get("new", [])
+    )
+    return f"""      <article class="follow">
+        <figure class="follow-media">
+          <img src="assets/img/{o['img']}" alt="{o['alt']}" width="{o['img_w']}" height="{o['img_h']}" loading="lazy">
+          <figcaption><span class="cap">{o['caption']}</span><span class="credit">{o['credit']}</span></figcaption>
+        </figure>
+        <p class="story-flag"><span class="flag-no">진행 중 {o['no']}</span><span class="flag-round">{o['round']}</span><span class="flag-kicker">{o['kicker']}</span></p>
+        <h3 class="follow-title">{o['title']}</h3>
+        <p class="follow-dek">{o['dek']}</p>
+{new_paras}        <dl class="facts">
+{_fact_rows(o['facts'])}        </dl>
+        <blockquote class="pull">
+          <p>&ldquo;{o['quote']}&rdquo;</p>
+          <cite>{o['who']}</cite>
+        </blockquote>
+        <div class="follow-cols">
+          <div>
+            <h4 class="mini">경과와 예정</h4>
+            <ol class="tl">
+{_timeline_rows(o['timeline'])}            </ol>
+          </div>
+          <div>
+            <h4 class="mini">다음 호에 확인할 것</h4>
+            <ul class="checks">
+{_check_rows(o['checks'])}            </ul>
+          </div>
+        </div>
+        <p class="srcline">출처: {_source_line(o['sources'])}</p>
+      </article>
+"""
+
+
+def _brief_block(b):
+    return f"""      <article class="brief">
+        <p class="story-flag"><span class="flag-no">진행 중 {b['no']}</span><span class="flag-round">{b['round']}</span><span class="flag-kicker">{b['kicker']}</span></p>
+        <h3 class="brief-title">{b['title']}</h3>
+        <p class="brief-body">{b['body']}</p>
+        <p class="brief-check"><b>다음 호에 확인</b> &mdash; {b['check']}</p>
+        <p class="srcline">출처: {_source_line(b['sources'])}</p>
+      </article>
+"""
+
+
+def _archive_figure(w):
     return f"""        <figure class="wz">
           <button type="button" data-lightbox data-gallery="wz">
             <img src="assets/img/{w['img']}" alt="{w['alt']}" loading="lazy" width="480" height="600">
           </button>
           <figcaption><a href="{w['url']}" target="_blank" rel="noopener">{w['title']}</a></figcaption>
         </figure>"""
+
+
+def _link_row(item):
+    d, t, s, u = item
+    return (
+        f'          <li><a href="{u}" target="_blank" rel="noopener">'
+        f'<span class="lk-date">{d}</span>'
+        f'<span class="lk-title">{t}</span>'
+        f'<span class="lk-src">{s}</span></a></li>\n'
+    )
+
+
+def _cal_card(e):
+    return f"""        <article class="cal">
+          <p class="cal-date"><span class="cal-d">{e['date']}</span><span class="cal-day">{e['day']}</span><span class="cal-tag">{e['label']}</span></p>
+          <h3 class="cal-title">{e['title']}</h3>
+          <dl class="cal-meta">
+            <div><dt>장소</dt><dd>{e['place']}</dd></div>
+            <div><dt>요금</dt><dd>{e['fee']}</dd></div>
+          </dl>
+          <p class="cal-note">{e['note']}</p>
+          <p class="cal-src"><a href="{e['src'][1]}" target="_blank" rel="noopener">{e['src'][0]} &rarr;</a></p>
+        </article>"""
 
 
 # --------------------------------------------------------------------------
@@ -437,45 +417,76 @@ INDEX_BODY = f"""    <h1 class="visually-hidden">월간 미추 — 조국혁신�
 # --------------------------------------------------------------------------
 # 이슈 & 뉴스
 # --------------------------------------------------------------------------
-NEWS_CARDS = "\n".join(_news_card(n) for n in NEWS_ITEMS)
-WZ_CARDS = "\n".join(_wz_card(w) for w in WEBZINES)
+ONGOING_HTML = "".join(_ongoing_block(o) for o in ONGOING_FEATURES)
+BRIEF_HTML = "".join(_brief_block(b) for b in ONGOING_BRIEFS)
+ARCHIVE_HTML = "\n".join(_archive_figure(w) for w in ARCHIVE_FEATURED)
+PARTY_HTML = "".join(_link_row(i) for i in ARCHIVE_PARTY)
+LOCAL_HTML = "".join(_link_row(i) for i in ARCHIVE_LOCAL)
+CAL_HTML = "\n".join(_cal_card(e) for e in UPCOMING)
 
 NEWS_BODY = f"""    <div class="page-head">
       <p class="label">ISSUE &amp; NEWS &middot; 12월호</p>
       <h1>이슈 &amp; 뉴스</h1>
-      <p class="lead">조국혁신당 중앙당의 공식 발표와 미추홀구&middot;인천의 소식을 추려 전합니다. 사진과 제목을 누르면 원문으로 바로 열립니다.</p>
+      <p class="lead">한 달에 한 번, 미추홀과 인천의 소식을 세 층으로 나눠 싣습니다. 계속 따라가는 꼭지와 쌓아 두는 자료, 12월 15일 이후에 열리는 일정입니다. 기사 원문은 옮기지 않고 제목&middot;요약&middot;출처&middot;원문 링크로 두었습니다.</p>
     </div>
 
-    <div class="filters" data-filters="#news-scope" role="group" aria-label="소식 분류">
-      <button type="button" data-filter="all" aria-pressed="true">전체 9</button>
-      <button type="button" data-filter="조국혁신당" aria-pressed="false">조국혁신당 3</button>
-      <button type="button" data-filter="미추홀구" aria-pressed="false">미추홀구 4</button>
-      <button type="button" data-filter="인천시·의정" aria-pressed="false">인천시&middot;의정 1</button>
-      <button type="button" data-filter="기고" aria-pressed="false">기고 1</button>
-    </div>
+    <nav class="jump" aria-label="이 지면의 갈래">
+      <a href="#ongoing">진행 중 &mdash; 계속 따라가는 꼭지</a>
+      <a href="#archive">쌓이는 자료 &mdash; 웹자보&middot;보도자료</a>
+      <a href="#upcoming">다가오는 일정 &mdash; 12월 15일 이후</a>
+    </nav>
 
-    <div class="news-grid" id="news-scope">
-{NEWS_CARDS}
-      <div class="empty" data-empty hidden>
-        이 분류의 소식은 아직 없습니다. 다음 호에서 더 채웁니다.
-      </div>
-    </div>
-
-    <section class="section" aria-labelledby="wz-title">
+    <section class="section" id="ongoing" aria-labelledby="ongoing-title">
       <div class="sec-head">
         <div>
-          <p class="label">WEBZINE</p>
-          <h2 class="sec-title" id="wz-title">당 웹자보</h2>
+          <p class="label">FOLLOW-UP</p>
+          <h2 class="sec-title" id="ongoing-title">진행 중</h2>
+        </div>
+        <p class="sec-note">다음 호에 같은 자리에서 이어집니다.<br>새 보도가 나오면 덧붙이고, 없으면 그대로 둡니다.</p>
+      </div>
+{ONGOING_HTML}{BRIEF_HTML}    </section>
+
+    <section class="section" id="archive" aria-labelledby="archive-title">
+      <div class="sec-head">
+        <div>
+          <p class="label">ARCHIVE</p>
+          <h2 class="sec-title" id="archive-title">쌓이는 자료</h2>
         </div>
         <a class="more" href="https://rebuildingkoreaparty.kr/media/webzine" target="_blank" rel="noopener">조국혁신당 웹자보 전체 &rarr;</a>
       </div>
+      <p class="sec-lead">중앙당 웹자보와 보도자료는 보고 자료로 모읍니다. 이번 호에는 대표 두 건만 이미지로 싣고, 나머지는 목록으로 두었습니다. 이미지를 누르면 크게 볼 수 있습니다.</p>
       <div class="wz-grid">
-{WZ_CARDS}
+{ARCHIVE_HTML}      </div>
+      <div class="arch-cols">
+        <div>
+          <h3 class="mini">중앙당 웹자보&middot;보도자료</h3>
+          <ul class="links">
+{PARTY_HTML}          </ul>
+        </div>
+        <div>
+          <h3 class="mini">지역 보도&middot;기고</h3>
+          <ul class="links">
+{LOCAL_HTML}          </ul>
+        </div>
       </div>
-      <p class="notice">이미지를 누르면 크게 볼 수 있습니다. 웹자보는 조국혁신당 공식 홈페이지에 올라온 카드입니다.</p>
+      <p class="notice">{ARCHIVE_NOTE}</p>
     </section>
 
-    <p class="notice">조국혁신당 소식은 중앙당 공식 홈페이지(2026.12.06 확인)에서, 지역 소식은 해당 언론사 보도에서 그대로 옮겼습니다. 카드뉴스와 현장 노트 전문은 <a href="policy.html">정책 &amp; 칼럼</a> 지면에, 언론 기고는 이 지면의 링크 카드로 실었습니다.</p>"""
+    <section class="section" id="upcoming" aria-labelledby="upcoming-title">
+      <div class="sec-head">
+        <div>
+          <p class="label">CALENDAR &middot; 12.15 이후</p>
+          <h2 class="sec-title" id="upcoming-title">다가오는 일정</h2>
+        </div>
+        <p class="sec-note">지난 일정은 싣지 않습니다.<br>날짜&middot;장소&middot;요금은 각 기관이 공개한 값입니다.</p>
+      </div>
+      <p class="sec-lead">발행일 12월 15일 이후에 문을 여는 전시&middot;공연&middot;프로그램만 골랐습니다. 바뀔 수 있으니 방문 전에 각 기관에 확인하세요.</p>
+      <div class="cal-grid">
+{CAL_HTML}      </div>
+    </section>
+
+    <p class="notice">확인 기준일 2026년 12월 8일. 당 소식은 조국혁신당 공식 홈페이지, 지역 소식은 미추홀구의회 보도자료와 해당 언론사 보도, 일정은 각 기관 누리집에서 확인했습니다. 신청사 조감도는 미추홀구가 제공한 보도사진이고, 황룡빌딩 현장 사진은 경기일보가 2024년 12월 31일 촬영한 보도사진입니다. 카드뉴스와 현장 노트 전문은 <a href="policy.html">정책 &amp; 칼럼</a> 지면에 있습니다.</p>"""
+
 
 # --------------------------------------------------------------------------
 # 정책 & 칼럼

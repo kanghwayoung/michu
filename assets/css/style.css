@@ -1423,3 +1423,260 @@ a.info-card:hover h3 { color: var(--pink); }
 @media (max-width: 520px) {
   .link-card { grid-template-columns: 104px 1fr; gap: 14px; }
 }
+
+/* ==========================================================================
+   2026-12-08 — 이슈 & 뉴스 세 층 구조 (진행 중 · 쌓이는 자료 · 다가오는 일정)
+   ========================================================================== */
+
+.sec-note {
+  margin: 0 0 3px;
+  font-size: 11px;
+  line-height: 1.7;
+  color: var(--gray);
+  text-align: right;
+}
+@media (max-width: 600px) { .sec-note { display: none; } }
+
+.sec-lead {
+  margin: -6px 0 22px;
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: var(--gray);
+}
+
+/* ---------- 진행 중 ---------- */
+
+.follow { padding: 0 0 30px; border-bottom: 1px solid var(--rule); }
+.follow + .follow { padding-top: 30px; }
+.follow-media { margin: 0 0 16px; }
+.follow-media img { width: 100%; height: auto; background: var(--box); }
+.follow-media figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 3px 12px;
+  margin-top: 8px;
+  font-size: 10.5px;
+  line-height: 1.6;
+  color: var(--gray);
+}
+.follow-media .cap { flex: 1 1 60%; }
+.follow-media .credit { white-space: nowrap; }
+
+.story-flag {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 10px;
+  margin: 0;
+  font-size: 10.5px;
+}
+.story-flag .flag-no { color: var(--pink); letter-spacing: 0.1em; }
+.story-flag .flag-round {
+  padding: 1px 7px 2px;
+  border: 1px solid var(--rule);
+  border-radius: 99px;
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  color: var(--gray);
+}
+.story-flag .flag-kicker { font-weight: 500; letter-spacing: 0.01em; }
+
+.follow-title {
+  margin: 9px 0 0;
+  font-family: var(--serif-kr);
+  font-weight: 600;
+  font-size: clamp(21px, 5vw, 26px);
+  line-height: 1.45;
+  letter-spacing: -0.03em;
+}
+.follow-dek {
+  margin: 10px 0 0;
+  font-size: 13.5px;
+  line-height: 1.85;
+  color: #45454C;
+}
+.new-para {
+  margin: 9px 0 0;
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: #45454C;
+  padding-left: 11px;
+  border-left: 2px solid var(--rule);
+}
+
+.facts { margin: 22px 0 0; border-top: 1px solid var(--ink); }
+.facts .fact {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.facts dt { font-size: 11px; letter-spacing: 0.04em; color: var(--gray); }
+.facts dd { margin: 0; font-size: 12.5px; line-height: 1.7; }
+@media (max-width: 430px) {
+  .facts .fact { grid-template-columns: 68px 1fr; gap: 9px; }
+  .facts dd { font-size: 12px; }
+}
+
+.pull {
+  margin: 24px 0 0;
+  padding: 1px 0 1px 15px;
+  border-left: 2px solid var(--pink);
+}
+.pull p {
+  margin: 0;
+  font-family: var(--serif-kr);
+  font-size: clamp(14px, 3.5vw, 16px);
+  line-height: 1.8;
+  letter-spacing: -0.02em;
+}
+.pull cite { display: block; margin-top: 7px; font-style: normal; font-size: 11px; color: var(--gray); }
+
+.follow-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 26px;
+  margin-top: 26px;
+}
+@media (max-width: 640px) { .follow-cols { grid-template-columns: 1fr; gap: 18px; } }
+
+.mini {
+  margin: 0 0 8px;
+  font-family: var(--sans-en);
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gray);
+}
+
+.tl { border-top: 1px solid var(--rule); }
+.tl li {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 4px 10px;
+  padding: 6px 0;
+  border-bottom: 1px dotted var(--rule);
+  font-size: 11.5px;
+  line-height: 1.6;
+}
+.tl-date { color: var(--gray); }
+.tl-src { grid-column: 2; font-size: 9.5px; color: #9C9CA2; }
+
+.checks { border-top: 1px solid var(--rule); }
+.checks li {
+  position: relative;
+  padding: 6px 0 6px 13px;
+  border-bottom: 1px dotted var(--rule);
+  font-size: 11.5px;
+  line-height: 1.6;
+}
+.checks li::before {
+  content: "□";
+  position: absolute;
+  left: 0;
+  top: 6px;
+  font-size: 9.5px;
+  color: var(--gray);
+}
+
+.srcline {
+  margin: 13px 0 0;
+  font-size: 10.5px;
+  line-height: 1.9;
+  color: var(--gray);
+}
+.srcline a { border-bottom: 1px solid var(--rule); }
+.srcline a:hover { color: var(--pink); border-color: var(--pink); }
+
+.brief {
+  margin-top: 30px;
+  padding: 20px 20px 22px;
+  background: var(--box);
+}
+.brief-title {
+  margin: 8px 0 0;
+  font-family: var(--serif-kr);
+  font-weight: 600;
+  font-size: clamp(17px, 4.2vw, 20px);
+  line-height: 1.5;
+  letter-spacing: -0.025em;
+}
+.brief-body { margin: 9px 0 0; font-size: 12.5px; line-height: 1.85; color: #45454C; }
+.brief-check { margin: 11px 0 0; font-size: 11.5px; }
+.brief-check b { font-weight: 500; color: var(--pink); }
+@media (max-width: 430px) { .brief { padding: 16px 15px 18px; } }
+
+/* ---------- 쌓이는 자료 ---------- */
+
+.arch-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  margin-top: 26px;
+}
+@media (max-width: 640px) { .arch-cols { grid-template-columns: 1fr; gap: 22px; } }
+
+.links { border-top: 1px solid var(--ink); }
+.links li { border-bottom: 1px solid var(--rule); }
+.links a {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 3px 10px;
+  padding: 9px 0;
+}
+.links .lk-date { font-size: 10.5px; color: var(--gray); }
+.links .lk-title { font-size: 12px; line-height: 1.6; }
+.links .lk-src { grid-column: 2; font-size: 9.5px; color: #9C9CA2; }
+.links a:hover .lk-title { color: var(--pink); }
+
+/* ---------- 다가오는 일정 ---------- */
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 26px 22px;
+}
+@media (max-width: 560px) { .cal-grid { grid-template-columns: 1fr; gap: 22px; } }
+
+.cal {
+  padding-top: 12px;
+  border-top: 1px solid var(--ink);
+}
+.cal-date { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 9px; margin: 0; }
+.cal-d {
+  font-family: var(--sans-en);
+  font-weight: 500;
+  font-size: 16px;
+  letter-spacing: 0.01em;
+}
+.cal-day { font-size: 10.5px; color: var(--gray); }
+.cal-tag {
+  margin-left: auto;
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  color: var(--pink);
+}
+.cal-title {
+  margin: 9px 0 0;
+  font-family: var(--serif-kr);
+  font-weight: 600;
+  font-size: clamp(15.5px, 3.8vw, 17.5px);
+  line-height: 1.55;
+  letter-spacing: -0.025em;
+}
+.cal-meta { margin: 11px 0 0; }
+.cal-meta div {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 8px;
+  padding: 3px 0;
+}
+.cal-meta dt { font-size: 10.5px; color: var(--gray); }
+.cal-meta dd { margin: 0; font-size: 11.5px; line-height: 1.6; color: #45454C; }
+.cal-note { margin: 10px 0 0; font-size: 11px; line-height: 1.7; color: var(--gray); }
+.cal-src { margin: 10px 0 0; font-size: 10.5px; color: var(--gray); }
+.cal-src a { border-bottom: 1px solid var(--rule); }
+.cal-src a:hover { color: var(--pink); border-color: var(--pink); }
