@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parent
 SITE = "https://kanghwayoung.github.io/michu"
 OG_IMAGE = f"{SITE}/assets/img/og-cover.png"
 DATE = "2026-12-06"
-ASSET_V = "20261208k"
+ASSET_V = "20261208l"
 
 # 표지 '이달의 지면'의 역사 연재 줄은 회차 목록에서 만든다.
 _EP = sorted(YEOSU_EPISODES, key=lambda e: e["num"])
