@@ -3,9 +3,12 @@
 """월간 미추 웹진 빌더.
 
 이 파일 하나로 9개 지면(index·news·policy·history·solidarity·activities·
-gallery·voice·archive)과 404 페이지를 만든다. 공통 머리글·메뉴·바닥글을
-한 곳에서 관리하려고 두었으니, 지면 내용을 고칠 때는 아래 PAGES의 해당
-본문 문자열을 고치고 `python3 build.py`를 다시 실행하면 된다.
+gallery·voice·archive)과 404 페이지를 만들고, 루트에는 창간 예고 한 장을 둔다.
+공통 머리글·메뉴·바닥글을 한 곳에서 관리하려고 두었으니, 지면 내용을 고칠 때는
+아래 PAGES의 해당 본문 문자열을 고치고 `python3 build.py`를 다시 실행하면 된다.
+
+창간 전(2026-12-09~12-15)에는 지면이 MAG("test1-8F3K2") 폴더에 생성되고
+루트는 예고 페이지다. 12월 15일 되돌리는 절차는 work/vol01-rename-2026-12-15.md.
 """
 
 import html

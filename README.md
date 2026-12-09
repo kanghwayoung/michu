@@ -24,7 +24,8 @@
 ## 구조
 
 ```
-index.html … archive.html   빌드 결과물 (GitHub Pages가 이 파일들을 그대로 서빙)
+index.html, 404.html        루트: 창간 예고 「12월 15일, 창간합니다」 한 장 (지면으로 가는 링크 없음)
+test1-8F3K2/                창간 전 작업 중인 1호 지면 10개 (링크·사이트맵에 넣지 않음)
 build.py                    머리글·메뉴·바닥글과 지면 본문을 합쳐 HTML을 다시 만드는 스크립트
 assets/css/style.css        전체 디자인 (색·판형·타이포)
 assets/js/main.js           라이트박스 · 링크 복사 · 지면 필터
@@ -67,6 +68,13 @@ python3 -m http.server 8000   # http://localhost:8000 에서 미리보기
 - 2026 인천광역시당 송년회 안내 — <https://kanghwayoung.com/board/view/53> / 참가 신청 <https://naver.me/GRDrsyLg>
 - 미추홀당원소통방 오픈채팅 — <https://open.kakao.com/o/gtXM7IVi>
 - 조국혁신당 당원가입 — <https://rebuildingkoreaparty.kr/signup/agree-terms>
+
+## 창간 전 구조 (2026-12-09 ~ 12-15)
+
+- 지면 10개는 `build.py`의 `MAG = "test1-8F3K2"` 폴더에 만들어집니다. 공용 `assets/`는 루트에
+  두고 지면에서는 `../assets/`로 참조합니다. 이 주소는 어디에서도 링크하지 않고 `sitemap.xml`에도 없습니다.
+- 루트(`/`)는 창간 예고 한 장입니다(`build.py`의 `TEASER_HEAD`, `teaser_page()`).
+- 12월 15일 되돌리는 절차는 `work/vol01-rename-2026-12-15.md`에 정리해 두었습니다.
 
 ## 창간 전 미리보기 상태 (2026-12-15까지)
 
