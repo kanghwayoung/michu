@@ -28,9 +28,9 @@ from _yeosu import FIG_NOTE, SERIES, TABLES, YEOSU_EPISODES
 
 ROOT = Path(__file__).resolve().parent
 SITE = "https://magazine.kanghwayoung.com"
-OG_IMAGE = f"{SITE}/assets/img/og-cover.png"
+OG_IMAGE = f"{SITE}/assets/img/og-cover-2026-12.png"
 DATE = "2026-12-09"
-ASSET_V = "20261209b"
+ASSET_V = "20261209c"
 
 # 창간 전 작업 중인 1호를 두는 임시 경로. 어디에서도 링크하지 않고
 # sitemap에도 넣지 않는다. 2026-12-15 창간일에 이 폴더를 vol.01로 바꾸고
@@ -1176,7 +1176,7 @@ ARCHIVE_BODY = """    <div class="page-head">
     </div>
 
     <a class="issue-card" href="index.html">
-      <img src="assets/img/og-cover.png" alt="월간 미추 VOL. 01 DECEMBER 2026 표지">
+      <img src="assets/img/og-cover-2026-12.png" alt="월간 미추 VOL. 01 DECEMBER 2026 표지">
       <h2>VOL. 01 &middot; DECEMBER 2026</h2>
       <p>창간호 &middot; 2026년 12월 15일 발행 예정 &middot; 지금 보기 &rarr;</p>
     </a>

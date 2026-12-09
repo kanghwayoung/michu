@@ -29,8 +29,9 @@ test1-8F3K2/                창간 전 작업 중인 1호 지면 10개 (링크·
 build.py                    머리글·메뉴·바닥글과 지면 본문을 합쳐 HTML을 다시 만드는 스크립트
 assets/css/style.css        전체 디자인 (색·판형·타이포)
 assets/js/main.js           라이트박스 · 링크 복사 · 지면 필터
-assets/img/                 og-cover.png(1200×630), 카드뉴스·쇼츠 썸네일, 파비콘
-tools/make_og.py            og-cover.png와 파비콘을 다시 만드는 스크립트
+assets/img/                 og-cover-2026-12.png(공유 썸네일 1200×630), 카드뉴스·쇼츠 썸네일, 파비콘
+tools/make_og.py            파비콘과 옛 og-cover(2026-12-06)를 만든 스크립트
+tools/make_og_cover_2026-12-09.py  확정 워드마크 SVG로 og-cover-2026-12.png를 다시 만드는 스크립트
 ```
 
 `build.py`는 공통 부분을 한 곳에서 관리하려고 둔 것입니다. 지면 글자를 고칠 때는
