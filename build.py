@@ -24,7 +24,7 @@ from _content import (
 from _yeosu import FIG_NOTE, SERIES, TABLES, YEOSU_EPISODES
 
 ROOT = Path(__file__).resolve().parent
-SITE = "https://kanghwayoung.github.io/michu"
+SITE = "https://magazine.kanghwayoung.com"
 OG_IMAGE = f"{SITE}/assets/img/og-cover.png"
 DATE = "2026-12-06"
 ASSET_V = "20261209a"
