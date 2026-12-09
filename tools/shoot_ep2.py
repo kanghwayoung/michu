@@ -76,10 +76,10 @@ with sync_playwright() as p:
     rows = pc.evaluate("() => [...document.querySelectorAll('#ep2 tbody tr')].length")
     print("1440 제2편 표 본문 행 합계", rows)
 
-    # 회차 목록 링크 동작
-    pc.locator(".ep-toc a.ep-name").nth(1).click()
+    # 회차 탭 링크 동작
+    pc.locator(".ep-tabs a.ep-tab").nth(1).click()
     pc.wait_for_timeout(600)
-    print("1440 회차 목록 클릭 후 주소", pc.url, "· #ep2 위치",
+    print("1440 회차 탭 클릭 후 주소", pc.url, "· #ep2 위치",
           pc.evaluate("() => Math.round(document.getElementById('ep2').getBoundingClientRect().top)"))
 
     # 표지

@@ -14,7 +14,7 @@
 | `index.html` | 표지 | 이달의 사진·한 줄 생각, 우리의 활동, 이달의 지면, 목소리·포토 갤러리 |
 | `news.html` | 이슈 & 뉴스 | 조국혁신당 · 미추홀구 · 인천시·의정 소식 (분류 필터) |
 | `policy.html` | 정책 & 칼럼 | 카드뉴스 · 50초 쇼츠 · 언론 기고 (예술문화 · 안전 · 현안 필터) |
-| `history.html` | 역사 연재 | 1019 여순사건 심층 연재 전용관 |
+| `history.html` | 역사 연재 | 1019 여순사건 심층 연재 전용관 — 회차 탭으로 한 편씩 보기 |
 | `solidarity.html` | 연대 & 나눔 | 자립청년 · 보편복지 · 가톨릭재단 순수 후원 연계 |
 | `activities.html` | 우리의 활동 | 당원 활동사진, 현장 기록, 다음 모임 공지 |
 | `gallery.html` | 포토 갤러리 | 이달의 사진과 한 줄 생각 아카이브 |
@@ -28,8 +28,10 @@ index.html, 404.html        루트: 창간 예고 「12월 15일, 창간합니�
 test1-8F3K2/                창간 전 작업 중인 1호 지면 10개 (링크·사이트맵에 넣지 않음)
 build.py                    머리글·메뉴·바닥글과 지면 본문을 합쳐 HTML을 다시 만드는 스크립트
 assets/css/style.css        전체 디자인 (색·판형·타이포)
-assets/js/main.js           라이트박스 · 링크 복사 · 지면 필터
+assets/js/main.js           라이트박스 · 링크 복사 · 지면 필터 · 역사 연재 회차 탭
 assets/img/                 og-cover-2026-12.png(공유 썸네일 1200×630), 카드뉴스·쇼츠 썸네일, 파비콘
+tools/verify_ep3_page.py    제3편 원고(docx)와 지면 대조 검사
+tools/verify_history_tabs.py 역사 연재 회차 탭 동작·가로 넘침 점검과 캡처(1440·390)
 tools/make_og.py            파비콘과 옛 og-cover(2026-12-06)를 만든 스크립트
 tools/make_og_cover_2026-12-09.py  확정 워드마크 SVG로 og-cover-2026-12.png를 다시 만드는 스크립트
 ```

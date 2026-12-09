@@ -26,7 +26,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="../assets/css/style.css?v=20261209d">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261209e">
+<script>document.documentElement.className += ' js';</script>
 
 <!-- ▼ 방문 통계 자리 — 아래 스크립트는 주석이라 지금은 동작하지 않습니다.
      Cloudflare Web Analytics 를 쓰려면 Cloudflare 대시보드에서 받은 토큰을 넣고 주석을 풀어 주세요.
@@ -84,28 +85,25 @@
       <p class="series-count">제3편 / 전 36편 예정</p>
     </div>
 
-    <nav class="ep-toc" aria-label="회차 목록">
-      <p class="toc-title">회차 목록</p>
-      <ol class="episode-list">
-        <li class="ep-row">
-          <span class="ep">제1편</span>
-          <a class="ep-name" href="#ep1">여순 10·19는 무엇인가</a>
-          <span class="ep-date">2026년 12월호</span>
-        </li>
-        <li class="ep-row">
-          <span class="ep">제2편</span>
-          <a class="ep-name" href="#ep2">이름과 기록을 읽는 법</a>
-          <span class="ep-date">2026년 12월호</span>
-        </li>
-        <li class="ep-row is-current">
-          <span class="ep">제3편</span>
-          <a class="ep-name" href="#ep3">1945~1955 한눈에 보기</a>
-          <span class="ep-date">2026년 12월호</span>
-        </li>
-      </ol>
+    <nav class="ep-tabs" aria-label="회차별로 보기">
+      <p class="tabs-title">회차별로 보기</p>
+      <div class="ep-tab-row">
+        <a class="ep-tab is-active" href="#ep1" data-ep-tab="1" aria-current="true">
+          <span class="tab-no">제1편</span>
+          <span class="tab-name">여순 10·19는 무엇인가</span>
+        </a>
+        <a class="ep-tab" href="#ep2" data-ep-tab="2">
+          <span class="tab-no">제2편</span>
+          <span class="tab-name">이름과 기록을 읽는 법</span>
+        </a>
+        <a class="ep-tab" href="#ep3" data-ep-tab="3">
+          <span class="tab-no">제3편</span>
+          <span class="tab-name">1945~1955 한눈에 보기</span>
+        </a>
+      </div>
     </nav>
 
-    <article class="episode" id="ep1">
+    <article class="episode is-active" id="ep1">
       <header class="ep-head">
         <h2 class="ep-title">제1편. 여순 10·19는 무엇인가</h2>
         <p class="ep-meta">2026년 12월 6일 기준 · 출처는 [번호]로 표시하며 출처표는 글 끝에 있다.</p>
@@ -365,6 +363,12 @@
       </details>
       </div>
       <p class="ep-colophon">이 글은 새로 확인되는 자료에 따라 갱신하며, 갱신할 때는 날짜와 바뀐 내용을 밝힌다.</p>
+      <nav class="ep-next" aria-label="다른 편으로">
+        <a class="ep-step ep-step--next" href="#ep2" data-ep-go="2">
+          <span class="step-k">다음 편 &rarr;</span>
+          <span class="step-t">제2편. 이름과 기록을 읽는 법</span>
+        </a>
+      </nav>
     </article>
 
     <article class="episode" id="ep2">
@@ -560,6 +564,16 @@
       </details>
       </div>
       <p class="ep-colophon">이 글은 새로 확인되는 자료에 따라 갱신하며, 갱신할 때는 날짜와 바뀐 내용을 밝힌다.</p>
+      <nav class="ep-next" aria-label="다른 편으로">
+        <a class="ep-step ep-step--prev" href="#ep1" data-ep-go="1">
+          <span class="step-k">&larr; 이전 편</span>
+          <span class="step-t">제1편. 여순 10·19는 무엇인가</span>
+        </a>
+        <a class="ep-step ep-step--next" href="#ep3" data-ep-go="3">
+          <span class="step-k">다음 편 &rarr;</span>
+          <span class="step-t">제3편. 1945~1955 한눈에 보기</span>
+        </a>
+      </nav>
     </article>
 
     <article class="episode" id="ep3">
@@ -828,6 +842,12 @@
       </div>
       </div>
       <p class="ep-colophon">이 글은 새로 확인되는 자료에 따라 갱신하며, 갱신할 때는 날짜와 바뀐 내용을 밝힌다.</p>
+      <nav class="ep-next" aria-label="다른 편으로">
+        <a class="ep-step ep-step--prev" href="#ep2" data-ep-go="2">
+          <span class="step-k">&larr; 이전 편</span>
+          <span class="step-t">제2편. 이름과 기록을 읽는 법</span>
+        </a>
+      </nav>
     </article>
   </main>
   <div class="share">
@@ -865,6 +885,6 @@
   <p class="lb-count" aria-live="polite"></p>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="../assets/js/main.js?v=20261209d"></script>
+<script src="../assets/js/main.js?v=20261209e"></script>
 </body>
 </html>

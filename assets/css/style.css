@@ -729,29 +729,6 @@ main { display: block; }
   border-bottom: 1px solid var(--rule);
 }
 
-.episode-list { border-top: 1px solid var(--rule); }
-.episode-list li {
-  display: grid;
-  grid-template-columns: 64px 1fr auto;
-  gap: 12px;
-  align-items: baseline;
-  padding: 14px 0;
-  border-bottom: 1px solid var(--rule);
-  font-size: 13.5px;
-}
-.episode-list .ep {
-  font-family: var(--sans-en);
-  font-size: 10.5px;
-  letter-spacing: 0.12em;
-  color: var(--gray);
-}
-.episode-list .ep-title { color: var(--gray); }
-.episode-list .ep-date {
-  font-size: 11px;
-  color: var(--gray);
-  white-space: nowrap;
-}
-
 .notice {
   margin: 22px 0 0;
   padding: 14px 0;
@@ -1803,36 +1780,96 @@ a.info-card:hover h3 { color: var(--pink); }
   color: var(--pink);
 }
 
-.ep-toc { margin-top: 26px; }
-.ep-toc .toc-title {
-  margin: 0 0 4px;
+/* 회차 탭 */
+.ep-tabs { margin-top: 26px; }
+.ep-tabs .tabs-title {
+  margin: 0 0 7px;
   font-family: var(--sans-en);
   font-size: 9.5px;
   letter-spacing: 0.18em;
   color: var(--gray);
-  text-transform: uppercase;
 }
-.ep-toc .episode-list li {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-  padding: 12px 0;
+.ep-tab-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-bottom: 1px solid var(--rule);
 }
-.ep-toc .episode-list li .ep { flex: 0 0 52px; }
-.ep-toc .episode-list li .ep-name { flex: 1 1 auto; }
-.ep-toc .episode-list li .ep-date { flex: 0 0 auto; }
-.episode-list .ep-row.is-current .ep { color: var(--pink); }
-.episode-list a.ep-name { color: var(--ink); font-size: 13.5px; }
-.episode-list a.ep-name:hover { color: var(--pink); }
-.episode-list .ep-note {
-  grid-column: 2 / -1;
-  margin: 3px 0 0;
-  font-size: 10.5px;
+.ep-tab {
+  display: block;
+  padding: 12px 14px 11px;
+  margin-bottom: -1px;
+  border-bottom: 2px solid transparent;
+  color: var(--gray);
+  -webkit-tap-highlight-color: transparent;
+}
+.ep-tab + .ep-tab { border-left: 1px solid var(--rule); }
+.ep-tab .tab-no {
+  display: block;
+  font-family: var(--sans-en);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+}
+.ep-tab .tab-name {
+  display: block;
+  margin-top: 5px;
+  font-family: var(--serif-kr);
+  font-size: 14.5px;
+  line-height: 1.42;
+  letter-spacing: -0.02em;
+  word-break: keep-all;
   color: var(--gray);
 }
+.ep-tab:hover .tab-no,
+.ep-tab:hover .tab-name { color: var(--pink); }
+.ep-tab.is-active { border-bottom-color: var(--pink); }
+.ep-tab.is-active .tab-no { color: var(--pink); }
+.ep-tab.is-active .tab-name { color: var(--ink); font-weight: 600; }
+.ep-tab:focus-visible { outline: 2px solid var(--pink); outline-offset: -2px; }
 
-/* 편 본문 */
-.episode { margin-top: 46px; }
+/* 편 본문 맨 아래 이전·다음 편 */
+.ep-next {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 34px;
+  padding-top: 16px;
+  border-top: 1px solid var(--ink);
+}
+.ep-step {
+  flex: 0 1 auto;
+  max-width: 48%;
+  padding: 13px 15px 14px;
+  border: 1px solid var(--rule);
+  background: var(--box);
+}
+.ep-step--next { margin-left: auto; text-align: right; }
+.ep-step .step-k {
+  display: block;
+  font-family: var(--sans-en);
+  font-size: 10.5px;
+  letter-spacing: 0.02em;
+  color: var(--gray);
+}
+.ep-step .step-t {
+  display: block;
+  margin-top: 5px;
+  font-family: var(--serif-kr);
+  font-size: 14px;
+  line-height: 1.45;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  word-break: keep-all;
+}
+.ep-step:hover { border-color: var(--pink); }
+.ep-step:hover .step-k,
+.ep-step:hover .step-t { color: var(--pink); }
+.ep-step:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+
+/* 편 본문 — 스크립트가 있으면(html.js) 활성 탭 한 편만 보인다.
+   스크립트가 없으면 세 편이 모두 펼쳐지고 탭은 그 편으로 가는 링크로 남는다. */
+html.js .episode:not(.is-active) { display: none; }
+html.js .episode:target { display: block; }
+.episode { margin-top: 36px; }
 .ep-head {
   border-bottom: 1px solid var(--ink);
   padding-bottom: 14px;
@@ -2188,7 +2225,14 @@ a.info-card:hover h3 { color: var(--pink); }
 
 @media (max-width: 560px) {
   .readbox { padding: 16px 16px 18px; }
-  .episode { margin-top: 36px; }
+  .episode { margin-top: 30px; }
+  .ep-tabs { margin-top: 22px; }
+  .ep-tab { padding: 10px 8px 9px; }
+  .ep-tab .tab-no { font-size: 9.5px; letter-spacing: 0.1em; }
+  .ep-tab .tab-name { margin-top: 4px; font-size: 12.5px; line-height: 1.45; }
+  .ep-next { flex-direction: column; gap: 10px; margin-top: 28px; }
+  .ep-step { max-width: 100%; padding: 12px 14px 13px; }
+  .ep-step--next { margin-left: 0; text-align: left; }
   .longform h2.ep-h2 { margin-top: 42px; }
   .ep-fig { max-width: 100%; }
   .tbl th, .tbl td { padding: 7px 8px; }

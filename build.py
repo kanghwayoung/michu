@@ -30,7 +30,7 @@ ROOT = Path(__file__).resolve().parent
 SITE = "https://magazine.kanghwayoung.com"
 OG_IMAGE = f"{SITE}/assets/img/og-cover-2026-12.png"
 DATE = "2026-12-09"
-ASSET_V = "20261209d"
+ASSET_V = "20261209e"
 
 # 창간 전 작업 중인 1호를 두는 임시 경로. 어디에서도 링크하지 않고
 # sitemap에도 넣지 않는다. 2026-12-15 창간일에 이 폴더를 vol.01로 바꾸고
@@ -172,6 +172,7 @@ def page(filename: str, title: str, desc: str, body: str, active: str,
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/css/style.css?v={v}">
+<script>document.documentElement.className += ' js';</script>
 
 <!-- ▼ 방문 통계 자리 — 아래 스크립트는 주석이라 지금은 동작하지 않습니다.
      Cloudflare Web Analytics 를 쓰려면 Cloudflare 대시보드에서 받은 토큰을 넣고 주석을 풀어 주세요.
@@ -873,24 +874,30 @@ def _blocks(blocks: list, ep_no: int) -> str:
 
 
 def history_body() -> str:
-    """여순 10·19 연재 지면. YEOSU_EPISODES 를 그대로 그린다."""
+    """여순 10·19 연재 지면. YEOSU_EPISODES 를 그대로 그린다.
+
+    세 편을 회차 탭으로 나눠 한 번에 한 편만 보여 준다. 원고·표·링크는 세 편 다
+    DOM 안에 그대로 두고, 활성 탭이 아닌 편은 hidden 으로 감춘다(스크립트가 없으면
+    머리말의 noscript 규칙이 다시 펼친다). 탭 전환은 assets/js/main.js 가 맡는다.
+    """
     eps = YEOSU_EPISODES
     total = SERIES["total"]
     latest = max(e["num"] for e in eps)
 
-    toc = []
+    tab_rows = []
     for e in eps:
-        cur = " is-current" if e["num"] == latest else ""
-        toc.append(
-            f'        <li class="ep-row{cur}">\n'
-            f'          <span class="ep">제{e["num"]}편</span>\n'
-            f'          <a class="ep-name" href="#ep{e["num"]}">{e["list_title"]}</a>\n'
-            f'          <span class="ep-date">{e["issue"]}</span>\n'
-            f"        </li>"
+        on = e["num"] == eps[0]["num"]
+        cls = "ep-tab is-active" if on else "ep-tab"
+        cur = ' aria-current="true"' if on else ""
+        tab_rows.append(
+            f'        <a class="{cls}" href="#ep{e["num"]}" data-ep-tab="{e["num"]}"{cur}>\n'
+            f'          <span class="tab-no">제{e["num"]}편</span>\n'
+            f'          <span class="tab-name">{_inline(e["list_title"])}</span>\n'
+            f"        </a>"
         )
 
     arts = []
-    for e in eps:
+    for i, e in enumerate(eps):
         read = "\n".join(f"          <li>{_inline(x)}</li>" for x in e["readbox"][1:])
         noti = e.get("readnotice")
         readnotice = ""
@@ -901,8 +908,34 @@ def history_body() -> str:
                 f'        <p class="callout-body">{_inline(noti["text"], fn=False)}</p>\n'
                 f"      </aside>\n"
             )
+        # 다 읽고 위로 올라가지 않아도 이어 읽도록 이전·다음 편 버튼을 둔다.
+        steps = []
+        if i > 0:
+            p = eps[i - 1]
+            steps.append(
+                f'        <a class="ep-step ep-step--prev" href="#ep{p["num"]}" data-ep-go="{p["num"]}">\n'
+                f'          <span class="step-k">&larr; 이전 편</span>\n'
+                f'          <span class="step-t">제{p["num"]}편. {_inline(p["list_title"])}</span>\n'
+                f"        </a>"
+            )
+        if i + 1 < len(eps):
+            n = eps[i + 1]
+            steps.append(
+                f'        <a class="ep-step ep-step--next" href="#ep{n["num"]}" data-ep-go="{n["num"]}">\n'
+                f'          <span class="step-k">다음 편 &rarr;</span>\n'
+                f'          <span class="step-t">제{n["num"]}편. {_inline(n["list_title"])}</span>\n'
+                f"        </a>"
+            )
+        step_nav = ""
+        if steps:
+            step_nav = (
+                '      <nav class="ep-next" aria-label="다른 편으로">\n'
+                + "\n".join(steps) + "\n      </nav>\n"
+            )
+
+        on = " is-active" if i == 0 else ""
         arts.append(
-            f'    <article class="episode" id="ep{e["num"]}">\n'
+            f'    <article class="episode{on}" id="ep{e["num"]}">\n'
             f'      <header class="ep-head">\n'
             f'        <h2 class="ep-title">{_inline(e["title"])}</h2>\n'
             f'        <p class="ep-meta">{_inline(e["meta"])}</p>\n'
@@ -917,11 +950,12 @@ def history_body() -> str:
             + _blocks(e["blocks"], e["num"]) + "\n"
             f"      </div>\n"
             f'      <p class="ep-colophon">{_inline(e["colophon"])}</p>\n'
-            f"    </article>"
+            + step_nav
+            + f"    </article>"
         )
 
     due = SERIES.get("next_due") or ""
-    due_html = f'      <p class="notice">{due}</p>\n' if due else ""
+    due_html = f'    <p class="notice">{due}</p>\n' if due else ""
 
     return (
         f'    <div class="page-head series-head">\n'
@@ -930,11 +964,12 @@ def history_body() -> str:
         f'      <p class="lead">{SERIES["lead"]}</p>\n'
         f'      <p class="series-count">제{latest}편 / 전 {total}편 예정</p>\n'
         f"    </div>\n\n"
-        f'    <nav class="ep-toc" aria-label="회차 목록">\n'
-        f'      <p class="toc-title">회차 목록</p>\n'
-        f'      <ol class="episode-list">\n' + "\n".join(toc) + "\n      </ol>\n"
+        f'    <nav class="ep-tabs" aria-label="회차별로 보기">\n'
+        f'      <p class="tabs-title">회차별로 보기</p>\n'
+        f'      <div class="ep-tab-row">\n' + "\n".join(tab_rows) + "\n      </div>\n"
+        f"    </nav>\n"
         + due_html
-        + "    </nav>\n\n" + "\n\n".join(arts)
+        + "\n" + "\n\n".join(arts)
     )
 
 # --------------------------------------------------------------------------

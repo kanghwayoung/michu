@@ -2,6 +2,7 @@
    · 라이트박스(이미지 확대, 여러 장 넘기기)
    · 링크 복사(공유)
    · 지면 필터
+   · 역사 연재 회차 탭(#ep1·#ep2·#ep3)
 */
 (function () {
   'use strict';
@@ -221,4 +222,94 @@
 
     apply('all');
   });
+
+  /* ---------- 역사 연재 회차 탭 ----------
+     세 편을 다 DOM 에 두고 한 번에 한 편만 보여 준다. 주소 해시(#ep1~)와
+     탭 버튼이 같은 상태를 가리키며, 이전·다음 편 버튼도 같은 길로 움직인다. */
+  var epTabs = Array.prototype.slice.call(document.querySelectorAll('[data-ep-tab]'));
+  var epPanels = Array.prototype.slice.call(document.querySelectorAll('main .episode[id]'));
+  if (epTabs.length && epPanels.length) {
+    var tabBar = document.querySelector('.ep-tabs');
+    var stillMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+
+    function epFromHash() {
+      var m = /^#ep(\d+)$/.exec(window.location.hash || '');
+      return m ? m[1] : null;
+    }
+
+    function scrollToTabs(smooth) {
+      if (!tabBar) return;
+      var y = tabBar.getBoundingClientRect().top
+        + (window.pageYOffset || document.documentElement.scrollTop) - 10;
+      if (!smooth || (stillMotion && stillMotion.matches) || !window.scrollTo) {
+        window.scrollTo(0, y);
+        return;
+      }
+      try {
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      } catch (err) {
+        window.scrollTo(0, y);
+      }
+    }
+
+    function showEp(num) {
+      var found = false;
+      epPanels.forEach(function (panel) {
+        var on = panel.id === 'ep' + num;
+        panel.classList.toggle('is-active', on);
+        if (on) found = true;
+      });
+      if (!found) return false;
+      epTabs.forEach(function (link) {
+        var on = link.getAttribute('data-ep-tab') === num;
+        link.classList.toggle('is-active', on);
+        if (on) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
+      });
+      return true;
+    }
+
+    function setHash(num) {
+      var hash = '#ep' + num;
+      if (window.location.hash === hash) return;
+      try {
+        window.history.replaceState(null, '', hash);
+      } catch (err) {
+        window.location.hash = hash;
+      }
+    }
+
+    var epLinks = epTabs.concat(
+      Array.prototype.slice.call(document.querySelectorAll('[data-ep-go]'))
+    );
+    epLinks.forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        var tabNum = link.getAttribute('data-ep-tab');
+        var num = tabNum || link.getAttribute('data-ep-go');
+        if (!num || !showEp(num)) return;
+        e.preventDefault();
+        setHash(num);
+        /* 탭은 제자리에서 부드럽게, 편 끝의 이전·다음은 아래에서 위로
+           훑고 올라오지 않도록 곧장 옮긴다. 대신 초점은 새 편 제목으로. */
+        scrollToTabs(Boolean(tabNum));
+        if (!tabNum) {
+          var title = document.querySelector('#ep' + num + ' .ep-title');
+          if (title) {
+            title.setAttribute('tabindex', '-1');
+            try { title.focus({ preventScroll: true }); } catch (err) { title.focus(); }
+          }
+        }
+      });
+    });
+
+    /* 처음 열 때 주소에 회차(#ep3)가 붙어 있으면 그 편을 바로 보여 준다. */
+    var firstEp = epFromHash();
+    if (firstEp && showEp(firstEp)) scrollToTabs(false);
+    else showEp('1');
+
+    window.addEventListener('hashchange', function () {
+      var num = epFromHash();
+      if (num && showEp(num)) scrollToTabs(false);
+    });
+  }
 })();
