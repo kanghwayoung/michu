@@ -26,8 +26,13 @@ from _yeosu import FIG_NOTE, SERIES, TABLES, YEOSU_EPISODES
 ROOT = Path(__file__).resolve().parent
 SITE = "https://magazine.kanghwayoung.com"
 OG_IMAGE = f"{SITE}/assets/img/og-cover.png"
-DATE = "2026-12-06"
-ASSET_V = "20261209a"
+DATE = "2026-12-09"
+ASSET_V = "20261209b"
+
+# 창간 전 작업 중인 1호를 두는 임시 경로. 어디에서도 링크하지 않고
+# sitemap에도 넣지 않는다. 2026-12-15 창간일에 이 폴더를 vol.01로 바꾸고
+# 루트를 매거진 표지로 되돌린다(work/vol01-rename-2026-12-15.md).
+MAG = "test1-8F3K2"
 
 # 표지 '이달의 지면'의 역사 연재 줄은 회차 목록에서 만든다.
 _EP = sorted(YEOSU_EPISODES, key=lambda e: e["num"])
@@ -125,8 +130,16 @@ SHARE = """  <div class="share">
   </div>"""
 
 
-def page(filename: str, title: str, desc: str, body: str, active: str, asset_v: str = "") -> None:
+def page(filename: str, title: str, desc: str, body: str, active: str,
+         asset_v: str = "", subdir: str = "") -> None:
     v = asset_v or ASSET_V
+    # 지면이 하위 폴더에 있으면 공용 자산(assets/)은 루트에 두고 ../로 참조한다.
+    depth = len([s for s in subdir.split("/") if s])
+    base = "../" * depth
+    url_path = (
+        (f"{subdir}/" if filename == "index.html" else f"{subdir}/{filename}")
+        if depth else ("" if filename == "index.html" else filename)
+    )
     html = f"""<!doctype html>
 <html lang="ko">
 <head>
@@ -135,12 +148,12 @@ def page(filename: str, title: str, desc: str, body: str, active: str, asset_v: 
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <meta name="robots" content="noindex, nofollow">
-<link rel="canonical" href="{SITE}/{filename if filename != 'index.html' else ''}">
+<link rel="canonical" href="{SITE}/{url_path}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="월간 미추">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:url" content="{SITE}/{filename if filename != 'index.html' else ''}">
+<meta property="og:url" content="{SITE}/{url_path}">
 <meta property="og:image" content="{OG_IMAGE}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -199,7 +212,11 @@ def page(filename: str, title: str, desc: str, body: str, active: str, asset_v: 
 </body>
 </html>
 """
-    (ROOT / filename).write_text(html, encoding="utf-8")
+    if base:
+        html = html.replace('="assets/', f'="{base}assets/')
+    out = ROOT / subdir if subdir else ROOT
+    out.mkdir(parents=True, exist_ok=True)
+    (out / filename).write_text(html, encoding="utf-8")
 
 
 # --------------------------------------------------------------------------
@@ -1189,45 +1206,133 @@ NOT_FOUND_BODY = """    <div class="page-head">
     </div>"""
 
 
+# --------------------------------------------------------------------------
+# 루트 창간 예고 (2026-12-15 발행)
+#   창간 전까지 루트(/)에는 이 한 장만 둔다. 매거진 지면으로 가는 링크는 넣지 않는다.
+#   마스트헤드·괘선·색은 지면과 같은 것을 그대로 쓴다.
+# --------------------------------------------------------------------------
+TEASER_HEAD = f"""<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{desc}}">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="{SITE}/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="월간 미추">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{desc}}">
+<meta property="og:url" content="{SITE}/">
+<meta property="og:image" content="{OG_IMAGE}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{title}}">
+<meta name="twitter:description" content="{{desc}}">
+<meta name="twitter:image" content="{OG_IMAGE}">
+<meta name="theme-color" content="#FCFBF9">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/css/style.css?v={ASSET_V}">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로가기</a>
+<div class="wrap">
+  <header class="site-head">
+    <div class="masthead-block">
+      <div class="rule-double-top" aria-hidden="true"></div>
+      <div class="head-top">
+        <span class="head-kicker">MONTHLY MAGAZINE</span>
+        <span class="head-vol">VOL. 01 &middot; DECEMBER 2026</span>
+      </div>
+      <h1 class="masthead"><img src="assets/img/michu-wordmark.svg" alt="MICHU — 월간 미추" width="1067" height="237"></h1>
+      <div class="rule-double-mid" aria-hidden="true"></div>
+      <p class="masthead-kr">월간 미추</p>
+      <p class="publisher">발행인 강화영 &mdash; 조국혁신당 미추홀구지역위원장</p>
+      <div class="head-tagline">
+        <span class="tag-lcp">LOCAL &middot; CULTURE &middot; PEOPLE</span>
+        <span class="tag-we">WE <span class="heart" aria-label="사랑">&hearts;</span> MICHU</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="teaser">
+{{label}}      <div class="teaser-rule" aria-hidden="true"></div>
+      <h2 class="teaser-title">12월 15일, 창간합니다.</h2>
+      <p class="teaser-sub">『월간 미추』 &mdash; 조국혁신당 미추홀구 지역위원회 온라인 월간 소식지</p>
+      <p class="teaser-note">창간일에 이 자리에서 첫 호를 엽니다.</p>
+    </section>
+  </main>
+{FOOTER}
+</div>
+</body>
+</html>
+"""
+
+
+def teaser_page(filename: str, title: str, desc: str, with_404: bool = False) -> None:
+    label = '      <p class="label">404</p>\n' if with_404 else ""
+    (ROOT / filename).write_text(
+        TEASER_HEAD.format(title=title, desc=desc, label=label), encoding="utf-8"
+    )
+
+
 def main() -> None:
     page("index.html", "월간 미추 — VOL. 01 · DECEMBER 2026",
          "조국혁신당 미추홀구지역위원회 온라인 매거진. 지역의 소식과 사람, 기록을 담습니다.",
-         INDEX_BODY, "index.html")
+         INDEX_BODY, "index.html", subdir=MAG)
     page("news.html", "이슈 & 뉴스 — 월간 미추",
          "조국혁신당(중앙·인천시당), 미추홀구와 인천의 핵심 소식을 추려 전합니다.",
-         NEWS_BODY, "news.html")
+         NEWS_BODY, "news.html", subdir=MAG)
     page("policy.html", "정책 & 칼럼 — 월간 미추",
          "카드뉴스와 칼럼, 현장 노트를 매거진 안에서 읽습니다.",
-         POLICY_BODY, "policy.html")
+         POLICY_BODY, "policy.html", subdir=MAG)
     page("history.html", "여순 10·19, 기억과 기록 — 월간 미추",
          f"여순 10·19 심층 연재. {_EP_DESC} — 확인된 자료로 다시 읽는 기록.",
-         history_body(), "history.html", "20261209a")
+         history_body(), "history.html", subdir=MAG)
     page("solidarity.html", "연대 & 나눔 — 월간 미추",
          "자립청년, 보편복지, 가톨릭재단 순수 후원 연계를 소개하는 지면입니다.",
-         SOLIDARITY_BODY, "solidarity.html")
+         SOLIDARITY_BODY, "solidarity.html", subdir=MAG)
     page("activities.html", "우리의 활동 — 월간 미추",
          "당원 활동사진과 현장 기록, 다음 모임 공지.",
-         ACTIVITIES_BODY, "activities.html")
+         ACTIVITIES_BODY, "activities.html", subdir=MAG)
     page("gallery.html", "포토 갤러리 — 월간 미추",
          "발행인이 찍은 이달의 사진과 한 줄 생각 아카이브.",
-         GALLERY_BODY, "gallery.html")
+         GALLERY_BODY, "gallery.html", subdir=MAG)
     page("voice.html", "목소리 — 월간 미추",
          "주민 제보·민원·제안을 듣는 창구 안내.",
-         VOICE_BODY, "voice.html")
+         VOICE_BODY, "voice.html", subdir=MAG)
     page("archive.html", "지난 호 보기 — 월간 미추",
          "월간 미추 호별 아카이브.",
-         ARCHIVE_BODY, "archive.html")
+         ARCHIVE_BODY, "archive.html", subdir=MAG)
     page("404.html", "페이지를 찾을 수 없습니다 — 월간 미추",
          "주소가 바뀌었거나 아직 올라오지 않은 지면입니다.",
-         NOT_FOUND_BODY, "")
+         NOT_FOUND_BODY, "", subdir=MAG)
 
-    pages = [("", "1.0")] + [(f"{href}", "0.8") for _, href in NAV if href != "index.html"] + [("archive.html", "0.5")]
-    urls = "\n".join(
-        f"  <url><loc>{SITE}/{p}</loc><lastmod>{DATE}</lastmod><priority>{prio}</priority></url>"
-        for p, prio in pages
-    )
+    # 루트: 창간 예고 한 장 + 같은 내용의 404 (GitHub Pages는 루트 404.html을 쓴다).
+    teaser_page("index.html", "월간 미추 — 12월 15일, 창간합니다.",
+                "『월간 미추』 — 조국혁신당 미추홀구 지역위원회 온라인 월간 소식지. 2026년 12월 15일 창간합니다.")
+    teaser_page("404.html", "페이지를 찾을 수 없습니다 — 월간 미추",
+                "『월간 미추』는 2026년 12월 15일 창간합니다.", with_404=True)
+
+    # 지면을 MAG 폴더로 옮겼으니 예전 루트 파일이 남지 않게 정리한다.
+    for stale in ("news.html", "policy.html", "history.html", "solidarity.html",
+                  "activities.html", "gallery.html", "voice.html", "archive.html"):
+        (ROOT / stale).unlink(missing_ok=True)
+
+    # 창간 전에는 루트만 남긴다. MAG 하위 주소는 사이트맵에 넣지 않는다.
     (ROOT / "sitemap.xml").write_text(
-        f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n',
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f'  <url><loc>{SITE}/</loc><lastmod>{DATE}</lastmod><priority>1.0</priority></url>\n'
+        '</urlset>\n',
         encoding="utf-8",
     )
     # 창간 전 미리보기 기간: 검색엔진 수집 차단. 12월 15일 정식 오픈 때
@@ -1235,7 +1340,8 @@ def main() -> None:
     (ROOT / "robots.txt").write_text(
         "User-agent: *\nDisallow: /\n", encoding="utf-8"
     )
-    print("built:", ", ".join(sorted(p.name for p in ROOT.glob("*.html"))))
+    print("root:", ", ".join(sorted(p.name for p in ROOT.glob("*.html"))))
+    print(f"{MAG}:", ", ".join(sorted(p.name for p in (ROOT / MAG).glob("*.html"))))
 
 
 if __name__ == "__main__":

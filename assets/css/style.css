@@ -2148,3 +2148,44 @@ a.info-card:hover h3 { color: var(--pink); }
   .ep-fig { max-width: 100%; }
   .tbl th, .tbl td { padding: 7px 8px; }
 }
+
+/* ---------- 창간 예고 (루트 한 장, 2026-12-15) ---------- */
+
+.teaser {
+  padding: clamp(34px, 7.5vw, 78px) 0 clamp(46px, 9vw, 96px);
+  text-align: center;
+}
+.teaser .label {
+  margin: 0 0 18px;
+  color: var(--pink);
+}
+.teaser-rule {
+  width: min(120px, 34%);
+  height: 4px;
+  margin: 0 auto clamp(24px, 4.6vw, 36px);
+  border-top: 1.5px solid #2E2E34;
+  border-bottom: 1px solid var(--pink);
+}
+.teaser-title {
+  margin: 0;
+  font-family: var(--serif-kr);
+  font-weight: 600;
+  font-size: clamp(27px, 6.4vw, 44px);
+  line-height: 1.4;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+.teaser-sub {
+  margin: clamp(16px, 3.2vw, 22px) 0 0;
+  font-size: clamp(12px, 2.7vw, 13.5px);
+  line-height: 1.8;
+  color: var(--gray);
+}
+.teaser-note {
+  margin: clamp(26px, 5.4vw, 46px) 0 0;
+  font-family: var(--serif-kr);
+  font-size: clamp(13px, 3vw, 15px);
+  line-height: 1.85;
+  letter-spacing: -0.01em;
+  color: #2E2E34;
+}
