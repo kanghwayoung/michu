@@ -72,7 +72,16 @@ def expect(cond, label):
     ok &= bool(cond)
 
 
-def shots_for(page, tag):
+def shots_for(page, tag, offset=110):
+    """탭 바가 화면 위쪽에 오도록 맞춘 뒤 그 아래 첫 편까지 함께 담는다."""
+    page.evaluate(
+        """(off) => {
+          const el = document.querySelector('.ep-tabs');
+          if (el) window.scrollTo(0, Math.max(0, el.getBoundingClientRect().top + window.scrollY - off));
+        }""",
+        offset,
+    )
+    page.wait_for_timeout(400)
     page.screenshot(path=str(OUT / f"여순-탭-{tag}.png"))
 
 
