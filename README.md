@@ -74,7 +74,7 @@ python3 -m http.server 8000   # http://localhost:8000 에서 미리보기
 - 지면 10개는 `build.py`의 `MAG = "test1-8F3K2"` 폴더에 만들어집니다. 공용 `assets/`는 루트에
   두고 지면에서는 `../assets/`로 참조합니다. 이 주소는 어디에서도 링크하지 않고 `sitemap.xml`에도 없습니다.
 - 루트(`/`)는 창간 예고 한 장입니다(`build.py`의 `TEASER_HEAD`, `teaser_page()`).
-- 12월 15일 되돌리는 절차는 `work/vol01-rename-2026-12-15.md`에 정리해 두었습니다.
+- 12월 15일 되돌리는 절차는 `work/vol01-rename-2026-12-15.md`(저장소 밖 로컬 작업 폴더)에 정리해 두었습니다.
 
 ## 창간 전 미리보기 상태 (2026-12-15까지)
 
