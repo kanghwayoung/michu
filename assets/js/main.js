@@ -106,6 +106,39 @@
     }, { passive: true });
   }
 
+  /* ---------- 맨 위로 ---------- */
+  var toTop = document.getElementById('to-top');
+  if (toTop) {
+    var reduceMotion = window.matchMedia
+      ? window.matchMedia('(prefers-reduced-motion: reduce)')
+      : null;
+
+    function syncToTop() {
+      toTop.classList.toggle('on', window.scrollY > 600);
+    }
+    window.addEventListener('scroll', syncToTop, { passive: true });
+    syncToTop();
+
+    toTop.addEventListener('click', function () {
+      var still = reduceMotion && reduceMotion.matches;
+      if (still || !window.scrollTo) {
+        window.scrollTo(0, 0);
+      } else {
+        try {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } catch (err) {
+          window.scrollTo(0, 0);
+        }
+      }
+      /* 맨 위로 올라간 뒤 초점은 머리말로 옮긴다(버튼이 숨으면 초점을 잃지 않도록) */
+      var head = document.querySelector('.masthead a');
+      if (head && head.focus) {
+        try { head.focus({ preventScroll: true }); }
+        catch (err2) { head.focus(); }
+      }
+    });
+  }
+
   /* ---------- 토스트 ---------- */
   var toast = document.getElementById('toast');
   var toastTimer = null;

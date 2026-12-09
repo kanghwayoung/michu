@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parent
 SITE = "https://kanghwayoung.github.io/michu"
 OG_IMAGE = f"{SITE}/assets/img/og-cover.png"
 DATE = "2026-12-06"
-ASSET_V = "20261208n"
+ASSET_V = "20261209a"
 
 # 표지 '이달의 지면'의 역사 연재 줄은 회차 목록에서 만든다.
 _EP = sorted(YEOSU_EPISODES, key=lambda e: e["num"])
@@ -182,6 +182,10 @@ def page(filename: str, title: str, desc: str, body: str, active: str, asset_v: 
 {SHARE}
 {FOOTER}
 </div>
+
+<button type="button" class="to-top" id="to-top" aria-label="맨 위로">
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V6M6 12l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</button>
 
 <div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 확대">
   <button type="button" class="lb-close" aria-label="닫기">&times;</button>
@@ -1197,7 +1201,7 @@ def main() -> None:
          POLICY_BODY, "policy.html")
     page("history.html", "여순 10·19, 기억과 기록 — 월간 미추",
          f"여순 10·19 심층 연재. {_EP_DESC} — 확인된 자료로 다시 읽는 기록.",
-         history_body(), "history.html", "20261208l")
+         history_body(), "history.html", "20261209a")
     page("solidarity.html", "연대 & 나눔 — 월간 미추",
          "자립청년, 보편복지, 가톨릭재단 순수 후원 연계를 소개하는 지면입니다.",
          SOLIDARITY_BODY, "solidarity.html")

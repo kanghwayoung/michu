@@ -328,12 +328,13 @@ main { display: block; }
 
 [data-lightbox] { cursor: zoom-in; }
 
-/* 표지 '우리의 활동' — 표지 사진이 주인공이 되도록 2×2 작은 썸네일 */
+/* 표지 '우리의 활동' — 모든 폭에서 컨테이너를 꽉 채우는 2열×2행 */
 .act-mini {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: clamp(9px, 1.5vw, 13px);
-  max-width: 360px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(10px, 1.8vw, 16px);
+  width: 100%;
 }
 .act-mini a { display: block; }
 .act-mini figure { margin: 0; }
@@ -967,6 +968,37 @@ a.info-card:hover h3 { color: var(--pink); }
   font-size: 10px;
   letter-spacing: 0.16em;
   color: #9A9992;
+}
+
+/* ---------- 맨 위로 버튼 ---------- */
+
+.to-top {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(18px, calc(env(safe-area-inset-bottom) + 14px));
+  z-index: 55;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  box-shadow: 0 2px 10px rgba(38, 38, 43, 0.18);
+  transition: opacity .2s ease, transform .2s ease, visibility .2s ease, background .2s ease;
+}
+.to-top.on { opacity: 1; visibility: visible; transform: none; }
+.to-top:hover { background: #2E2E34; }
+.to-top:focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; }
+.to-top svg { width: 20px; height: 20px; display: block; }
+@media (prefers-reduced-motion: reduce) {
+  .to-top { transition: none; }
 }
 
 /* ---------- 라이트박스 · 토스트 ---------- */
