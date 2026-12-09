@@ -2099,6 +2099,14 @@ a.info-card:hover h3 { color: var(--pink); }
   .tbl--grades { min-width: 700px; }
   .tbl--nametimeline { min-width: 560px; }
   .tbl--usages { min-width: 480px; }
+  /* 제3편 표 */
+  .tbl--ep3_1945 { min-width: 660px; }
+  .tbl--ep3_1948 { min-width: 660px; }
+  .tbl--ep3_1949 { min-width: 660px; }
+  .tbl--ep3_three { min-width: 700px; }
+  .tbl--ep3_records { min-width: 560px; }
+  .tbl--ep3_archive { min-width: 620px; }
+  .tbl--ep3_sources { min-width: 860px; }
 }
 .tbl a {
   color: inherit;
@@ -2134,6 +2142,43 @@ a.info-card:hover h3 { color: var(--pink); }
   font-size: 11.5px;
   line-height: 1.8;
   color: var(--gray);
+}
+
+/* 표 제목 · 기록사진 열람 안내 */
+.longform .tbl-cap {
+  margin: 30px 0 8px;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+  color: #2E2E34;
+}
+.longform .tbl-cap + .tbl-wrap { margin-top: 0; }
+.callout {
+  margin: 26px 0 0;
+  padding: 15px 17px 16px;
+  background: #FBF3F6;
+  border: 1px solid #EBC7D7;
+  border-left: 3px solid var(--pink);
+}
+.callout--read { margin: 18px 0 0; }
+.longform .callout-title,
+.callout-title {
+  margin: 0 0 5px;
+  font-family: var(--sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--pink);
+}
+.longform .callout-body,
+.callout-body {
+  margin: 0;
+  font-family: var(--serif-kr);
+  font-size: 13.5px;
+  line-height: 1.9;
+  color: #3A3A42;
 }
 
 @media (max-width: 700px) {

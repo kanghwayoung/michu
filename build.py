@@ -30,7 +30,7 @@ ROOT = Path(__file__).resolve().parent
 SITE = "https://magazine.kanghwayoung.com"
 OG_IMAGE = f"{SITE}/assets/img/og-cover-2026-12.png"
 DATE = "2026-12-09"
-ASSET_V = "20261209c"
+ASSET_V = "20261209d"
 
 # 창간 전 작업 중인 1호를 두는 임시 경로. 어디에서도 링크하지 않고
 # sitemap에도 넣지 않는다. 2026-12-15 창간일에 이 폴더를 vol.01로 바꾸고
@@ -741,12 +741,36 @@ def _inline(text: str, fn: bool = True, url_label: str = None) -> str:
     return t
 
 
+def _linked(text: str, pairs: list) -> str:
+    """원고 글자 가운데 일부만 링크로 감싼다. 나머지 글자는 _inline 그대로 둔다.
+
+    docx 에서 하이퍼링크가 걸린 부분(표의 P1·D7 코드, 표의 '원문', 문단 속 문구)을
+    원고 표기 그대로 링크로 되살리기 위한 것이다.
+    """
+    urls = {}
+    for label, url in pairs:
+        urls.setdefault(label, url)
+    pattern = re.compile("|".join(re.escape(k) for k in sorted(urls, key=len, reverse=True)))
+    out, pos = [], 0
+    for m in pattern.finditer(text):
+        out.append(_inline(text[pos:m.start()], fn=False))
+        url = html.escape(urls[m.group(0)], quote=True)
+        out.append(
+            f'<a href="{url}" target="_blank" rel="noopener">{html.escape(m.group(0))}</a>'
+        )
+        pos = m.end()
+    out.append(_inline(text[pos:], fn=False))
+    return "".join(out)
+
+
 def _tbl(key: str) -> str:
     t = TABLES[key]
     widths = t.get("widths") or []
     cols = "".join(f'<col style="width:{w}">' for w in widths)
     head = "".join(f'<th scope="col">{_inline(h)}</th>' for h in t["head"])
     labels = t.get("url_labels") or {}
+    cell_links = t.get("cell_links") or {}
+    first_is_no = t["head"][0] == "번호"
     rows = []
     for r, row in enumerate(t["rows"]):
         cells = []
@@ -754,9 +778,12 @@ def _tbl(key: str) -> str:
             first = i == 0 and key in ("sources", "sources2", "chrono")
             cls = ' class="num"' if first else ""
             label = labels.get((r, i))
-            cells.append(
-                f"<td{cls}>{_inline(c, fn=not (i == 0 and key in ('sources', 'sources2')), url_label=label)}</td>"
-            )
+            pairs = cell_links.get((r, i))
+            if pairs:
+                inner = _linked(c, pairs)
+            else:
+                inner = _inline(c, fn=not (i == 0 and first_is_no), url_label=label)
+            cells.append(f"<td{cls}>{inner}</td>")
         rows.append("            <tr>" + "".join(cells) + "</tr>")
     return (
         f'      <div class="tbl-wrap">\n'
@@ -800,6 +827,17 @@ def _blocks(blocks: list, ep_no: int) -> str:
             out.append(f'      <h3 class="ep-h3">{_inline(b[1])}</h3>')
         elif kind == "p":
             out.append(f'      <p>{_inline(b[1])}</p>')
+        elif kind == "plink":
+            out.append(f'      <p>{_linked(b[1], b[2])}</p>')
+        elif kind == "tcap":
+            out.append(f'      <p class="tbl-cap">{_inline(b[1], fn=False)}</p>')
+        elif kind == "callout":
+            out.append(
+                f'      <aside class="callout" role="note">\n'
+                f'        <p class="callout-title">{_inline(b[1], fn=False)}</p>\n'
+                f'        <p class="callout-body">{_inline(b[2], fn=False)}</p>\n'
+                f"      </aside>"
+            )
         elif kind == "quote":
             out.append(f'      <blockquote><p>{_inline(b[1])}</p></blockquote>')
         elif kind == "ul":
@@ -854,6 +892,15 @@ def history_body() -> str:
     arts = []
     for e in eps:
         read = "\n".join(f"          <li>{_inline(x)}</li>" for x in e["readbox"][1:])
+        noti = e.get("readnotice")
+        readnotice = ""
+        if noti:
+            readnotice = (
+                f'      <aside class="callout callout--read" role="note">\n'
+                f'        <p class="callout-title">{_inline(noti["label"], fn=False)}</p>\n'
+                f'        <p class="callout-body">{_inline(noti["text"], fn=False)}</p>\n'
+                f"      </aside>\n"
+            )
         arts.append(
             f'    <article class="episode" id="ep{e["num"]}">\n'
             f'      <header class="ep-head">\n'
@@ -865,12 +912,16 @@ def history_body() -> str:
             f'        <p class="readbox-title">{_inline(e["readbox"][0])}</p>\n'
             f"        <ul>\n{read}\n        </ul>\n"
             f"      </div>\n"
-            f'      <div class="article-body longform">\n'
+            + readnotice
+            + f'      <div class="article-body longform">\n'
             + _blocks(e["blocks"], e["num"]) + "\n"
             f"      </div>\n"
             f'      <p class="ep-colophon">{_inline(e["colophon"])}</p>\n'
             f"    </article>"
         )
+
+    due = SERIES.get("next_due") or ""
+    due_html = f'      <p class="notice">{due}</p>\n' if due else ""
 
     return (
         f'    <div class="page-head series-head">\n'
@@ -882,8 +933,8 @@ def history_body() -> str:
         f'    <nav class="ep-toc" aria-label="회차 목록">\n'
         f'      <p class="toc-title">회차 목록</p>\n'
         f'      <ol class="episode-list">\n' + "\n".join(toc) + "\n      </ol>\n"
-        f'      <p class="notice">{SERIES["next_due"]}</p>\n'
-        f"    </nav>\n\n" + "\n\n".join(arts)
+        + due_html
+        + "    </nav>\n\n" + "\n\n".join(arts)
     )
 
 # --------------------------------------------------------------------------

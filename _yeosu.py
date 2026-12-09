@@ -30,7 +30,9 @@ SERIES = {
     "label": "HISTORY &middot; 여순 10·19 심층 연재",
     "lead": "1948년 10월 19일 여수에서 시작된 사건을, 확인된 자료로 다시 읽는 연재입니다.",
     "total": 36,
-    "next_due": "제3편은 다음 호에 이어집니다.",
+    # 3편까지 함께 실렸으므로 '다음 호에 이어집니다' 안내는 두지 않는다.
+    # 다음 편을 다음 호에 싣겠다는 새 약속 문구도 넣지 않는다(사용자 원칙).
+    "next_due": "",
 }
 
 # 사진 4번째(「여수·순천 10·19사건 때 학살된 사람」)는 저작권상 지면에 싣지 않고 안내만 둔다.
@@ -761,3 +763,9 @@ YEOSU_EPISODES = [
         "colophon": '이 글은 새로 확인되는 자료에 따라 갱신하며, 갱신할 때는 날짜와 바뀐 내용을 밝힌다.',
     },
 ]
+
+# ---- 제3편 (2026-12-09 원고, tools/make_ep3_data.py 생성) ----
+from _yeosu3 import EP3, TABLES3  # noqa: E402
+
+TABLES.update(TABLES3)
+YEOSU_EPISODES.append(EP3)
