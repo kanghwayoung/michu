@@ -75,7 +75,7 @@ def rule_double(d, x0, x1, y, color_a=INK, color_b=PINK, th_a=1.5, th_b=1.0):
     d.rectangle([x0, y + b - th_b, x1, y + b], fill=color_b)
 
 
-def build(path, bottom_rule=False):
+def build(path, bottom_rule=False, kr_size=38, pub_size=20, kr_base=496, pub_base=540):
     w, h = W * S, H * S
     img = Image.new("RGB", (w, h), PAPER)
     d = ImageDraw.Draw(img)
@@ -99,17 +99,17 @@ def build(path, bottom_rule=False):
     rule_double(d, x0, x1, sc(428), color_b=INK)
 
     # 4) 월간 미추
-    f_kr = ImageFont.truetype(SERIF_KR, sc(34))
+    f_kr = ImageFont.truetype(SERIF_KR, sc(kr_size))
     kr = "월간 미추"
-    tr = 34 * 0.22
+    tr = kr_size * 0.22
     kw = tracked_width(kr, f_kr, sc(tr))
-    draw_tracked(d, (w - kw) / 2 + sc(tr) / 2, sc(494), kr, f_kr, INK, sc(tr))
+    draw_tracked(d, (w - kw) / 2 + sc(tr) / 2, sc(kr_base), kr, f_kr, INK, sc(tr))
 
     # 5) 발행인
-    f_pub = ImageFont.truetype(SANS_KR, sc(17))
+    f_pub = ImageFont.truetype(SANS_KR, sc(pub_size))
     pub = "발행인 강화영 — 조국혁신당 미추홀구지역위원장"
     pw = f_pub.getlength(pub)
-    d.text(((w - pw) / 2, sc(534)), pub, font=f_pub, fill=GRAY, anchor="ls")
+    d.text(((w - pw) / 2, sc(pub_base)), pub, font=f_pub, fill=GRAY, anchor="ls")
 
     if bottom_rule:
         rule_double(d, x0, x1, sc(560))
