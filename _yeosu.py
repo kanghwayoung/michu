@@ -769,3 +769,9 @@ from _yeosu3 import EP3, TABLES3  # noqa: E402
 
 TABLES.update(TABLES3)
 YEOSU_EPISODES.append(EP3)
+
+# ---- 제4편 (2026-12-10 원고, tools/make_ep4_data.py 생성) ----
+from _yeosu4 import EP4, TABLES4  # noqa: E402
+
+TABLES.update(TABLES4)
+YEOSU_EPISODES.append(EP4)

@@ -2144,6 +2144,9 @@ html.js .episode:target { display: block; }
   .tbl--ep3_records { min-width: 560px; }
   .tbl--ep3_archive { min-width: 620px; }
   .tbl--ep3_sources { min-width: 860px; }
+  /* 제4편 표 */
+  .tbl--ep4_records { min-width: 560px; }
+  .tbl--ep4_sources { min-width: 860px; }
 }
 .tbl a {
   color: inherit;
