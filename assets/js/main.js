@@ -257,6 +257,9 @@
       epPanels.forEach(function (panel) {
         var on = panel.id === 'ep' + num;
         panel.classList.toggle('is-active', on);
+        /* 주소에 #epN 이 붙은 채 들어온 경우, replaceState 로 주소만 바꿔도
+           :target 은 처음 연 편에 남는다. 그래서 감출 편은 display 도 직접 끈다. */
+        panel.style.display = on ? '' : 'none';
         if (on) found = true;
       });
       if (!found) return false;
