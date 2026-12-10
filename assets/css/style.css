@@ -1791,14 +1791,14 @@ a.info-card:hover h3 { color: var(--pink); }
 }
 .ep-tab-row {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-bottom: 1px solid var(--rule);
+  /* 회차가 늘어나도 한 줄에 같은 폭으로 서고, 좁으면 다음 줄로 넘긴다. */
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
 }
 .ep-tab {
   display: block;
   padding: 12px 14px 11px;
-  margin-bottom: -1px;
-  border-bottom: 2px solid transparent;
+  /* 줄 사이 구분선은 칸마다 깔아, 여러 줄로 넘어가도 선이 어긋나지 않게 한다. */
+  box-shadow: inset 0 -1px 0 var(--rule);
   color: var(--gray);
   -webkit-tap-highlight-color: transparent;
 }
@@ -1821,7 +1821,7 @@ a.info-card:hover h3 { color: var(--pink); }
 }
 .ep-tab:hover .tab-no,
 .ep-tab:hover .tab-name { color: var(--pink); }
-.ep-tab.is-active { border-bottom-color: var(--pink); }
+.ep-tab.is-active { box-shadow: inset 0 -2px 0 var(--pink); }
 .ep-tab.is-active .tab-no { color: var(--pink); }
 .ep-tab.is-active .tab-name { color: var(--ink); font-weight: 600; }
 .ep-tab:focus-visible { outline: 2px solid var(--pink); outline-offset: -2px; }
@@ -2230,6 +2230,8 @@ html.js .episode:target { display: block; }
   .readbox { padding: 16px 16px 18px; }
   .episode { margin-top: 30px; }
   .ep-tabs { margin-top: 22px; }
+  .ep-tab-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ep-tab:nth-child(odd) { border-left: 0; }
   .ep-tab { padding: 10px 8px 9px; }
   .ep-tab .tab-no { font-size: 9.5px; letter-spacing: 0.1em; }
   .ep-tab .tab-name { margin-top: 4px; font-size: 12.5px; line-height: 1.45; }
