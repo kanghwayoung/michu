@@ -186,6 +186,9 @@ TABLES4 = {
             ['[24]', '한국경제', '유엔 위원단과 총선거 결정 과정을 설명한 기사', '2016.6.10.', '', 'https://sgsg.hankyung.com/article/2016061023081', 'D'],
         ],
         'widths': ['5%', '14%', '20%', '12%', '10%', '26%', '13%'],
+        'cell_links': {
+            (13, 5): [('https://www.uljin.go.kr/images/02_tour/sub04/pdf/gunji_86_정치의 전개.pdf', 'https://www.uljin.go.kr/images/02_tour/sub04/pdf/gunji_86_%EC%A0%95%EC%B9%98%EC%9D%98%20%EC%A0%84%EA%B0%9C.pdf')],
+        },
         'url_labels': {(20, 5): 'https://www.nepla.ai/law/…'},
     },
 }

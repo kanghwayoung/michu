@@ -46,6 +46,19 @@ URL_LABELS = {
 
 CALLOUT_AFTER = "링크만 제공하며 사진 파일은 이 문서에 복제하지 않았다."
 
+# 원고 출처 [14] 주소는 파일명에 띄어쓰기가 있다('gunji_86_정치의 전개.pdf').
+# 그대로 주소를 걸면 '정치의'에서 끊겨 404가 나므로, 표시 글자는 원고 그대로 두고
+# 주소만 공백을 %20으로 바꿔 건다.
+CELL_LINK_FIX = {
+    ("ep4_sources", 13, 5): [
+        (
+            "https://www.uljin.go.kr/images/02_tour/sub04/pdf/gunji_86_정치의 전개.pdf",
+            "https://www.uljin.go.kr/images/02_tour/sub04/pdf/gunji_86_"
+            "%EC%A0%95%EC%B9%98%EC%9D%98%20%EC%A0%84%EA%B0%9C.pdf",
+        ),
+    ],
+}
+
 
 def _text(el):
     return "".join(t.text or "" for t in el.iter(W + "t"))
@@ -153,6 +166,12 @@ def build(seq, path):
             }
             if key in URL_LABELS:
                 table["url_labels"] = URL_LABELS[key]
+            for (tkey, r, c), pairs in CELL_LINK_FIX.items():
+                if tkey != key:
+                    continue
+                assert rows[r + 1][c].strip() == pairs[0][0], "원고 표 셀이 바뀌었다"
+                cell_links[(r, c)] = pairs
+                table["cell_links"] = cell_links
             tables[key] = table
             blocks.append(("table", key))
             tno += 1
