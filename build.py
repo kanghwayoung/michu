@@ -30,7 +30,7 @@ ROOT = Path(__file__).resolve().parent
 SITE = "https://magazine.kanghwayoung.com"
 OG_IMAGE = f"{SITE}/assets/img/og-cover-2026-12.png"
 DATE = "2026-12-09"
-ASSET_V = "20261209e"
+ASSET_V = "20261210a"
 
 # 창간 전 작업 중인 1호를 두는 임시 경로. 어디에서도 링크하지 않고
 # sitemap에도 넣지 않는다. 2026-12-15 창간일에 이 폴더를 vol.01로 바꾸고
@@ -335,7 +335,7 @@ def _brief_block(b):
 def _archive_figure(w):
     return f"""        <figure class="wz">
           <button type="button" data-lightbox data-gallery="wz">
-            <img src="assets/img/{w['img']}" alt="{w['alt']}" loading="lazy" width="480" height="600">
+            <img src="assets/img/{w['img']}" alt="{w['alt']}" loading="lazy" width="{w.get('img_w', 480)}" height="{w.get('img_h', 600)}">
           </button>
           <figcaption><a href="{w['url']}" target="_blank" rel="noopener">{w['title']}</a></figcaption>
         </figure>"""
@@ -515,7 +515,7 @@ NEWS_BODY = f"""    <div class="page-head">
         </div>
         <a class="more" href="https://rebuildingkoreaparty.kr/media/webzine" target="_blank" rel="noopener">조국혁신당 웹자보 전체 &rarr;</a>
       </div>
-      <p class="sec-lead">중앙당 웹자보와 보도자료는 보고 자료로 모읍니다. 이번 호에는 대표 두 건만 이미지로 싣고, 나머지는 목록으로 두었습니다. 이미지를 누르면 크게 볼 수 있습니다.</p>
+      <p class="sec-lead">중앙당 웹자보와 보도자료는 보고 자료로 모읍니다. 이번 호에는 대표 세 건만 이미지로 싣고, 나머지는 목록으로 두었습니다. 이미지를 누르면 크게 볼 수 있습니다.</p>
       <div class="wz-grid arch-grid">
 {ARCHIVE_HTML}      </div>
       <div class="arch-cols">
