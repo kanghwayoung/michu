@@ -1165,7 +1165,20 @@ ACTIVITIES_BODY = f"""    <div class="page-head">
           <a href="{KAKAO}" target="_blank" rel="noopener">미추홀당원소통방 &rarr;</a>
         </div>
       </div>
-      <p class="notice">출처: 미추홀구지역위원회 공지 (2026.12.04)</p>
+      <div class="event">
+        <p class="label">2027 &middot; 01 &middot; 08 (FRI)</p>
+        <h2>2027년 1월 미추홀 당원 모임</h2>
+        <dl>
+          <dt>일시</dt><dd>2027. 1. 8.(금) 19:00</dd>
+          <dt>장소</dt><dd>조국혁신당 인천광역시당<br>인천 남동구 미래로 45 벤처빌딩 7층 (구월동)</dd>
+          <dt>안내</dt><dd>나눠 먹을 간식 환영 (1.5인분)</dd>
+          <dt>주차</dt><dd>인천시청, 도서관, 인천애뜰공영 등</dd>
+        </dl>
+        <div class="event-links">
+          <a href="{KAKAO}" target="_blank" rel="noopener">미추홀당원소통방 &rarr;</a>
+        </div>
+      </div>
+      <p class="notice">출처: 미추홀구지역위원회 공지 (2026.12.04 &middot; 2026.12.11)</p>
     </section>"""
 
 # --------------------------------------------------------------------------
