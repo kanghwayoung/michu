@@ -32,6 +32,9 @@ OG_IMAGE = f"{SITE}/assets/img/og-cover-2026-12.png"
 DATE = "2026-12-09"
 ASSET_V = "20261210d"
 
+# Cloudflare Web Analytics — 모든 지면의 </head> 뒤(문서 끝)에 들어간다.
+CF_BEACON = """<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "53d130d9d09e46b39c6a2bd04a82e6a7"}'></script><!-- End Cloudflare Web Analytics -->"""
+
 # 창간 전 작업 중인 1호를 두는 임시 경로. 어디에서도 링크하지 않고
 # sitemap에도 넣지 않는다. 2026-12-15 창간일에 이 폴더를 vol.01로 바꾸고
 # 루트를 매거진 표지로 되돌린다(work/vol01-rename-2026-12-15.md).
@@ -174,10 +177,6 @@ def page(filename: str, title: str, desc: str, body: str, active: str,
 <link rel="stylesheet" href="assets/css/style.css?v={v}">
 <script>document.documentElement.className += ' js';</script>
 
-<!-- ▼ 방문 통계 자리 — 아래 스크립트는 주석이라 지금은 동작하지 않습니다.
-     Cloudflare Web Analytics 를 쓰려면 Cloudflare 대시보드에서 받은 토큰을 넣고 주석을 풀어 주세요.
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "CF_TOKEN_HERE"}}'></script>
--->
 <!-- ▼ GA4 자리 — 측정 ID(G-XXXXXXX)를 넣고 주석을 풀면 구글 애널리틱스로 집계됩니다.
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXX"></script>
 <script>
@@ -213,6 +212,7 @@ def page(filename: str, title: str, desc: str, body: str, active: str,
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="assets/js/main.js?v={v}"></script>
+{CF_BEACON}
 </body>
 </html>
 """
@@ -1374,6 +1374,7 @@ TEASER_HEAD = f"""<!doctype html>
   </main>
 {FOOTER}
 </div>
+{CF_BEACON}
 </body>
 </html>
 """
@@ -1382,7 +1383,9 @@ TEASER_HEAD = f"""<!doctype html>
 def teaser_page(filename: str, title: str, desc: str, with_404: bool = False) -> None:
     label = '      <p class="label">404</p>\n' if with_404 else ""
     (ROOT / filename).write_text(
-        TEASER_HEAD.format(title=title, desc=desc, label=label), encoding="utf-8"
+        # CF_BEACON의 JSON 중괄호({"token": ...})가 str.format에 걸리지 않도록 치환으로 채운다.
+        TEASER_HEAD.replace("{title}", title).replace("{desc}", desc).replace("{label}", label),
+        encoding="utf-8",
     )
 
 
