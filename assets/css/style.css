@@ -76,10 +76,13 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 .head-utility {
   display: flex;
+  align-items: center;
   justify-content: flex-end;
+  gap: 8px;
   margin-bottom: 6px;
 }
-.head-utility .archive-link {
+.head-utility .archive-link,
+.head-utility .sub-link {
   font-family: var(--sans);
   font-size: 11px;
   letter-spacing: 0.02em;
@@ -87,7 +90,35 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   white-space: nowrap;
 }
 .head-utility .archive-link:hover,
-.head-utility .archive-link[aria-current="page"] { color: var(--pink); }
+.head-utility .archive-link[aria-current="page"],
+.head-utility .sub-link:hover { color: var(--pink); }
+.head-utility .util-sep {
+  flex: 0 0 auto;
+  width: 1px;
+  height: 9px;
+  background: var(--rule);
+}
+
+/* 카카오톡 채널 구독 표시 — 머리글·바닥글 공용 작은 칩 */
+.sub-badge {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 5px 1px;
+  border: 1px solid var(--pink);
+  border-radius: 2px;
+  color: var(--pink);
+  font-family: var(--sans);
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  text-indent: 0;
+  white-space: nowrap;
+  vertical-align: 1px;
+  transition: color .18s ease, background-color .18s ease;
+}
+a:hover > .sub-badge,
+a:focus-visible > .sub-badge { background: var(--pink); color: #fff; }
 
 .rule-double-top {
   height: 4px;
@@ -930,7 +961,10 @@ a.info-card:hover h3 { color: var(--pink); }
 @media (min-width: 640px) {
   .foot-links { justify-content: center; }
 }
-.foot-links .sep { color: var(--rule); }
+.foot-links .sep { color: var(--rule); margin-right: 1px; }
+/* 줄바꿈 때 가운뎃점이 앞 링크 끝에 홀로 남지 않게 — 점과 링크를 한 묶음으로 둔다 */
+.foot-links .foot-item { white-space: nowrap; }
+.foot-links .foot-kakao { white-space: nowrap; }
 .copyright {
   margin: 18px 0 0;
   padding-top: 16px;

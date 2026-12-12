@@ -30,7 +30,7 @@ ROOT = Path(__file__).resolve().parent
 SITE = "https://magazine.kanghwayoung.com"
 OG_IMAGE = f"{SITE}/assets/img/og-cover-2026-12.png"
 DATE = "2026-12-09"
-ASSET_V = "20261212b"
+ASSET_V = "20261213a"
 
 # Cloudflare Web Analytics — 모든 지면의 </head> 뒤(문서 끝)에 들어간다.
 CF_BEACON = """<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "53d130d9d09e46b39c6a2bd04a82e6a7"}'></script><!-- End Cloudflare Web Analytics -->"""
@@ -90,6 +90,8 @@ def header(active: str) -> str:
     archive_cur = ' aria-current="page"' if active == "archive.html" else ""
     return f"""  <header class="site-head">
     <div class="head-utility">
+      <a class="sub-link" href="{KAKAO_CHANNEL}" target="_blank" rel="noopener">카카오톡 채널 <span class="sub-badge">구독</span></a>
+      <span class="util-sep" aria-hidden="true"></span>
       <a class="archive-link" href="archive.html"{archive_cur}>지난 호 보기 &rarr;</a>
     </div>
     <div class="masthead-block">
@@ -119,13 +121,10 @@ FOOTER = f"""  <footer class="site-foot">
         <img src="assets/img/party-logo.png" alt="조국혁신당" width="400" height="179">
       </a>
       <div class="foot-links">
-        <a href="{KAKAO_CHANNEL}" target="_blank" rel="noopener">카카오톡 채널 추가</a>
-        <span class="sep" aria-hidden="true">&middot;</span>
-        <a href="{HOME}" target="_blank" rel="noopener">미추홀구지역위원회 홈페이지</a>
-        <span class="sep" aria-hidden="true">&middot;</span>
-        <a href="{KAKAO}" target="_blank" rel="noopener">미추홀당원소통방</a>
-        <span class="sep" aria-hidden="true">&middot;</span>
-        <a href="{JOIN}" target="_blank" rel="noopener">조국혁신당 당원가입</a>
+        <a class="foot-kakao" href="{KAKAO_CHANNEL}" target="_blank" rel="noopener">카카오톡 채널 추가 <span class="sub-badge">구독</span></a>
+        <span class="foot-item"><span class="sep" aria-hidden="true">&middot;</span> <a href="{HOME}" target="_blank" rel="noopener">미추홀구지역위원회 홈페이지</a></span>
+        <span class="foot-item"><span class="sep" aria-hidden="true">&middot;</span> <a href="{KAKAO}" target="_blank" rel="noopener">미추홀당원소통방</a></span>
+        <span class="foot-item"><span class="sep" aria-hidden="true">&middot;</span> <a href="{JOIN}" target="_blank" rel="noopener">조국혁신당 당원가입</a></span>
       </div>
     </div>
     <p class="copyright">&copy; 2026 월간 미추 &middot; 발행인 강화영 &mdash; 조국혁신당 미추홀구지역위원장</p>
