@@ -448,7 +448,7 @@ TABLES = {
         "rows": [
             ['[1]', '네플라(NEPLA) 법령 위키(국가법령정보센터 법령의 민간 미러)', '여수ㆍ순천 10ㆍ19사건 진상규명 및 희생자 명예회복에 관한 특별법', '시행 2026.7.1.', '법률 제21446호', 'https://www.nepla.ai/law/%EC%97%AC%EC%88%98%E3%86%8D%EC%88%9C%EC%B2%9C-10%E3%86%8D19%EC%82%AC%EA%B1%B4-%EC%A7%84%EC%83%81%EA%B7%9C%EB%AA%85-%EB%B0%8F-%ED%9D%AC%EC%83%9D%EC%9E%90-%EB%AA%85%EC%98%88%ED%9A%8C%EB%B3%B5%EC%97%90-%EA%B4%80%ED%95%9C-%ED%8A%B9%EB%B3%84%EB%B2%95', 'A (국가법령정보센터 원문 대조 필요)'],
             ['[2]', '한국학중앙연구원, 박동찬 집필', '한국민족문화대백과사전 「여수·순천 10·19사건」', '집필 2015, 최종수정 2026.7.21.', '항목 E0036410', 'https://encykorea.aks.ac.kr/Article/E0036410', 'B'],
-            ['[3]', '한국학중앙연구원, 김득중 집필', '한국향토문화전자대전 「현대사의 질곡, 여순사건」', '일자 미확인', '항목 GC01302160', 'http://rinks.aks.ac.kr/Portal/ContentsView?sCode=GC&sId=GC01302160', 'B'],
+            ['[3]', '한국학중앙연구원, 김득중 집필', '한국향토문화전자대전 「현대사의 질곡, 여순사건」', '일자 미확인', '항목 GC01302160', 'https://yeosu.grandculture.net/yeosu/toc/GC01302160', 'B'],
             ['[4]', '순천광장신문', '「[역사별곡-2] ‘여순반란사건’ 명칭 탄생의 비밀」', '2015년경 추정', '', 'http://www.agoranews.kr/news/articleView.html?idxno=3362', 'D'],
             ['[5]', '논문(순천대 남도문화연구소 발행으로 보도됨)', '「고등학교 『국사』의 여순사건 서술 변천 과정」', '저자·권호 미확인(초록 열람)', '', 'https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11265964 , https://www.earticle.net/Article/A411235', 'B'],
             ['[6]', '신아일보', '「여순 사건, ‘반란군’ 서술 논란…교과서 수정 요구 확산」', '2024.10경 추정', '', 'https://www.shinailbo.co.kr/news/articleView.html?idxno=1932518', 'D'],

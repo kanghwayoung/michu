@@ -515,7 +515,7 @@ NEWS_BODY = f"""    <div class="page-head">
         </div>
         <a class="more" href="https://rebuildingkoreaparty.kr/media/webzine" target="_blank" rel="noopener">조국혁신당 웹자보 전체 &rarr;</a>
       </div>
-      <p class="sec-lead">중앙당 웹자보와 보도자료는 보고 자료로 모읍니다. 이번 호에는 대표 세 건만 이미지로 싣고, 나머지는 목록으로 두었습니다. 이미지를 누르면 크게 볼 수 있습니다.</p>
+      <p class="sec-lead">중앙당 웹자보와 보도자료는 보고 자료로 모읍니다. 이번 호에는 대표 네 건만 이미지로 싣고, 나머지는 목록으로 두었습니다. 이미지를 누르면 크게 볼 수 있습니다.</p>
       <div class="wz-grid arch-grid">
 {ARCHIVE_HTML}      </div>
       <div class="arch-cols">
@@ -800,7 +800,11 @@ def _tbl(key: str) -> str:
 def _figures(fig: dict, ep_no: int) -> str:
     items = []
     for it in fig["items"]:
-        cap = f'[{it["name"]}] 한국민족문화대백과사전 (저작권 중앙일보, 공공누리 제0유형)'
+        # 자료마다 출처·저작권 표시가 다를 수 있어 items[].credit 로 덮어쓸 수 있다.
+        # (제1편 사진은 credit 키가 없으므로 예전과 같은 문장이 그대로 나온다.)
+        cap = f'[{it["name"]}] ' + it.get(
+            "credit", "한국민족문화대백과사전 (저작권 중앙일보, 공공누리 제0유형)"
+        )
         items.append(
             f'        <figure class="ep-fig">\n'
             f'          <a href="{it["src"]}" data-gallery="ep{ep_no}" data-src="{it["src"]}">'
