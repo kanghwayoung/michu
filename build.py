@@ -445,10 +445,10 @@ INDEX_BODY = f"""    <h1 class="visually-hidden">월간 미추 — 조국혁신�
           </div>
         </a>
         <a class="row" href="policy.html">
-          <figure class="thumb"><img src="assets/img/card-road-1.jpg" alt="미추홀 도로안전 리포트 카드뉴스 1장" loading="lazy"></figure>
+          <figure class="thumb"><img src="assets/img/card-road2-1.jpg" alt="미추홀 도로안전 리포트 No.2 카드뉴스 표지" loading="lazy"></figure>
           <div class="row-body">
             <p class="label">정책 &amp; 칼럼 &middot; 카드뉴스 &middot; 현장 노트</p>
-            <h3 class="row-title">빙판길 위, 그리고 땅 아래 &mdash; 카드 7장과 현장 노트 20편</h3>
+            <h3 class="row-title">도로안전 리포트 No.1&middot;No.2 &mdash; 카드 15장과 현장 노트 20편</h3>
             <p class="row-go">읽기 &rarr;</p>
           </div>
         </a>
@@ -578,9 +578,10 @@ RIGHTS_TEXT = """<p><strong>1장 — 예술인 공제사업</strong><br>예술�
         <p><strong>3장 — 2027 인천 예술창작지원</strong><br>접수는 12월 1일 10:00부터 12월 23일 17:59까지, 국가문화예술지원시스템(NCAS) 온라인 접수입니다. 12월 15~18일에는 인천아트플랫폼 A동 1층에 안내 창구가 열립니다.</p>
         <p class="srcline">카드마다 숫자의 출처와 확인 날짜(2026.11.29 기준)를 표시했습니다.</p>"""
 
-def _card_btn(group: str, i: int, total: int, img: str, alt: str) -> str:
+def _card_btn(group: str, i: int, total: int, img: str, alt: str,
+              w: int = 720, h: int = 900) -> str:
     return f"""          <button type="button" data-gallery="{group}" data-src="assets/img/{img}" data-alt="{alt}">
-            <img src="assets/img/{img}" alt="{alt}" loading="lazy" width="720" height="900">
+            <img src="assets/img/{img}" alt="{alt}" loading="lazy" width="{w}" height="{h}">
             <span class="gnum">{i} / {total}</span>
           </button>"""
 
@@ -593,6 +594,59 @@ ROAD_CARDS = "\n".join([
     _card_btn("road", 5, 7, "card-road-5.jpg", "5/7 신기술: 땅속을 보는 레이더(GPR)"),
     _card_btn("road", 6, 7, "card-road-6.jpg", "6/7 그럼 미추홀구는?"),
     _card_btn("road", 7, 7, "card-road-7.jpg", "7/7 세 가지를 요청합니다"),
+])
+ROAD2_TEXT = """<p><strong>미추홀 도로안전 리포트 No.2 「열선, 염수분사, 방빙포장」</strong><br>블랙아이스를 막는 세 가지 방법, 우리 동네엔 무엇이 맞을까요?</p>
+        <p>어디에 무엇이 맞는지, 근거와 함께 비교해 봅니다.</p>
+        <h3 class="sub">2장 — 블랙아이스, 얼마나 위험할까요?</h3>
+        <p>(쉬운 말) 블랙아이스: 도로 위에 아주 얇게 언 얼음. 도로색과 같아 눈에 잘 안 보여요.</p>
+        <p>전국 결빙 교통사고(2019~2023, 5년): 3,944건 사고 &middot; 95명 사망 &middot; 6,589명 부상.</p>
+        <p>위험이 커지는 곳: 터널 출입구 &middot; 교량 &middot; 경사로 &middot; 커브 &middot; 그늘진 곳 &middot; 합류 구간(행안부가 꼽은 결빙 취약 구간).</p>
+        <p>생기는 때: 노면 온도가 기온보다 2~3&deg;C 낮을 때, 비나 서리가 닿자마자 얼어붙어요.</p>
+        <p class="srcline">출처: 행정안전부 2025.2.11 &middot; 아시아경제 2025.1.21 &middot; 확인 2026.12.4</p>
+        <h3 class="sub">3장 — ① 도로열선, 전기선으로 녹입니다</h3>
+        <p>(쉬운 말) 도로열선: 도로 아래 깐 전기선이 눈&middot;얼음을 녹이는 시설.</p>
+        <p>어떻게: 포장 7cm 아래 전열선과 센서. 눈이나 결빙을 감지하면 자동으로 가열해요.</p>
+        <p>어울리는 곳: 제설차가 들어가기 어려운 급경사지, 통학로(관악구&middot;성동구&middot;서대문구 사례).</p>
+        <p>비용(인천 중구 사례): 12곳 1.4km에 25억 원(국비 10억 포함). 1km당 약 18억 원으로 환산돼요.</p>
+        <p>주의(인천 동구 사례): 열선을 묻은 지 한 달 만에 하수관 공사로 열선이 잘렸어요(2024). 공사 일정 공유가 필요해요.</p>
+        <p class="srcline">출처: 경기일보 2024.12.23 &middot; 인천일보 2024.11.19 &middot; 서울시 &middot; 확인 2026.12.4</p>
+        <h3 class="sub">4장 — ② 자동 염수분사, 소금물을 뿌립니다</h3>
+        <p>(쉬운 말) 염수분사: 도로 가장자리 노즐에서 소금물을 자동으로 뿌려 얼지 않게 하는 방법.</p>
+        <p>어떻게: 눈&middot;결빙을 감지해 자동으로, 또는 상황실에서 CCTV를 보고 원격으로 작동해요.</p>
+        <p>사례: 용인 수지구 통학로 500m에 노즐 51개(10m 간격), 올해 2월 첫 눈에 정상 가동. 수원시 373곳 설치(열선은 21곳, 958m).</p>
+        <p>아직 확인 못 한 것: 구간당 비용, 효과가 얼마나 지속되는지 비교할 수 있는 공개 수치는 찾지 못했어요. 정보공개로 확인할 항목이에요.</p>
+        <p class="srcline">출처: 쿠키뉴스 2026.2.3 &middot; 뉴스핌 2026.10.19 &middot; 아시아타임즈 2026.11.27 &middot; 확인 2026.12.4</p>
+        <h3 class="sub">5장 — ③ 방빙포장, 얼지 않게 만든 도로</h3>
+        <p>(쉬운 말) 방빙(결빙방지)포장: 아스팔트에 잘 얼지 않게 하는 첨가제를 섞어 까는 포장.</p>
+        <p>어울리는 곳: 열선&middot;염수분사 같은 설비를 놓기 어려운 결빙 취약구간(서울시 설명).</p>
+        <p>지금 어디까지? 관악구가 솔밭로 등 2곳에서 시범 중(2025.11). 효과가 입증되면 늘릴 계획이에요. 시범비 2억 원(특별교부세, 2025).</p>
+        <p>정부도 준비 중: 행안부는 결빙을 늦추는 포장 기술 개발과 설계 단계부터 미끄럼 방지를 반영하겠다고 밝혔어요(2025.2).</p>
+        <p>아직 확인 못 한 것: 효과 수치와 지속 기간은 공개 자료에서 찾지 못했어요. 시범 결과를 지켜봐야 해요.</p>
+        <p class="srcline">출처: 서울시 2020 &middot; 서울신문 2025.11.20 &middot; 아시아경제 2025.1.21&middot;2.11 &middot; 확인 2026.12.4</p>
+        <h3 class="sub">6장 — 한눈에 비교</h3>
+        <p><strong>도로열선</strong> &mdash; 방식: 전기로 녹임 &middot; 어울리는 곳: 짧은 급경사&middot;통학로 &middot; 확인된 한계: 비용 큼, 공사 충돌 &middot; 확인된 사례: 인천 중구&middot;관악구 등</p>
+        <p><strong>염수분사</strong> &mdash; 방식: 소금물을 뿌림 &middot; 어울리는 곳: 고갯길&middot;긴 구간&middot;통학로 &middot; 확인된 한계: 비용&middot;효과 수치 미확인 &middot; 확인된 사례: 용인&middot;수원 등</p>
+        <p><strong>방빙포장</strong> &mdash; 방식: 얼지 않는 포장 &middot; 어울리는 곳: 설비가 어려운 취약구간 &middot; 확인된 한계: 효과 검증 중 &middot; 확인된 사례: 관악구 시범</p>
+        <p>제안: 정답은 하나가 아니라 &lsquo;구간별 선택&rsquo;. 경사&middot;길이&middot;보행자 수로 골라요.</p>
+        <p class="srcline">위 3~5번 카드의 근거를 비교표로 정리 &middot; 확인 2026.12.4</p>
+        <h3 class="sub">7장 — 다른 곳은 어떻게 하고 있을까요?</h3>
+        <p>광진구: 열선 72곳(통학로 보도 590m 포함). 성동구: 열선 51곳, 9.44km(2024년까지). 관악구: 열선 15.7km, 위치 지도 공개. 인천 중구: 열선 12곳, 1.4km(2024). 수원시: 염수분사 373곳 &middot; 열선 21곳(958m).</p>
+        <p>미추홀구: 열선 3곳 &middot; 염수분사 1곳(2024.11 구 발표), 염수분사 3곳 추가 계획.</p>
+        <p>&lsquo;곳&rsquo; 수만으로는 비교가 어려워요. 연장(km)&middot;위치&middot;가동 기준이 공개돼야 비교할 수 있어요.</p>
+        <p class="srcline">출처: 헤럴드경제 &middot; 경향신문 &middot; 경기일보 &middot; 아시아타임즈 &middot; 경인매일 &middot; 확인 2026.12.4</p>
+        <h3 class="sub">8장 — 함께 정해요, 세 가지를 제안합니다</h3>
+        <p>① 열선&middot;염수분사의 위치, 연장, 가동 기준을 지도로 공개(관악구 사례) ② 설치 우선순위 기준 공개 &mdash; 경사 &middot; 그늘 &middot; 통학로 &middot; 사고 &middot; 주민 제보 ③ 하수관&middot;지반 점검과 열선 공사 일정 공유(인천 동구 사례).</p>
+        <p>같이 풀어요: 우리 동네에서 열선이나 염수분사가 가장 급한 길은 어디인가요? 경사&middot;그늘&middot;통학로 중 어떤 곳인지 댓글로 알려주세요.</p>"""
+
+ROAD2_CARDS = "\n".join([
+    _card_btn("road2", 1, 8, "card-road2-1.jpg", "1/8 열선, 염수분사, 방빙포장 &mdash; 표지", 1080, 1350),
+    _card_btn("road2", 2, 8, "card-road2-2.jpg", "2/8 블랙아이스, 얼마나 위험할까요?", 1080, 1350),
+    _card_btn("road2", 3, 8, "card-road2-3.jpg", "3/8 ① 도로열선 &mdash; 전기선으로 녹입니다", 1080, 1350),
+    _card_btn("road2", 4, 8, "card-road2-4.jpg", "4/8 ② 자동 염수분사 &mdash; 소금물을 뿌립니다", 1080, 1350),
+    _card_btn("road2", 5, 8, "card-road2-5.jpg", "5/8 ③ 방빙포장 &mdash; 얼지 않게 만든 도로", 1080, 1350),
+    _card_btn("road2", 6, 8, "card-road2-6.jpg", "6/8 한눈에 비교", 1080, 1350),
+    _card_btn("road2", 7, 8, "card-road2-7.jpg", "7/8 다른 곳은 어떻게 하고 있을까요?", 1080, 1350),
+    _card_btn("road2", 8, 8, "card-road2-8.jpg", "8/8 함께 정해요, 세 가지를 제안합니다", 1080, 1350),
 ])
 RIGHTS_CARDS = "\n".join([
     _card_btn("rights", 1, 3, "card-rights-1.jpg", "1/3 예술인 공제사업 출범"),
@@ -643,6 +697,23 @@ POLICY_BODY = f"""    <div class="page-head">
         </div>
       </details>
       <p class="source">출처: 강화영 가치생각 &middot; <a href="{U_ROAD_CARD}" target="_blank" rel="noopener">홈페이지 원문</a> &nbsp;|&nbsp; <a href="{U_ROAD_CARD_BLOG}" target="_blank" rel="noopener">네이버 블로그</a></p>
+    </article>
+
+    <article class="story">
+      <p class="label">CARD NEWS &middot; 안전 &middot; 8장</p>
+      <h2 class="story-title">미추홀 도로안전 리포트 No.2 &mdash; 열선, 염수분사, 방빙포장</h2>
+      <p class="story-dek">블랙아이스를 막는 세 가지 방법을 방식&middot;비용&middot;확인된 한계까지 나란히 놓고, 우리 구에 무엇이 맞을지 8장에 담았습니다.</p>
+      <div class="card-gallery" data-cards="road2">
+{ROAD2_CARDS}
+      </div>
+      <p class="gallery-hint">카드를 누르면 크게 보기 &middot; 좌우로 넘겨 8장을 이어서 볼 수 있습니다.</p>
+      <details class="story-text">
+        <summary>카드에 담은 글 전문 보기</summary>
+        <div class="article-body">
+        {ROAD2_TEXT}
+        </div>
+      </details>
+      <p class="source">카드 8장은 발행인이 직접 만든 카드뉴스입니다. 숫자와 출처는 카드마다 적힌 확인 날짜(2026. 12. 4.)를 따릅니다.</p>
     </article>
 
     <article class="story">
