@@ -30,7 +30,7 @@ ROOT = Path(__file__).resolve().parent
 SITE = "https://magazine.kanghwayoung.com"
 OG_IMAGE = f"{SITE}/assets/img/og-cover-2026-12.png"
 DATE = "2026-12-09"
-ASSET_V = "20261212a"
+ASSET_V = "20261212b"
 
 # Cloudflare Web Analytics — 모든 지면의 </head> 뒤(문서 끝)에 들어간다.
 CF_BEACON = """<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "53d130d9d09e46b39c6a2bd04a82e6a7"}'></script><!-- End Cloudflare Web Analytics -->"""

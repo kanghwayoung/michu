@@ -2252,6 +2252,12 @@ html.js .episode:target { display: block; }
   .ep-tab { padding: 10px 8px 9px; }
   .ep-tab .tab-no { font-size: 9.5px; letter-spacing: 0.1em; }
   .ep-tab .tab-name { margin-top: 4px; font-size: 12.5px; line-height: 1.45; }
+  /* 카드뉴스는 세 분류라 좁은 화면에서도 한 줄에 나란히 선다. */
+  .cat-tabs .ep-tab-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cat-tabs .ep-tab { padding: 10px 7px 9px; }
+  .cat-tabs .ep-tab + .ep-tab { border-left: 1px solid var(--rule); }
+  .cat-tabs .tab-no { font-size: 9.5px; letter-spacing: 0.06em; }
+  .cat-tabs .tab-name { font-size: 11px; line-height: 1.4; }
   .ep-next { flex-direction: column; gap: 10px; margin-top: 28px; }
   .ep-step { max-width: 100%; padding: 12px 14px 13px; }
   .ep-step--next { margin-left: 0; text-align: left; }
