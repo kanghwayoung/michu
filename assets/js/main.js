@@ -3,6 +3,7 @@
    · 링크 복사(공유)
    · 지면 필터
    · 역사 연재 회차 탭(#ep1·#ep2·#ep3)
+   · 정책 지면 카드뉴스 분류 탭(안전·문화예술·현안)
 */
 (function () {
   'use strict';
@@ -313,6 +314,85 @@
     window.addEventListener('hashchange', function () {
       var num = epFromHash();
       if (num && showEp(num)) scrollToTabs(false);
+    });
+  }
+
+  /* ---------- 정책 지면 카드뉴스 분류 탭 ----------
+     안전·문화예술·현안 세 분류를 다 DOM 에 두고 한 번에 한 분류만 보여 준다.
+     회차 탭과 같은 길로 움직이며, 주소의 #cat-... 해시도 같은 상태를 가리킨다. */
+  var catTabs = Array.prototype.slice.call(document.querySelectorAll('[data-cat-tab]'));
+  var catPanels = Array.prototype.slice.call(document.querySelectorAll('[data-cat-panel]'));
+  if (catTabs.length && catPanels.length) {
+    var catBar = document.querySelector('.cat-tabs');
+    var catStill = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+
+    function catFromHash() {
+      var m = /^#cat-([a-z0-9-]+)$/.exec(window.location.hash || '');
+      return m ? m[1] : null;
+    }
+
+    function scrollToCatBar(smooth) {
+      if (!catBar) return;
+      var y = catBar.getBoundingClientRect().top
+        + (window.pageYOffset || document.documentElement.scrollTop) - 10;
+      if (!smooth || (catStill && catStill.matches) || !window.scrollTo) {
+        window.scrollTo(0, y);
+        return;
+      }
+      try {
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      } catch (err) {
+        window.scrollTo(0, y);
+      }
+    }
+
+    function showCat(name) {
+      var found = false;
+      catPanels.forEach(function (panel) {
+        var on = panel.getAttribute('data-cat-panel') === name;
+        panel.classList.toggle('is-active', on);
+        /* :target 은 처음 연 분류에 남으므로 감출 분류는 display 도 직접 끈다. */
+        panel.style.display = on ? '' : 'none';
+        if (on) found = true;
+      });
+      if (!found) return false;
+      catTabs.forEach(function (link) {
+        var on = link.getAttribute('data-cat-tab') === name;
+        link.classList.toggle('is-active', on);
+        if (on) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
+      });
+      return true;
+    }
+
+    function setCatHash(name) {
+      var hash = '#cat-' + name;
+      if (window.location.hash === hash) return;
+      try {
+        window.history.replaceState(null, '', hash);
+      } catch (err) {
+        window.location.hash = hash;
+      }
+    }
+
+    catTabs.forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        var name = link.getAttribute('data-cat-tab');
+        if (!name || !showCat(name)) return;
+        e.preventDefault();
+        setCatHash(name);
+        scrollToCatBar(true);
+      });
+    });
+
+    /* 처음 열 때 주소에 분류(#cat-culture)가 붙어 있으면 그 분류를 보여 준다. */
+    var firstCat = catFromHash();
+    if (firstCat && showCat(firstCat)) scrollToCatBar(false);
+    else showCat(catTabs[0].getAttribute('data-cat-tab'));
+
+    window.addEventListener('hashchange', function () {
+      var name = catFromHash();
+      if (name && showCat(name)) scrollToCatBar(false);
     });
   }
 })();

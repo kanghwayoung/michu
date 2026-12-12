@@ -30,7 +30,7 @@ ROOT = Path(__file__).resolve().parent
 SITE = "https://magazine.kanghwayoung.com"
 OG_IMAGE = f"{SITE}/assets/img/og-cover-2026-12.png"
 DATE = "2026-12-09"
-ASSET_V = "20261210d"
+ASSET_V = "20261212a"
 
 # Cloudflare Web Analytics — 모든 지면의 </head> 뒤(문서 끝)에 들어간다.
 CF_BEACON = """<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "53d130d9d09e46b39c6a2bd04a82e6a7"}'></script><!-- End Cloudflare Web Analytics -->"""
@@ -684,7 +684,27 @@ POLICY_BODY = f"""    <div class="page-head">
       <a href="#videos">영상</a>
     </nav>
 
-    <article class="story" id="cards">
+    <section class="cards-block" id="cards">
+    <nav class="ep-tabs cat-tabs" aria-label="카드뉴스 분류별로 보기">
+      <p class="tabs-title">카드뉴스 &middot; 분류별로 보기</p>
+      <div class="ep-tab-row">
+        <a class="ep-tab is-active" href="#cat-safety" data-cat-tab="safety" aria-current="true">
+          <span class="tab-no">안전</span>
+          <span class="tab-name">도로안전 리포트 No.1 &middot; No.2</span>
+        </a>
+        <a class="ep-tab" href="#cat-culture" data-cat-tab="culture">
+          <span class="tab-no">문화예술</span>
+          <span class="tab-name">예술인의 창작권</span>
+        </a>
+        <a class="ep-tab" href="#cat-issue" data-cat-tab="issue">
+          <span class="tab-no">현안</span>
+          <span class="tab-name">12월호 준비 중</span>
+        </a>
+      </div>
+    </nav>
+
+    <div class="cat-panel is-active" id="cat-safety" data-cat-panel="safety">
+    <article class="story">
       <p class="label">CARD NEWS &middot; 안전 &middot; 7장</p>
       <h2 class="story-title">미추홀 도로안전 리포트 No.1 &mdash; 빙판길 위, 그리고 땅 아래</h2>
       <p class="story-dek">겨울 아침 빙판길과 지반침하. 미추홀구가 어디까지 대비했는지, 확인된 자료와 공개 자료에서 확인되지 않은 것을 나눠 7장에 담았습니다.</p>
@@ -717,7 +737,9 @@ POLICY_BODY = f"""    <div class="page-head">
       </details>
       <p class="source">카드 8장은 발행인이 직접 만든 카드뉴스입니다. 숫자와 출처는 카드마다 적힌 확인 날짜(2026. 12. 4.)를 따릅니다. &nbsp;|&nbsp; <a href="{U_ROAD2_SHORTS}" target="_blank" rel="noopener">50초 쇼츠로 보기</a></p>
     </article>
+    </div>
 
+    <div class="cat-panel" id="cat-culture" data-cat-panel="culture">
     <article class="story">
       <p class="label">CARD NEWS &middot; 예술문화 &middot; 3장</p>
       <h2 class="story-title">예술인의 창작권 &mdash; 예술인 공제사업&middot;활동증명&middot;인천 창작지원</h2>
@@ -734,6 +756,12 @@ POLICY_BODY = f"""    <div class="page-head">
       </details>
       <p class="source">출처: 강화영 가치생각 &middot; <a href="{U_RIGHTS_CARD}" target="_blank" rel="noopener">네이버 블로그 원문</a></p>
     </article>
+    </div>
+
+    <div class="cat-panel" id="cat-issue" data-cat-panel="issue">
+      <p class="cat-empty">현안 카드뉴스는 준비 중입니다.</p>
+    </div>
+    </section>
 
     <article class="story" id="columns">
       <p class="label">COLUMN &middot; 언론 기고</p>

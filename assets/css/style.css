@@ -1204,6 +1204,23 @@ a.info-card:hover h3 { color: var(--pink); }
   color: var(--gray);
 }
 
+/* 카드뉴스 분류 탭 — 역사 연재 회차 탭과 같은 결로 서고,
+   스크립트가 있으면(html.js) 고른 분류만 보인다. */
+.cat-tabs { margin-top: 26px; }
+.cat-panel > .story:first-of-type { padding-top: 26px; }
+.cat-empty {
+  margin: 0;
+  padding: 56px 20px 60px;
+  border-bottom: 1px solid var(--rule);
+  text-align: center;
+  font-family: var(--serif-kr);
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--gray);
+}
+html.js .cat-panel:not(.is-active) { display: none; }
+html.js .cat-panel:target { display: block; }
+
 .story-photo { margin: 22px 0 0; }
 .story-photo img { width: 100%; height: auto; }
 .story-photo figcaption {
