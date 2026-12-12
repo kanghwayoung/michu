@@ -119,6 +119,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 a:hover > .sub-badge,
 a:focus-visible > .sub-badge { background: var(--pink); color: #fff; }
+/* 머리글에서는 '구독' 칩만 남기므로 왼쪽 여백을 없앤다. */
+.sub-badge--solo { margin-left: 0; }
 
 .rule-double-top {
   height: 4px;
