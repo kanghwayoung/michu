@@ -329,7 +329,7 @@ TABLES3 = {
             ['[23]', '오마이뉴스', '「"70년 전 여순사건 당시 계엄령은 ‘위헌’이다"」', '일자 미확인(2018년경)', '', 'https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0002477730', 'D'],
             ['[24]', '네이트뉴스', '「이승만 첫 계엄령부터 尹대통령 선포까지…과거 사례 보니」', '2024.12.4.', '', 'https://news.nate.com/view/20241204n03297', 'D'],
             ['[25]', '위키백과 미러', '「유엔 총회 결의 제112호」', '일자 미확인', '', 'https://ko.wikipedia.com/wiki/%EC%9C%A0%EC%97%94_%EC%B4%9D%ED%9A%8C_%EA%B2%B0%EC%9D%98_%EC%A0%9C112%ED%98%B8', 'D'],
-            ['[26]', '국방부', '국방부 간행물 PDF(서명 미확인)', '2013년경 추정', 'PBLICTNEBOOK_201304120120237580', 'https://mnd.go.kr/staticfile/sites/mnd/atchmnfl/pblictn/12/PBLICTNEBOOK_201304120120237580.pdf', 'B (서지 미확인)'],
+            ['[26]', '국방부', '『국군 50년사 화보집』 1. 건군기', '1998.12.', 'PBLICTNEBOOK_201304120120237580', 'https://mnd.go.kr/staticfile/sites/mnd/atchmnfl/pblictn/12/PBLICTNEBOOK_201304120120237580.pdf', 'B'],
             ['[27]', '오마이뉴스', '「해방 3년만에 정부 수립」', '일자 미확인', '', 'https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003286111', 'D'],
             ['[28]', '브런치(필자 개인 글)', '「한 섬의 10%가 학살당한 이유, ‘붉은 섬’이란 낙인」', '2026', '', 'https://brunch.co.kr/@rdinha11/59', 'D'],
             ['[29]', '경향신문', '「여전히 시린 봄, 그날의 제주를 걷다…‘제주4·3’의 흔적을 찾아서」', '2026.4.18.', '', 'https://www.khan.co.kr/article/202604181500005', 'D'],

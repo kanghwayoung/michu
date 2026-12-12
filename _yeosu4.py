@@ -174,7 +174,7 @@ TABLES4 = {
             ['[12]', '오마이뉴스', '「건국준비위원회 활동」(김삼웅의 인물열전 안재홍평전)', '일자 미확인', '', 'https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003282096', 'D'],
             ['[13]', '한국경제', '해방 후 정치 상황을 설명한 기사', '2016.5.27.', '', 'https://sgsg.hankyung.com/article/2016052766711', 'D'],
             ['[14]', '울진군', '군지 「정치의 전개」 PDF', '일자 미확인', '', 'https://www.uljin.go.kr/images/02_tour/sub04/pdf/gunji_86_정치의 전개.pdf', 'D (군지 2차 정리)'],
-            ['[15]', '국방부', '국방부 간행물 PDF(서명 미확인)', '2013년경 추정', 'PBLICTNEBOOK_201304120120237580', 'https://mnd.go.kr/staticfile/sites/mnd/atchmnfl/pblictn/12/PBLICTNEBOOK_201304120120237580.pdf', 'B (서지 미확인)'],
+            ['[15]', '국방부', '『국군 50년사 화보집』 1. 건군기', '1998.12.', 'PBLICTNEBOOK_201304120120237580', 'https://mnd.go.kr/staticfile/sites/mnd/atchmnfl/pblictn/12/PBLICTNEBOOK_201304120120237580.pdf', 'B'],
             ['[16]', '서울신문', '「좌우합작 실패의 두안(새로쓰는 한국현대사:15)」', '1995.4.16.', '', 'https://m.seoul.co.kr/news/1995/04/16/19950416010001', 'D'],
             ['[17]', '프레시안', '「목소리마저 빼앗긴 민족주의자들」([해방일기] 1948년 4월 29일)', '일자 미확인', '', 'https://www.pressian.com/pages/articles/68843', 'D'],
             ['[18]', '위키백과 미러', '「맥아더 포고령」', '일자 미확인', '', 'https://ko.wikipedia.com/wiki/%EB%A7%A5%EC%95%84%EB%8D%94_%ED%8F%AC%EA%B3%A0%EB%A0%B9', 'D'],
