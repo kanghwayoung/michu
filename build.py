@@ -62,6 +62,7 @@ JOIN = "https://rebuildingkoreaparty.kr/signup/agree-terms"
 U_ROAD_CARD = f"{HOME}/board/view/54/381"
 U_ROAD_CARD_BLOG = "https://blog.naver.com/hwayoung-k/224505025260"
 U_ROAD_SHORTS = "https://youtube.com/shorts/xcK0M-wQiXA"
+U_ROAD2_SHORTS = "https://youtube.com/shorts/Gy7rlt6sxBw"
 U_RIGHTS_CARD = "https://blog.naver.com/hwayoung-k/224500350672"
 U_RIGHTS_SHORTS = "https://youtube.com/shorts/_c6SiBtMD7Q"
 U_KCHANNEL = "https://www.kchannel.kr/news/articleView.html?idxno=213874"
@@ -238,6 +239,7 @@ solidarity: 가톨릭아동청소년재단 '우리별' (가톨릭신문·재단 
 U_ROAD_CARD = f"{HOME}/board/view/54/381"
 U_ROAD_CARD_BLOG = "https://blog.naver.com/hwayoung-k/224505025260"
 U_ROAD_SHORTS = "https://youtube.com/shorts/xcK0M-wQiXA"
+U_ROAD2_SHORTS = "https://youtube.com/shorts/Gy7rlt6sxBw"
 U_RIGHTS_CARD = "https://blog.naver.com/hwayoung-k/224500350672"
 U_RIGHTS_SHORTS = "https://youtube.com/shorts/_c6SiBtMD7Q"
 U_KCHANNEL = "https://www.kchannel.kr/news/articleView.html?idxno=213874"
@@ -713,7 +715,7 @@ POLICY_BODY = f"""    <div class="page-head">
         {ROAD2_TEXT}
         </div>
       </details>
-      <p class="source">카드 8장은 발행인이 직접 만든 카드뉴스입니다. 숫자와 출처는 카드마다 적힌 확인 날짜(2026. 12. 4.)를 따릅니다.</p>
+      <p class="source">카드 8장은 발행인이 직접 만든 카드뉴스입니다. 숫자와 출처는 카드마다 적힌 확인 날짜(2026. 12. 4.)를 따릅니다. &nbsp;|&nbsp; <a href="{U_ROAD2_SHORTS}" target="_blank" rel="noopener">50초 쇼츠로 보기</a></p>
     </article>
 
     <article class="story">
@@ -761,6 +763,14 @@ POLICY_BODY = f"""    <div class="page-head">
       <p class="label">SHORTS</p>
       <h2 class="story-title">50초 쇼츠</h2>
       <div class="video-rows">
+        <a class="video-row" href="{U_ROAD2_SHORTS}" target="_blank" rel="noopener" data-cat="안전">
+          <figure class="thumb"><img src="assets/img/shorts-road2.jpg" alt="미추홀 도로안전 리포트 No.2 쇼츠 썸네일" loading="lazy" width="540" height="960"></figure>
+          <div>
+            <p class="meta">쇼츠 &middot; 안전 &middot; 2026.12.12</p>
+            <h3>[영상] 미추홀 도로안전 리포트 No.2 &mdash; 열선, 염수분사, 방빙포장</h3>
+            <p class="go">유튜브에서 보기 &rarr;</p>
+          </div>
+        </a>
         <a class="video-row" href="{U_ROAD_SHORTS}" target="_blank" rel="noopener" data-cat="안전">
           <figure class="thumb"><img src="assets/img/shorts-road.jpg" alt="미추홀 도로안전 리포트 쇼츠 썸네일" loading="lazy"></figure>
           <div>
