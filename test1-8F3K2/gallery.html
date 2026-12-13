@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="../assets/css/style.css?v=20261213b">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261213c">
 <script>document.documentElement.className += ' js';</script>
 
 <!-- ▼ GA4 자리 — 측정 ID(G-XXXXXXX)를 넣고 주석을 풀면 구글 애널리틱스로 집계됩니다.
@@ -79,7 +79,7 @@
     <div class="page-head">
       <p class="label">PHOTO GALLERY</p>
       <h1>포토 갤러리</h1>
-      <p class="lead">발행인 강화영이 직접 찍은 이달의 사진과, 그 사진에 붙인 한 줄 생각을 모읍니다.</p>
+      <p class="lead">발행인 강화영이 직접 찍은 이달의 사진과 한 줄 생각을 모읍니다.</p>
     </div>
 
     <section class="section" aria-labelledby="this-month">
@@ -89,9 +89,18 @@
           <h2 class="sec-title" id="this-month">이달의 사진</h2>
         </div>
       </div>
-      <figure class="ph ratio-43 gallery-feature">
-        <div><span>이달의 사진</span><small>12월 15일 창간호</small></div>
-      </figure>
+      <div class="gallery-pair">
+        <figure class="shot">
+          <button type="button" data-lightbox data-gallery="month">
+            <img src="../assets/img/month-2026-12-1.jpg" width="1153" height="2048" alt="촛농이 흘러내려 기둥처럼 굳은 촛대를 가까이에서 담은 사진">
+          </button>
+        </figure>
+        <figure class="shot">
+          <button type="button" data-lightbox data-gallery="month">
+            <img src="../assets/img/month-2026-12-2.jpg" width="1663" height="2048" alt="촛대 위로 흘러내린 촛농과 뒤편의 십자가가 함께 담긴 사진" loading="lazy">
+          </button>
+        </figure>
+      </div>
     </section>
 
     <section class="section" aria-labelledby="one-line">
@@ -101,24 +110,10 @@
           <h2 class="sec-title" id="one-line">한 줄 생각</h2>
         </div>
       </div>
-      <div class="pending-box">
-        <p class="label">12월 15일</p>
-        <h2>사진 한 장에 생각 한 줄</h2>
-        <p>12월 15일 창간호부터 사진 한 장에 생각 한 줄을 함께 싣습니다.</p>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="photo-archive">
-      <div class="sec-head">
-        <div>
-          <p class="label">ARCHIVE</p>
-          <h2 class="sec-title" id="photo-archive">사진 아카이브</h2>
-        </div>
-      </div>
-      <div class="gallery-grid">
-        <figure class="ph ratio-43"><div><span>01</span></div></figure>
-        <figure class="ph ratio-43"><div><span>02</span></div></figure>
-        <figure class="ph ratio-43"><div><span>03</span></div></figure>
+      <div class="note-box">
+        <h2>정의되지 않는 많은 의미</h2>
+        <p>뜻하지 않은 현상에 많은 의미를 담아본다.</p>
+        <p class="wish">고생한 당신의 2026년을 잘 보내주시길...</p>
       </div>
     </section>
   </main>
@@ -154,7 +149,7 @@
   <p class="lb-count" aria-live="polite"></p>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="../assets/js/main.js?v=20261213b"></script>
+<script src="../assets/js/main.js?v=20261213c"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "53d130d9d09e46b39c6a2bd04a82e6a7"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

@@ -30,7 +30,7 @@ ROOT = Path(__file__).resolve().parent
 SITE = "https://magazine.kanghwayoung.com"
 OG_IMAGE = f"{SITE}/assets/img/og-cover-2026-12.png"
 DATE = "2026-12-09"
-ASSET_V = "20261213b"
+ASSET_V = "20261213c"
 
 # Cloudflare Web Analytics — 모든 지면의 </head> 뒤(문서 끝)에 들어간다.
 CF_BEACON = """<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "53d130d9d09e46b39c6a2bd04a82e6a7"}'></script><!-- End Cloudflare Web Analytics -->"""
@@ -371,16 +371,23 @@ def _cal_card(e):
 INDEX_BODY = f"""    <h1 class="visually-hidden">월간 미추 — 조국혁신당 미추홀구지역위원회 온라인 매거진</h1>
 
     <section class="cover" aria-label="이달의 사진과 한 줄 생각">
-      <figure class="ph ratio-43">
-        <div>
-          <span>이달의 사진</span>
-          <small>12월 15일 창간호</small>
-        </div>
-      </figure>
+      <div class="cover-shots">
+        <figure class="shot">
+          <button type="button" data-lightbox data-gallery="month">
+            <img src="assets/img/month-2026-12-1.jpg" width="1153" height="2048" alt="촛농이 흘러내려 기둥처럼 굳은 촛대를 가까이에서 담은 사진">
+          </button>
+        </figure>
+        <figure class="shot">
+          <button type="button" data-lightbox data-gallery="month">
+            <img src="assets/img/month-2026-12-2.jpg" width="1663" height="2048" alt="촛대 위로 흘러내린 촛농과 뒤편의 십자가가 함께 담긴 사진" loading="lazy">
+          </button>
+        </figure>
+      </div>
       <div class="cover-text">
         <p class="label">COVER STORY</p>
-        <p class="cover-quote">12월 15일 창간호에서, 발행인이 담은 미추홀의 한 장면과 짧은 생각을 처음 싣습니다.</p>
-        <p class="cover-note">직접 찍은 사진과 그날의 한 줄 생각이 포토 갤러리에 차곡차곡 쌓입니다.</p>
+        <h2 class="cover-title">정의되지 않는 많은 의미</h2>
+        <p class="cover-quote">뜻하지 않은 현상에 많은 의미를 담아본다.</p>
+        <p class="cover-wish">고생한 당신의 2026년을 잘 보내주시길...</p>
         <a class="cover-link" href="gallery.html">포토 갤러리 &rarr;</a>
       </div>
     </section>
@@ -1299,7 +1306,7 @@ ACTIVITIES_BODY = f"""    <div class="page-head">
 GALLERY_BODY = """    <div class="page-head">
       <p class="label">PHOTO GALLERY</p>
       <h1>포토 갤러리</h1>
-      <p class="lead">발행인 강화영이 직접 찍은 이달의 사진과, 그 사진에 붙인 한 줄 생각을 모읍니다.</p>
+      <p class="lead">발행인 강화영이 직접 찍은 이달의 사진과 한 줄 생각을 모읍니다.</p>
     </div>
 
     <section class="section" aria-labelledby="this-month">
@@ -1309,9 +1316,18 @@ GALLERY_BODY = """    <div class="page-head">
           <h2 class="sec-title" id="this-month">이달의 사진</h2>
         </div>
       </div>
-      <figure class="ph ratio-43 gallery-feature">
-        <div><span>이달의 사진</span><small>12월 15일 창간호</small></div>
-      </figure>
+      <div class="gallery-pair">
+        <figure class="shot">
+          <button type="button" data-lightbox data-gallery="month">
+            <img src="assets/img/month-2026-12-1.jpg" width="1153" height="2048" alt="촛농이 흘러내려 기둥처럼 굳은 촛대를 가까이에서 담은 사진">
+          </button>
+        </figure>
+        <figure class="shot">
+          <button type="button" data-lightbox data-gallery="month">
+            <img src="assets/img/month-2026-12-2.jpg" width="1663" height="2048" alt="촛대 위로 흘러내린 촛농과 뒤편의 십자가가 함께 담긴 사진" loading="lazy">
+          </button>
+        </figure>
+      </div>
     </section>
 
     <section class="section" aria-labelledby="one-line">
@@ -1321,24 +1337,10 @@ GALLERY_BODY = """    <div class="page-head">
           <h2 class="sec-title" id="one-line">한 줄 생각</h2>
         </div>
       </div>
-      <div class="pending-box">
-        <p class="label">12월 15일</p>
-        <h2>사진 한 장에 생각 한 줄</h2>
-        <p>12월 15일 창간호부터 사진 한 장에 생각 한 줄을 함께 싣습니다.</p>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="photo-archive">
-      <div class="sec-head">
-        <div>
-          <p class="label">ARCHIVE</p>
-          <h2 class="sec-title" id="photo-archive">사진 아카이브</h2>
-        </div>
-      </div>
-      <div class="gallery-grid">
-        <figure class="ph ratio-43"><div><span>01</span></div></figure>
-        <figure class="ph ratio-43"><div><span>02</span></div></figure>
-        <figure class="ph ratio-43"><div><span>03</span></div></figure>
+      <div class="note-box">
+        <h2>정의되지 않는 많은 의미</h2>
+        <p>뜻하지 않은 현상에 많은 의미를 담아본다.</p>
+        <p class="wish">고생한 당신의 2026년을 잘 보내주시길...</p>
       </div>
     </section>"""
 
