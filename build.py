@@ -387,7 +387,7 @@ INDEX_BODY = f"""    <h1 class="visually-hidden">월간 미추 — 조국혁신�
         <p class="label">COVER STORY</p>
         <h2 class="cover-title">정의되지 않는 많은 의미</h2>
         <p class="cover-quote">뜻하지 않은 현상에 많은 의미를 담아본다.</p>
-        <p class="cover-wish">고생한 당신의 2026년을 잘 보내주시길...</p>
+        <p class="cover-wish">고생한 당신의 2026년을 잘 보내주시기를...</p>
         <a class="cover-link" href="gallery.html">포토 갤러리 &rarr;</a>
       </div>
     </section>
@@ -1340,7 +1340,7 @@ GALLERY_BODY = """    <div class="page-head">
       <div class="note-box">
         <h2>정의되지 않는 많은 의미</h2>
         <p>뜻하지 않은 현상에 많은 의미를 담아본다.</p>
-        <p class="wish">고생한 당신의 2026년을 잘 보내주시길...</p>
+        <p class="wish">고생한 당신의 2026년을 잘 보내주시기를...</p>
       </div>
     </section>"""
 
