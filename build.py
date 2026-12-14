@@ -155,6 +155,7 @@ def page(filename: str, title: str, desc: str, body: str, active: str,
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <meta name="robots" content="index, follow">
+<meta name="google-site-verification" content="ePry7kT6VJftiw8mS8Sss7jrcvI0BmTjewnPHwSBhy0">
 <link rel="canonical" href="{SITE}/{url_path}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="월간 미추">
