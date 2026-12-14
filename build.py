@@ -30,7 +30,7 @@ ROOT = Path(__file__).resolve().parent
 SITE = "https://magazine.kanghwayoung.com"
 OG_IMAGE = f"{SITE}/assets/img/og-cover-2026-12.png"
 DATE = "2026-12-09"
-ASSET_V = "20261213c"
+ASSET_V = "20261214a"
 
 # Cloudflare Web Analytics — 모든 지면의 </head> 뒤(문서 끝)에 들어간다.
 CF_BEACON = """<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "53d130d9d09e46b39c6a2bd04a82e6a7"}'></script><!-- End Cloudflare Web Analytics -->"""
@@ -65,6 +65,8 @@ U_ROAD_SHORTS = "https://youtube.com/shorts/xcK0M-wQiXA"
 U_ROAD2_SHORTS = "https://youtube.com/shorts/Gy7rlt6sxBw"
 U_RIGHTS_CARD = "https://blog.naver.com/hwayoung-k/224500350672"
 U_RIGHTS_SHORTS = "https://youtube.com/shorts/_c6SiBtMD7Q"
+# 지역문화진흥법 쇼츠 — 2026-12-14 발행인 제공. 0:50(50초), 2026.12.14 08:59 공개.
+U_LOCALCULTURE_SHORTS = "https://youtube.com/shorts/cf_E6zkTWCc"
 U_KCHANNEL = "https://www.kchannel.kr/news/articleView.html?idxno=213874"
 U_PARTY_NOTICE = f"{HOME}/board/view/53"
 U_EVENT_APPLY = "https://naver.me/GRDrsyLg"
@@ -662,6 +664,38 @@ RIGHTS_CARDS = "\n".join([
     _card_btn("rights", 3, 3, "card-rights-3.jpg", "3/3 2027 인천 예술창작지원"),
 ])
 
+# 지역문화진흥법 3장 — 발행인이 2026-12-14 보낸 카드뉴스.
+# 올린 순서(2/3, 1/3, 3/3)와 상관없이 카드에 적힌 번호대로 1/3 → 2/3 → 3/3 로 둔다.
+LOCALCULTURE_CARDS = "\n".join([
+    _card_btn("localculture", 1, 3, "card-localculture-1.jpg",
+              "1/3 문체부가 5년짜리 지역문화 계획을 발표했어요 &mdash; 16개", 1080, 1350),
+    _card_btn("localculture", 2, 3, "card-localculture-2.jpg",
+              "2/3 지역문화는 국가와 지자체의 책무예요 &mdash; 5년마다", 1080, 1350),
+    _card_btn("localculture", 3, 3, "card-localculture-3.jpg",
+              "3/3 구청장도 지역문화 시행계획을 세워야 해요 &mdash; 2021년", 1080, 1350),
+])
+LOCALCULTURE_TEXT = """<h3 class="sub">1장 &mdash; 현안, 문체부가 5년짜리 지역문화 계획을 발표했어요</h3>
+        <p><strong>16개</strong><br>제3차 지역문화진흥기본계획의 핵심 과제</p>
+        <p>2026~2030년 &middot; 4대 전략 &middot; 문체부 2026.9.15 발표</p>
+        <p><strong>핵심</strong> 기초지자체가 &lsquo;문화기본권 보장계획&rsquo;을 세우면, 중앙&middot;광역&middot;기초가 다년도 협약을 맺고 사업을 해요.</p>
+        <p><strong>사람</strong> 지역문화기획자를 키우고, 예술인의 경력을 인정해 일자리를 연결하는 데이터베이스도 만들어요.</p>
+        <p><strong>강화영의 한마디</strong><br>지역문화의 5년 계획이 나왔습니다. 그 계획에 미추홀 주민의 목소리가 담길 수 있을까요?</p>
+        <p class="srcline">출처: 문체부 제3차 지역문화진흥기본계획(2026.9.15 발표) &middot; 뉴스핌 2026.9.15 &middot; 확인 2026.12.2</p>
+        <h3 class="sub">2장 &mdash; 제도, 지역문화는 국가와 지자체의 책무예요</h3>
+        <p><strong>5년마다</strong><br>기본계획과 시행계획을 세우는 주기</p>
+        <p>지역문화진흥법 제6조 제1항 &middot; 제4항</p>
+        <p><strong>법</strong> 목적은 지역 간 문화격차 해소예요(제1조). 국가와 지자체는 지역문화 정책을 세우고 지원해야 해요(제4조).</p>
+        <p><strong>재원</strong> 지자체의 장은 시행계획을 5년마다 세워야 해요(제6조). 지역문화진흥기금은 &lsquo;설치할 수 있다&rsquo;는 임의 규정이라 문체부가 의무화를 검토하기로 했어요(제22조).</p>
+        <p><strong>강화영의 한마디</strong><br>법의 목적은 지역 간 문화격차 해소입니다. 그 목적이 현실이 되려면 기금이 선택이 아닌 의무여야 하는지 따져볼 일입니다.</p>
+        <p class="srcline">출처: 지역문화진흥법 제1조&middot;제4조&middot;제6조&middot;제22조 &middot; 뉴스핌 2026.9.15 &middot; 확인 2026.12.2</p>
+        <h3 class="sub">3장 &mdash; 적용, 구청장도 지역문화 시행계획을 세워야 해요</h3>
+        <p><strong>2021년</strong><br>미추홀구 문화예술진흥 조례의 마지막 개정</p>
+        <p>인천광역시 미추홀구조례 제1663호 &middot; 2021.8.2 시행</p>
+        <p><strong>시행령</strong> 시장&middot;군수&middot;구청장은 기본계획과 시&middot;도 시행계획을 반영해 구의 시행계획을 세우고, 시&middot;도지사에게 제출해야 해요(시행령 제4조).</p>
+        <p><strong>조례</strong> 구 문화예술진흥 조례는 문화예술진흥법과 지역문화진흥법에 근거해요. 조문에 &lsquo;문화권&rsquo;과 &lsquo;시행계획&rsquo;이라는 말은 나오지 않아요.</p>
+        <p><strong>강화영의 한마디</strong><br>구청장은 법령상 구의 지역문화 시행계획을 세워야 합니다. 미추홀구의 계획이 무엇인지 주민이 물을 수 있어야 합니다.</p>
+        <p class="srcline">출처: 지역문화진흥법 시행령 제4조 &middot; 미추홀구 문화예술진흥 조례(2021.8.2 개정) &middot; 확인 2026.12.2</p>"""
+
 def _para_html(p: str) -> str:
     """글 한 문단. 원문의 줄바꿈은 <br>로 살린다."""
     return "<p>" + "<br>".join(p.split("\n")) + "</p>"
@@ -700,7 +734,7 @@ POLICY_BODY = f"""    <div class="page-head">
         </a>
         <a class="ep-tab" href="#cat-culture" data-cat-tab="culture">
           <span class="tab-no">문화예술</span>
-          <span class="tab-name">예술인의 창작권</span>
+          <span class="tab-name">예술인의 창작권 &middot; 지역문화진흥법</span>
         </a>
         <a class="ep-tab" href="#cat-issue" data-cat-tab="issue">
           <span class="tab-no">현안</span>
@@ -762,6 +796,23 @@ POLICY_BODY = f"""    <div class="page-head">
       </details>
       <p class="source">출처: 강화영 가치생각 &middot; <a href="{U_RIGHTS_CARD}" target="_blank" rel="noopener">네이버 블로그 원문</a></p>
     </article>
+
+    <article class="story">
+      <p class="label">CARD NEWS &middot; 문화예술 &middot; 3장</p>
+      <h2 class="story-title">지역문화진흥법 &mdash; 제3차 기본계획&middot;5년 주기&middot;미추홀구 조례</h2>
+      <p class="story-dek">문체부가 2026년 9월 15일 제3차 지역문화진흥기본계획(2026~2030)을 발표했습니다. 5년마다 기본계획과 시행계획을 세우는 법의 주기, 구청장의 시행계획 의무, 미추홀구 문화예술진흥 조례의 마지막 개정(2021.8.2)을 세 장에 담았습니다.</p>
+      <div class="card-gallery" data-cards="localculture">
+{LOCALCULTURE_CARDS}
+      </div>
+      <p class="gallery-hint">카드를 누르면 크게 보기 &middot; 좌우로 넘겨 3장을 이어서 볼 수 있습니다.</p>
+      <details class="story-text">
+        <summary>카드에 담은 글 전문 보기</summary>
+        <div class="article-body">
+        {LOCALCULTURE_TEXT}
+        </div>
+      </details>
+      <p class="source">카드 3장은 발행인이 직접 만든 카드뉴스입니다. 출처: 문체부 제3차 지역문화진흥기본계획(2026.9.15 발표) &middot; 지역문화진흥법 제1조&middot;제4조&middot;제6조&middot;제22조 &middot; 지역문화진흥법 시행령 제4조 &middot; 미추홀구 문화예술진흥 조례(2021.8.2 개정) &middot; 뉴스핌 2026.9.15 &middot; 확인 2026.12.2 &nbsp;|&nbsp; <a href="{U_LOCALCULTURE_SHORTS}" target="_blank" rel="noopener">50초 쇼츠로 보기</a></p>
+    </article>
     </div>
 
     <div class="cat-panel" id="cat-issue" data-cat-panel="issue">
@@ -797,6 +848,14 @@ POLICY_BODY = f"""    <div class="page-head">
       <p class="label">SHORTS</p>
       <h2 class="story-title">50초 쇼츠</h2>
       <div class="video-rows">
+        <a class="video-row" href="{U_LOCALCULTURE_SHORTS}" target="_blank" rel="noopener" data-cat="예술문화">
+          <figure class="thumb"><img src="assets/img/shorts-localculture.jpg" alt="지역문화진흥법 쇼츠 썸네일" loading="lazy" width="540" height="960"></figure>
+          <div>
+            <p class="meta">쇼츠 &middot; 예술문화 &middot; 2026.12.14</p>
+            <h3>[영상] 지역문화진흥법 &mdash; 50초 쇼츠</h3>
+            <p class="go">유튜브에서 보기 &rarr;</p>
+          </div>
+        </a>
         <a class="video-row" href="{U_ROAD2_SHORTS}" target="_blank" rel="noopener" data-cat="안전">
           <figure class="thumb"><img src="assets/img/shorts-road2.jpg" alt="미추홀 도로안전 리포트 No.2 쇼츠 썸네일" loading="lazy" width="540" height="960"></figure>
           <div>
