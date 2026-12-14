@@ -24,8 +24,9 @@
 ## 구조
 
 ```
-index.html, 404.html        루트: 창간 예고 「12월 15일, 창간합니다」 한 장 (지면으로 가는 링크 없음)
-test1-8F3K2/                창간 전 작업 중인 1호 지면 10개 (링크·사이트맵에 넣지 않음)
+index.html, 404.html        루트: 이번 호 표지 · 404 (2026-12-15 창간호부터 매거진 표지)
+vol.01/                      제1호 지면 10개 — 제1호 영구 주소
+test1-8F3K2/ (삭제됨)        창간 전 작업용 임시 폴더. 2026-12-15 vol.01로 바꾸고 지웠다
 build.py                    머리글·메뉴·바닥글과 지면 본문을 합쳐 HTML을 다시 만드는 스크립트
 assets/css/style.css        전체 디자인 (색·판형·타이포)
 assets/js/main.js           라이트박스 · 링크 복사 · 지면 필터 · 역사 연재 회차 탭
@@ -72,26 +73,15 @@ python3 -m http.server 8000   # http://localhost:8000 에서 미리보기
 - 미추홀당원소통방 오픈채팅 — <https://open.kakao.com/o/gtXM7IVi>
 - 조국혁신당 당원가입 — <https://rebuildingkoreaparty.kr/signup/agree-terms>
 
-## 창간 전 구조 (2026-12-09 ~ 12-15)
+## 지면 생성 구조 (2026-12-15 창간부터)
 
-- 지면 10개는 `build.py`의 `MAG = "test1-8F3K2"` 폴더에 만들어집니다. 공용 `assets/`는 루트에
-  두고 지면에서는 `../assets/`로 참조합니다. 이 주소는 어디에서도 링크하지 않고 `sitemap.xml`에도 없습니다.
-- 루트(`/`)는 창간 예고 한 장입니다(`build.py`의 `TEASER_HEAD`, `teaser_page()`).
-- 12월 15일 되돌리는 절차는 `work/vol01-rename-2026-12-15.md`(저장소 밖 로컬 작업 폴더)에 정리해 두었습니다.
-
-## 창간 전 미리보기 상태 (2026-12-15까지)
-
-- 모든 지면 `<head>`에 `<meta name="robots" content="noindex, nofollow">`가 들어 있습니다.
-- `robots.txt`는 `User-agent: * / Disallow: /`로 검색엔진 수집을 막아 둡니다.
-- **정식 오픈(12월 15일) 때 할 일**: `build.py`의 robots 메타 한 줄을 지우고,
-  `robots.txt`를 아래처럼 되돌린 뒤 다시 빌드해 push합니다.
-
-```
-User-agent: *
-Allow: /
-
-Sitemap: https://kanghwayoung.github.io/michu/sitemap.xml
-```
+- `build.py`의 `build_pages(subdir)`가 지면 10개를 만들고, `main()`이 두 번 부릅니다.
+  `build_pages("vol.01")` → `/vol.01/`(제1호 영구 주소), `build_pages("")` → 루트(`/`, 이번 호 표지).
+- 공용 `assets/`는 루트에 두고, `vol.01/` 지면에서는 `../assets/`로 참조합니다.
+- `robots.txt`는 `Allow: /` + `Sitemap`, `sitemap.xml`에는 루트 지면 9개와 `vol.01/`이 들어갑니다.
+- 모든 지면 `<meta name="robots" content="index, follow">` — 2026-12-15 정식 개방과 함께 검색 수집을 열었습니다.
+- 창간 전 구조와 되돌리는 절차는 `work/vol01-rename-2026-12-15.md`(저장소 밖 로컬 작업 폴더)에 남아 있습니다.
+- **다음 호(vol.02)부터**: 지난 호는 그대로 얼려 둡니다. `MAG`를 `vol.02`로 올려 `build_pages(MAG)`·`build_pages("")`가 vol.02 내용을 만들도록 하고, `vol.01/`은 손대지 않으며 `sitemap.xml`에 `vol.02/`를 더합니다.
 
 ## 방문 통계
 
@@ -108,5 +98,4 @@ Sitemap: https://kanghwayoung.github.io/michu/sitemap.xml
 
 ## 자료 원칙
 
-창간 전까지는 **확인된 자료만** 싣습니다. 아직 받지 못한 코너(1019 여순사건 본문, 이달의 사진, 활동사진 등)는
-"12월 15일 창간호 자료 반영 예정" 시안 상태로 두고, 없는 기사나 숫자를 지어내지 않습니다.
+지면에는 **확인된 자료만** 싣습니다. 없는 기사나 숫자를 지어내지 않습니다.
