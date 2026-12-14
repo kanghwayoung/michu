@@ -3,12 +3,13 @@
 """월간 미추 웹진 빌더.
 
 이 파일 하나로 9개 지면(index·news·policy·history·solidarity·activities·
-gallery·voice·archive)과 404 페이지를 만들고, 루트에는 창간 예고 한 장을 둔다.
+gallery·voice·archive)과 404 페이지를 만든다.
 공통 머리글·메뉴·바닥글을 한 곳에서 관리하려고 두었으니, 지면 내용을 고칠 때는
 아래 PAGES의 해당 본문 문자열을 고치고 `python3 build.py`를 다시 실행하면 된다.
 
-창간 전(2026-12-09~12-15)에는 지면이 MAG("test1-8F3K2") 폴더에 생성되고
-루트는 예고 페이지다. 12월 15일 되돌리는 절차는 work/vol01-rename-2026-12-15.md.
+2026-12-15 창간과 함께 같은 지면을 두 곳에 만든다.
+- vol.01/ : 제1호 영구 주소
+- 루트(/) : 이번 호 표지 (다음 호가 나오면 이 자리를 새 호로 바꾼다)
 """
 
 import html
@@ -29,16 +30,14 @@ from _yeosu import FIG_NOTE, SERIES, TABLES, YEOSU_EPISODES
 ROOT = Path(__file__).resolve().parent
 SITE = "https://magazine.kanghwayoung.com"
 OG_IMAGE = f"{SITE}/assets/img/og-cover-2026-12.png"
-DATE = "2026-12-09"
-ASSET_V = "20261214d"
+DATE = "2026-12-15"
+ASSET_V = "20261215a"
 
 # Cloudflare Web Analytics — 모든 지면의 </head> 뒤(문서 끝)에 들어간다.
 CF_BEACON = """<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "53d130d9d09e46b39c6a2bd04a82e6a7"}'></script><!-- End Cloudflare Web Analytics -->"""
 
-# 창간 전 작업 중인 1호를 두는 임시 경로. 어디에서도 링크하지 않고
-# sitemap에도 넣지 않는다. 2026-12-15 창간일에 이 폴더를 vol.01로 바꾸고
-# 루트를 매거진 표지로 되돌린다(work/vol01-rename-2026-12-15.md).
-MAG = "test1-8F3K2"
+# 제1호 영구 주소 폴더. 같은 지면을 루트에도 함께 만든다(2026-12-15 창간).
+MAG = "vol.01"
 
 # 표지 '이달의 지면'의 역사 연재 줄은 회차 목록에서 만든다.
 _EP = sorted(YEOSU_EPISODES, key=lambda e: e["num"])
@@ -155,7 +154,7 @@ def page(filename: str, title: str, desc: str, body: str, active: str,
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="index, follow">
 <link rel="canonical" href="{SITE}/{url_path}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="월간 미추">
@@ -1527,7 +1526,7 @@ ARCHIVE_BODY = """    <div class="page-head">
     <a class="issue-card" href="index.html">
       <img src="assets/img/og-cover-2026-12.png" alt="월간 미추 VOL. 01 DECEMBER 2026 표지">
       <h2>VOL. 01 &middot; DECEMBER 2026</h2>
-      <p>창간호 &middot; 2026년 12월 15일 발행 예정 &middot; 지금 보기 &rarr;</p>
+      <p>창간호 &middot; 2026년 12월 15일 발행 &middot; 지금 보기 &rarr;</p>
     </a>
 
     <p class="future-list">VOL. 02 &mdash; 2027년 1월호 준비 중. 이전 호는 아직 없습니다.</p>"""
@@ -1639,61 +1638,58 @@ def teaser_page(filename: str, title: str, desc: str, with_404: bool = False) ->
     )
 
 
-def main() -> None:
+def build_pages(subdir: str) -> None:
     page("index.html", "월간 미추 — VOL. 01 · DECEMBER 2026",
          "조국혁신당 미추홀구지역위원회 온라인 매거진. 지역의 소식과 사람, 기록을 담습니다.",
-         INDEX_BODY, "index.html", subdir=MAG)
+         INDEX_BODY, "index.html", subdir=subdir)
     page("news.html", "이슈 & 뉴스 — 월간 미추",
          "조국혁신당(중앙·인천시당), 미추홀구와 인천의 핵심 소식을 추려 전합니다.",
-         NEWS_BODY, "news.html", subdir=MAG)
+         NEWS_BODY, "news.html", subdir=subdir)
     page("policy.html", "정책 & 칼럼 — 월간 미추",
          "카드뉴스와 칼럼, 현장 노트를 매거진 안에서 읽습니다.",
-         POLICY_BODY, "policy.html", subdir=MAG)
+         POLICY_BODY, "policy.html", subdir=subdir)
     page("history.html", "여순 10·19, 기억과 기록 — 월간 미추",
          f"여순 10·19 심층 연재. {_EP_DESC} — 확인된 자료로 다시 읽는 기록.",
-         history_body(), "history.html", subdir=MAG)
+         history_body(), "history.html", subdir=subdir)
     page("solidarity.html", "연대 & 나눔 — 월간 미추",
          "자립청년, 보편복지, 가톨릭재단 순수 후원 연계를 소개하는 지면입니다.",
-         SOLIDARITY_BODY, "solidarity.html", subdir=MAG)
+         SOLIDARITY_BODY, "solidarity.html", subdir=subdir)
     page("activities.html", "우리의 활동 — 월간 미추",
          "당원 활동사진과 현장 기록, 다음 모임 공지.",
-         ACTIVITIES_BODY, "activities.html", subdir=MAG)
+         ACTIVITIES_BODY, "activities.html", subdir=subdir)
     page("gallery.html", "포토 갤러리 — 월간 미추",
          "발행인이 찍은 이달의 사진과 한 줄 생각 아카이브.",
-         GALLERY_BODY, "gallery.html", subdir=MAG)
+         GALLERY_BODY, "gallery.html", subdir=subdir)
     page("voice.html", "목소리 — 월간 미추",
          "주민 제보·민원·제안을 듣는 창구 안내.",
-         VOICE_BODY, "voice.html", subdir=MAG)
+         VOICE_BODY, "voice.html", subdir=subdir)
     page("archive.html", "지난 호 보기 — 월간 미추",
          "월간 미추 호별 아카이브.",
-         ARCHIVE_BODY, "archive.html", subdir=MAG)
+         ARCHIVE_BODY, "archive.html", subdir=subdir)
     page("404.html", "페이지를 찾을 수 없습니다 — 월간 미추",
          "주소가 바뀌었거나 아직 올라오지 않은 지면입니다.",
-         NOT_FOUND_BODY, "", subdir=MAG)
+         NOT_FOUND_BODY, "", subdir=subdir)
 
-    # 루트: 창간 예고 한 장 + 같은 내용의 404 (GitHub Pages는 루트 404.html을 쓴다).
-    teaser_page("index.html", "월간 미추 — 12월 15일, 창간합니다.",
-                "『월간 미추』 — 조국혁신당 미추홀구 지역위원회 온라인 월간 소식지. 2026년 12월 15일 창간합니다.")
-    teaser_page("404.html", "페이지를 찾을 수 없습니다 — 월간 미추",
-                "『월간 미추』는 2026년 12월 15일 창간합니다.", with_404=True)
 
-    # 지면을 MAG 폴더로 옮겼으니 예전 루트 파일이 남지 않게 정리한다.
-    for stale in ("news.html", "policy.html", "history.html", "solidarity.html",
-                  "activities.html", "gallery.html", "voice.html", "archive.html"):
-        (ROOT / stale).unlink(missing_ok=True)
+def main() -> None:
+    build_pages(MAG)   # /vol.01/ — 제1호 영구 주소
+    build_pages("")     # 루트 / — 이번 호 표지
 
-    # 창간 전에는 루트만 남긴다. MAG 하위 주소는 사이트맵에 넣지 않는다.
+    pages = (
+        [("", "1.0")]
+        + [(f"{href}", "0.8") for _, href in NAV if href != "index.html"]
+        + [("archive.html", "0.5"), (f"{MAG}/", "0.6")]
+    )
+    urls = "\n".join(
+        f"  <url><loc>{SITE}/{p}</loc><lastmod>{DATE}</lastmod><priority>{prio}</priority></url>"
+        for p, prio in pages
+    )
     (ROOT / "sitemap.xml").write_text(
-        '<?xml version="1.0" encoding="UTF-8"?>\n'
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        f'  <url><loc>{SITE}/</loc><lastmod>{DATE}</lastmod><priority>1.0</priority></url>\n'
-        '</urlset>\n',
+        f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n',
         encoding="utf-8",
     )
-    # 창간 전 미리보기 기간: 검색엔진 수집 차단. 12월 15일 정식 오픈 때
-    # "User-agent: *\nAllow: /\n\nSitemap: ..." 형태로 되돌린다.
     (ROOT / "robots.txt").write_text(
-        "User-agent: *\nDisallow: /\n", encoding="utf-8"
+        f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8"
     )
     print("root:", ", ".join(sorted(p.name for p in ROOT.glob("*.html"))))
     print(f"{MAG}:", ", ".join(sorted(p.name for p in (ROOT / MAG).glob("*.html"))))
