@@ -1288,6 +1288,19 @@ a.info-card:hover h3 { color: var(--pink); }
   transition: opacity .2s ease;
 }
 .card-gallery button:hover img { opacity: .88; }
+/* 1:1 정사각형 카드(현안)는 잘리지 않도록 비율을 그대로 둔다. */
+.card-gallery.is-square img { aspect-ratio: 1 / 1; }
+/* 카드 아래 오른쪽에 로고와 '미추홀구 지역위원장 강화영'이 있어
+   번호 딱지는 위오른쪽 빈 자리에 둔다. */
+.card-gallery.is-square .gnum { top: 6px; bottom: auto; }
+/* 7장(홀수)일 때 마지막 한 장은 같은 크기로 가운데 놉는다(두 칸 지면에서만). */
+@media (min-width: 701px) {
+  .card-gallery.is-square > button:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    width: calc(50% - 5px);
+    justify-self: center;
+  }
+}
 .card-gallery .gnum {
   position: absolute;
   right: 6px; bottom: 6px;

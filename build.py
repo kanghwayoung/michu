@@ -30,7 +30,7 @@ ROOT = Path(__file__).resolve().parent
 SITE = "https://magazine.kanghwayoung.com"
 OG_IMAGE = f"{SITE}/assets/img/og-cover-2026-12.png"
 DATE = "2026-12-09"
-ASSET_V = "20261214a"
+ASSET_V = "20261214b"
 
 # Cloudflare Web Analytics — 모든 지면의 </head> 뒤(문서 끝)에 들어간다.
 CF_BEACON = """<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "53d130d9d09e46b39c6a2bd04a82e6a7"}'></script><!-- End Cloudflare Web Analytics -->"""
@@ -696,6 +696,66 @@ LOCALCULTURE_TEXT = """<h3 class="sub">1장 &mdash; 현안, 문체부가 5년짜
         <p><strong>강화영의 한마디</strong><br>구청장은 법령상 구의 지역문화 시행계획을 세워야 합니다. 미추홀구의 계획이 무엇인지 주민이 물을 수 있어야 합니다.</p>
         <p class="srcline">출처: 지역문화진흥법 시행령 제4조 &middot; 미추홀구 문화예술진흥 조례(2021.8.2 개정) &middot; 확인 2026.12.2</p>"""
 
+# 현안 7장 — 발행인이 2026-12-14 보낸 `2027 미추홀구 예산·현안` 카드뉴스(1:1 정사각형).
+# 카드에 적힌 번호대로 1/7 → 7/7 로 둔다.
+ISSUE_CARDS = "\n".join([
+    _card_btn("issue", 1, 7, "card-issue-1.jpg",
+              "1/7 2027년 예산, 핵심만 쏙 &mdash; 표지", 1080, 1080),
+    _card_btn("issue", 2, 7, "card-issue-2.jpg",
+              "2/7 01 규모 &mdash; 1조 2,526억 원", 1080, 1080),
+    _card_btn("issue", 3, 7, "card-issue-3.jpg",
+              "3/7 02 어디에 쓰나 &mdash; 예산 10칸 중 7칸은 복지", 1080, 1080),
+    _card_btn("issue", 4, 7, "card-issue-4.jpg",
+              "4/7 03 재정 체력 &mdash; 스스로 버는 돈은 단 12.26%", 1080, 1080),
+    _card_btn("issue", 5, 7, "card-issue-5.jpg",
+              "5/7 04 현안① 신청사 &mdash; 2027년 4월 착공", 1080, 1080),
+    _card_btn("issue", 6, 7, "card-issue-6.jpg",
+              "6/7 05 현안② 갈등 관리 &mdash; 주민 갈등, 사전에 푼다", 1080, 1080),
+    _card_btn("issue", 7, 7, "card-issue-7.jpg",
+              "7/7 06 2027 예산 원칙 &mdash; 선택과 집중으로 편성", 1080, 1080),
+])
+ISSUE_TEXT = """<h3 class="sub">1장 &mdash; 표지, 2027년 예산, 핵심만 쏙</h3>
+        <p>미추홀구 현안 카드뉴스</p>
+        <p><strong>2027년 예산, 핵심만 쏙</strong></p>
+        <p>총 1조 2,526억 원, 지금은 구의회 심의 중</p>
+        <p class="srcline">자료: 미추홀구의회 보도(2026.11.19) &middot; 12.12 기준 확인 &middot; 1/7</p>
+        <h3 class="sub">2장 &mdash; 01 규모, 1조 2,526억 원</h3>
+        <p><strong>1조 2,526억 원</strong><br>올해보다 8.6% 늘어난 2027년 예산안</p>
+        <p>11.19 정례회 개회 &middot; 지금 구의회 심의 중 &middot; 12.18 폐회 예정</p>
+        <p>최종 확정 소식은 12월 12일 기준 확인되지 않았어요.</p>
+        <p class="srcline">자료: 미추홀구의회 정례회 보도(2026.11.19) &middot; 2/7</p>
+        <h3 class="sub">3장 &mdash; 02 어디에 쓰나, 예산 10칸 중 7칸은 복지</h3>
+        <p><strong>예산 10칸 중 7칸은 복지</strong><br>복지 8,343억 원(전체의 72%) 중 주요 항목</p>
+        <p>노인복지 3,140억 &middot; 기초생활보장 1,586억 &middot; 보육 1,398억 &middot; 취약계층 지원 1,350억</p>
+        <p>&#8251; 2026년 예산안 기준이에요. 2027년 분야별 내역은 아직 확인되지 않았어요.</p>
+        <p class="srcline">자료: 인천투데이(2025.11.25 &middot; 2026년 예산안 기준) &middot; 3/7</p>
+        <h3 class="sub">4장 &mdash; 03 재정 체력, 스스로 버는 돈은 단 12.26%</h3>
+        <p><strong>스스로 버는 돈은 단 12.26%</strong></p>
+        <p>자체수입 12.26% &middot; 나머지는 국&middot;시비&middot;교부금 등</p>
+        <p>인천 8개 구 중 가장 낮은 수준(2026년) &middot; 1996년 60.2% &rarr; 최근 10%대로 하락</p>
+        <p>원인: 인구&middot;상권의 신도시 이동, 복지 대상자 많음</p>
+        <p class="srcline">자료: 인천일보(2026.10) &middot; 경기일보(2026.2.23) &middot; 4/7</p>
+        <h3 class="sub">5장 &mdash; 04 현안① 신청사, 지상 7층 복합청사 2027년 4월 착공</h3>
+        <p><strong>지상 7층 복합청사 2027년 4월 착공</strong></p>
+        <p>지하 1층~지상 7층 &middot; 연면적 3만 5,200&#13217;</p>
+        <p>그림 표기: 열린 광장 &middot; 지하 1층 &middot; 약 700대</p>
+        <p>2026.12 수련관 해체 &middot; 2027.4 본공사 착공 &middot; 2029년 준공&middot;이전 &middot; 2030년 주변 정비</p>
+        <p>사업비는 (주)DCRE가 기부채납 방식으로 부담해요. 당초 협약은 800억 원이었고, 확대된 규모의 최종 사업비는 이번 보도에서 확인되지 않았어요.</p>
+        <p class="srcline">자료: 라이브뉴스&middot;CNB뉴스(2026.12.4~6 주민설명회) &middot; 5/7</p>
+        <h3 class="sub">6장 &mdash; 05 현안② 갈등 관리, 주민 갈등 사전에 푼다</h3>
+        <p><strong>주민 갈등, 사전에 푼다</strong></p>
+        <p><strong>도화동 데이터센터</strong> &mdash; 우리: 전자파&middot;진동&middot;소음 &middot; 대응: 민관협의체에서 측정&middot;안전 대책 논의 중</p>
+        <p><strong>숭의동 장례식장</strong> &mdash; 우리: 주거환경 침해 &middot; 대응: 사업자&middot;주민 직접 대화 채널 유지</p>
+        <p>허가 전 &lsquo;사전예고제&rsquo;와 &lsquo;갈등조정 공론화&rsquo;를 제도화하겠다는 구상</p>
+        <p class="srcline">자료: 서울신문(2026.8.27) &middot; 중도일보(2026.11.3) &middot; 6/7</p>
+        <h3 class="sub">7장 &mdash; 06 2027 예산 원칙, &lsquo;선택과 집중&rsquo;으로 편성</h3>
+        <p><strong>&lsquo;선택과 집중&rsquo;으로 편성</strong></p>
+        <p><strong>먼저 챙긴다</strong> &mdash; 취약계층 지원 &middot; 일자리 &middot; 생활안전 &middot; 보육&middot;교육</p>
+        <p><strong>원점 재검토</strong> &mdash; 성과 미흡 &middot; 중복 &middot; 일회성 사업</p>
+        <p>주민참여예산 &middot; 공원 8곳 정비에 4.3억 원</p>
+        <p>아직 확정 전이에요. 구의회 의결(12월 18일 폐회 예정) 후 확정됩니다.</p>
+        <p class="srcline">자료: 중도일보(2026.11.3 &middot; 12.7) &middot; 7/7</p>"""
+
 def _para_html(p: str) -> str:
     """글 한 문단. 원문의 줄바꿈은 <br>로 살린다."""
     return "<p>" + "<br>".join(p.split("\n")) + "</p>"
@@ -738,7 +798,7 @@ POLICY_BODY = f"""    <div class="page-head">
         </a>
         <a class="ep-tab" href="#cat-issue" data-cat-tab="issue">
           <span class="tab-no">현안</span>
-          <span class="tab-name">12월호 준비 중</span>
+          <span class="tab-name">2027 미추홀구 예산&middot;현안</span>
         </a>
       </div>
     </nav>
@@ -775,7 +835,7 @@ POLICY_BODY = f"""    <div class="page-head">
         {ROAD2_TEXT}
         </div>
       </details>
-      <p class="source">카드 8장은 발행인이 직접 만든 카드뉴스입니다. 숫자와 출처는 카드마다 적힌 확인 날짜(2026. 12. 4.)를 따릅니다. &nbsp;|&nbsp; <a href="{U_ROAD2_SHORTS}" target="_blank" rel="noopener">50초 쇼츠로 보기</a></p>
+      <p class="source">숫자와 출처는 카드마다 적힌 확인 날짜(2026. 12. 4.)를 따릅니다. &nbsp;|&nbsp; <a href="{U_ROAD2_SHORTS}" target="_blank" rel="noopener">50초 쇼츠로 보기</a></p>
     </article>
     </div>
 
@@ -811,12 +871,27 @@ POLICY_BODY = f"""    <div class="page-head">
         {LOCALCULTURE_TEXT}
         </div>
       </details>
-      <p class="source">카드 3장은 발행인이 직접 만든 카드뉴스입니다. 출처: 문체부 제3차 지역문화진흥기본계획(2026.9.15 발표) &middot; 지역문화진흥법 제1조&middot;제4조&middot;제6조&middot;제22조 &middot; 지역문화진흥법 시행령 제4조 &middot; 미추홀구 문화예술진흥 조례(2021.8.2 개정) &middot; 뉴스핌 2026.9.15 &middot; 확인 2026.12.2 &nbsp;|&nbsp; <a href="{U_LOCALCULTURE_SHORTS}" target="_blank" rel="noopener">50초 쇼츠로 보기</a></p>
+      <p class="source">출처: 문체부 제3차 지역문화진흥기본계획(2026.9.15 발표) &middot; 지역문화진흥법 제1조&middot;제4조&middot;제6조&middot;제22조 &middot; 지역문화진흥법 시행령 제4조 &middot; 미추홀구 문화예술진흥 조례(2021.8.2 개정) &middot; 뉴스핌 2026.9.15 &middot; 확인 2026.12.2 &nbsp;|&nbsp; <a href="{U_LOCALCULTURE_SHORTS}" target="_blank" rel="noopener">50초 쇼츠로 보기</a></p>
     </article>
     </div>
 
     <div class="cat-panel" id="cat-issue" data-cat-panel="issue">
-      <p class="cat-empty">현안 카드뉴스는 준비 중입니다.</p>
+    <article class="story">
+      <p class="label">CARD NEWS &middot; 현안 &middot; 7장</p>
+      <h2 class="story-title">2027년 미추홀구 예산과 주요 현안 &mdash; 1조 2,526억 원&middot;복지 72%&middot;신청사&middot;갈등 관리</h2>
+      <p class="story-dek">1조 2,526억 원 규모 2027년 예산안과 복지 비중, 12.26% 재정 체력, 신청사 착공 일정, 도화&middot;숭의 갈등 관리까지 7장에 담았습니다.</p>
+      <div class="card-gallery is-square" data-cards="issue">
+{ISSUE_CARDS}
+      </div>
+      <p class="gallery-hint">카드를 누르면 크게 보기 &middot; 좌우로 넘겨 7장을 이어서 볼 수 있습니다.</p>
+      <details class="story-text">
+        <summary>카드에 담은 글 전문 보기</summary>
+        <div class="article-body">
+        {ISSUE_TEXT}
+        </div>
+      </details>
+      <p class="source">출처: 미추홀구의회 보도(2026.11.19) &middot; 인천투데이(2025.11.25) &middot; 인천일보(2026.10) &middot; 경기일보(2026.2.23) &middot; 라이브뉴스&middot;CNB뉴스(2026.12.4~6) &middot; 서울신문(2026.8.27) &middot; 중도일보(2026.11.3&middot;12.7) &middot; 확인 2026.12.12</p>
+    </article>
     </div>
     </section>
 
