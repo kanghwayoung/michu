@@ -30,7 +30,7 @@ ROOT = Path(__file__).resolve().parent
 SITE = "https://magazine.kanghwayoung.com"
 OG_IMAGE = f"{SITE}/assets/img/og-cover-2026-12.png"
 DATE = "2026-12-09"
-ASSET_V = "20261214b"
+ASSET_V = "20261214c"
 
 # Cloudflare Web Analytics — 모든 지면의 </head> 뒤(문서 끝)에 들어간다.
 CF_BEACON = """<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "53d130d9d09e46b39c6a2bd04a82e6a7"}'></script><!-- End Cloudflare Web Analytics -->"""
@@ -336,11 +336,13 @@ def _brief_block(b):
 
 
 def _archive_figure(w):
+    caption = (f'<a href="{w["url"]}" target="_blank" rel="noopener">{w["title"]}</a>'
+               if w.get('url') else w['title'])
     return f"""        <figure class="wz">
           <button type="button" data-lightbox data-gallery="wz">
             <img src="assets/img/{w['img']}" alt="{w['alt']}" loading="lazy" width="{w.get('img_w', 480)}" height="{w.get('img_h', 600)}">
           </button>
-          <figcaption><a href="{w['url']}" target="_blank" rel="noopener">{w['title']}</a></figcaption>
+          <figcaption>{caption}</figcaption>
         </figure>"""
 
 
@@ -525,7 +527,7 @@ NEWS_BODY = f"""    <div class="page-head">
         </div>
         <a class="more" href="https://rebuildingkoreaparty.kr/media/webzine" target="_blank" rel="noopener">조국혁신당 웹자보 전체 &rarr;</a>
       </div>
-      <p class="sec-lead">중앙당 웹자보와 보도자료는 보고 자료로 모읍니다. 이번 호에는 대표 네 건만 이미지로 싣고, 나머지는 목록으로 두었습니다. 이미지를 누르면 크게 볼 수 있습니다.</p>
+      <p class="sec-lead">중앙당 웹자보와 보도자료는 보고 자료로 모읍니다. 이번 호에는 대표 다섯 건만 이미지로 싣고, 나머지는 목록으로 두었습니다. 이미지를 누르면 크게 볼 수 있습니다.</p>
       <div class="wz-grid arch-grid">
 {ARCHIVE_HTML}      </div>
       <div class="arch-cols">
