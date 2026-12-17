@@ -2548,4 +2548,6 @@ html.js .episode:target { display: block; }
   .review-name-input { flex: 1 1 96px; }
   .review-body-input { flex: 1 1 100%; order: 3; }
   .review-submit { order: 2; margin-left: auto; }
+  .review-text { -webkit-line-clamp: 3; }
+  .review-name { max-width: 40%; }
 }
