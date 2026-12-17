@@ -200,6 +200,34 @@
         <p>이달의 사진 아카이브 &rarr;</p>
       </a>
     </div>
+    <section class="review" aria-labelledby="review-title">
+      <div class="review-head">
+        <h2 class="review-title" id="review-title">한줄리뷰</h2>
+        <p class="review-hint">이 호를 읽고 남긴 한 줄</p>
+      </div>
+      <ul class="review-list" id="review-list">
+        <li class="review-empty">아직 남긴 한 줄이 없습니다. 첫 한 줄을 남겨 보세요.</li>
+      </ul>
+      <form class="review-form" id="review-form" novalidate>
+        <p class="review-label">한줄리뷰 쓰기</p>
+        <div class="review-fields">
+          <label class="visually-hidden" for="rv-name">이름</label>
+          <input class="review-name-input" id="rv-name" name="name" type="text" maxlength="12" placeholder="이름" autocomplete="off" required>
+          <label class="visually-hidden" for="rv-body">내용</label>
+          <input class="review-body-input" id="rv-body" name="body" type="text" maxlength="120" placeholder="내용" autocomplete="off" required>
+          <button class="review-submit" type="submit">등록</button>
+        </div>
+        <div class="rv-hp" aria-hidden="true">
+          <label for="rv-site">site</label>
+          <input id="rv-site" name="site" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <div class="review-foot">
+          <p class="review-msg" id="review-msg" role="status" aria-live="polite"></p>
+          <span class="review-count" id="review-count">0 / 120</span>
+        </div>
+      </form>
+    </section>
+<script src="assets/js/review.js?v=20261218a" defer></script>
   </main>
   <div class="share">
     <button type="button" data-share>이 지면 링크 복사</button>

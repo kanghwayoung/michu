@@ -2,7 +2,7 @@
 """한 줄 리뷰 입력 폼 배치 확인 (읽기만).
 
 사용법: python3 tools/hanul-review/check_layout.py [URL]
-  URL 기본값은 라이브 지면. 로컬은 file://.../preview-review/index.html
+  URL 기본값은 라이브 지면. 로컬은 file://.../index.html
 """
 import json
 import sys
@@ -14,7 +14,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 OUT = ROOT / ".verify"
 OUT.mkdir(exist_ok=True)
-URL = sys.argv[1] if len(sys.argv) > 1 else "https://magazine.kanghwayoung.com/preview-review/"
+URL = sys.argv[1] if len(sys.argv) > 1 else "https://magazine.kanghwayoung.com/"
 TAGPRE = "local" if URL.startswith("file:") else "live"
 
 STATE_JS = """() => {

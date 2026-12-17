@@ -137,10 +137,11 @@ SHARE = """  <div class="share">
   </div>"""
 
 # --------------------------------------------------------------------------
-# 한 줄 리뷰 (2026-12-18 테스트) — 표지 하단 '목소리 / 포토 갤러리' 아래,
-# '이 지면 링크 복사' 위에 들어간다. preview-review/ 에서만 쓴다.
+# 한 줄 리뷰 (2026-12-18 정식 반영) — 표지 하단 '목소리 / 포토 갤러리' 아래
+# 구분선 다음, '이 지면 링크 복사' 버튼 위에 들어간다. 루트 표지와
+# /vol.01/ 표지가 같은 build.py로 만들어지므로 두 지면에 함께 실린다.
+# 다음 호(vol.02)는 MAG만 바꿔 끼우면 그대로 이어진다.
 # --------------------------------------------------------------------------
-PREVIEW_DIR = "preview-review"
 REVIEW_SECTION = """
     <section class="review" aria-labelledby="review-title">
       <div class="review-head">
@@ -530,6 +531,9 @@ INDEX_BODY = f"""    <h1 class="visually-hidden">월간 미추 — 조국혁신�
         <p>이달의 사진 아카이브 &rarr;</p>
       </a>
     </div>"""
+
+# 표지 본문 + 한 줄 리뷰 — index.html(루트 표지·vol.01 표지)에만 붙인다.
+INDEX_BODY_FULL = INDEX_BODY + REVIEW_SECTION
 
 # --------------------------------------------------------------------------
 # 이슈 & 뉴스
@@ -1677,7 +1681,7 @@ def teaser_page(filename: str, title: str, desc: str, with_404: bool = False) ->
 def build_pages(subdir: str) -> None:
     page("index.html", "월간 미추 — VOL. 01 · DECEMBER 2026",
          "조국혁신당 미추홀구지역위원회 온라인 매거진. 지역의 소식과 사람, 기록을 담습니다.",
-         INDEX_BODY, "index.html", subdir=subdir)
+         INDEX_BODY_FULL, "index.html", subdir=subdir)
     page("news.html", "이슈 & 뉴스 — 월간 미추",
          "조국혁신당(중앙·인천시당), 미추홀구와 인천의 핵심 소식을 추려 전합니다.",
          NEWS_BODY, "news.html", subdir=subdir)
@@ -1707,25 +1711,9 @@ def build_pages(subdir: str) -> None:
          NOT_FOUND_BODY, "", subdir=subdir)
 
 
-def build_preview() -> None:
-    """한 줄 리뷰 테스트 지면 — 표지와 같은 판형에 리뷰 칸만 더한 noindex 페이지."""
-    body = INDEX_BODY + REVIEW_SECTION
-    # 하위 폴더이므로 지면 링크는 한 단계 위(실제 지면)를 가리키게 둔다.
-    body = re.sub(
-        r'href="(index|news|policy|history|solidarity|activities|gallery|voice|archive)\.html',
-        r'href="../\1.html',
-        body,
-    )
-    page("index.html", "월간 미추 — 한 줄 리뷰 테스트",
-         "한 줄 리뷰를 시험하는 임시 지면입니다(검색 비공개).",
-         body, "index.html", asset_v="20261218b", subdir=PREVIEW_DIR,
-         robots="noindex, nofollow")
-
-
 def main() -> None:
     build_pages(MAG)   # /vol.01/ — 제1호 영구 주소
     build_pages("")     # 루트 / — 이번 호 표지
-    build_preview()    # /preview-review/ — 한 줄 리뷰 테스트(noindex)
 
     pages = (
         [("", "1.0")]

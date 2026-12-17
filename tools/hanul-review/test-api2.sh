@@ -7,7 +7,7 @@ curl -sL --max-time 60 -A "$UA" "$U?limit=20" | tail -c 1200
 echo
 echo "== post valid (headers only) =="
 curl -s --max-time 60 -A "$UA" -X POST -H "Content-Type: text/plain;charset=utf-8" \
-  --data '{"name":"테스트2","body":"표지 사진이 좋았습니다","hp":"","elapsed":6000,"page":"/preview-review/"}' \
+  --data '{"name":"테스트2","body":"표지 사진이 좋았습니다","hp":"","elapsed":6000,"page":"/"}' \
   -D - -o /dev/null "$U" | head -20
 echo "== list again =="
 curl -sL --max-time 60 -A "$UA" "$U?limit=20" | tail -c 1200

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""한 줄 리뷰 테스트 지면 — 1440/390 캡처와 배치 확인 (읽기만)."""
+"""한 줄 리뷰 정식 지면(표지) — 1440/390 캡처와 배치 확인 (읽기만)."""
 import json
 from pathlib import Path
 
@@ -7,7 +7,7 @@ from playwright.sync_api import sync_playwright
 
 OUT = Path(__file__).resolve().parent.parent.parent / ".verify"
 OUT.mkdir(exist_ok=True)
-URL = "https://magazine.kanghwayoung.com/preview-review/"
+URL = "https://magazine.kanghwayoung.com/"
 
 STATE_JS = """() => {
   const q = s => document.querySelector(s);
