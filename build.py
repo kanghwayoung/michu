@@ -136,9 +136,44 @@ SHARE = """  <div class="share">
     <button type="button" data-share>이 지면 링크 복사</button>
   </div>"""
 
+# --------------------------------------------------------------------------
+# 한 줄 리뷰 (2026-12-18 테스트) — 표지 하단 '목소리 / 포토 갤러리' 아래,
+# '이 지면 링크 복사' 위에 들어간다. preview-review/ 에서만 쓴다.
+# --------------------------------------------------------------------------
+PREVIEW_DIR = "preview-review"
+REVIEW_SECTION = """
+    <section class="review" aria-labelledby="review-title">
+      <div class="review-head">
+        <h2 class="review-title" id="review-title">한줄리뷰</h2>
+        <p class="review-hint">이 호를 읽고 남긴 한 줄</p>
+      </div>
+      <ul class="review-list" id="review-list">
+        <li class="review-empty">아직 남긴 한 줄이 없습니다. 첫 한 줄을 남겨 보세요.</li>
+      </ul>
+      <form class="review-form" id="review-form" novalidate>
+        <p class="review-label">한줄리뷰 쓰기</p>
+        <div class="review-fields">
+          <label class="visually-hidden" for="rv-name">이름</label>
+          <input class="review-name-input" id="rv-name" name="name" type="text" maxlength="12" placeholder="이름" autocomplete="off" required>
+          <label class="visually-hidden" for="rv-body">내용</label>
+          <input class="review-body-input" id="rv-body" name="body" type="text" maxlength="120" placeholder="내용" autocomplete="off" required>
+          <button class="review-submit" type="submit">등록</button>
+        </div>
+        <div class="rv-hp" aria-hidden="true">
+          <label for="rv-site">site</label>
+          <input id="rv-site" name="site" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <div class="review-foot">
+          <p class="review-msg" id="review-msg" role="status" aria-live="polite"></p>
+          <span class="review-count" id="review-count">0 / 120</span>
+        </div>
+      </form>
+    </section>
+<script src="assets/js/review.js?v=20261218a" defer></script>"""
+
 
 def page(filename: str, title: str, desc: str, body: str, active: str,
-         asset_v: str = "", subdir: str = "") -> None:
+         asset_v: str = "", subdir: str = "", robots: str = "index, follow") -> None:
     v = asset_v or ASSET_V
     # 지면이 하위 폴더에 있으면 공용 자산(assets/)은 루트에 두고 ../로 참조한다.
     depth = len([s for s in subdir.split("/") if s])
@@ -154,7 +189,7 @@ def page(filename: str, title: str, desc: str, body: str, active: str,
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="{robots}">
 <meta name="google-site-verification" content="ePry7kT6VJftiw8mS8Sss7jrcvI0BmTjewnPHwSBhy0">
 <link rel="canonical" href="{SITE}/{url_path}">
 <meta property="og:type" content="website">
@@ -1672,9 +1707,25 @@ def build_pages(subdir: str) -> None:
          NOT_FOUND_BODY, "", subdir=subdir)
 
 
+def build_preview() -> None:
+    """한 줄 리뷰 테스트 지면 — 표지와 같은 판형에 리뷰 칸만 더한 noindex 페이지."""
+    body = INDEX_BODY + REVIEW_SECTION
+    # 하위 폴더이므로 지면 링크는 한 단계 위(실제 지면)를 가리키게 둔다.
+    body = re.sub(
+        r'href="(index|news|policy|history|solidarity|activities|gallery|voice|archive)\.html',
+        r'href="../\1.html',
+        body,
+    )
+    page("index.html", "월간 미추 — 한 줄 리뷰 테스트",
+         "한 줄 리뷰를 시험하는 임시 지면입니다(검색 비공개).",
+         body, "index.html", asset_v="20261218a", subdir=PREVIEW_DIR,
+         robots="noindex, nofollow")
+
+
 def main() -> None:
     build_pages(MAG)   # /vol.01/ — 제1호 영구 주소
     build_pages("")     # 루트 / — 이번 호 표지
+    build_preview()    # /preview-review/ — 한 줄 리뷰 테스트(noindex)
 
     pages = (
         [("", "1.0")]
