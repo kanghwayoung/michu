@@ -2545,9 +2545,21 @@ html.js .episode:target { display: block; }
   overflow: hidden;
 }
 @media (max-width: 560px) {
-  .review-name-input { flex: 1 1 96px; }
-  .review-body-input { flex: 1 1 100%; order: 3; }
-  .review-submit { order: 2; margin-left: auto; }
+  /* 1줄: 이름 입력칸만 짧게 / 2줄: 내용 입력칸 + 등록 버튼 */
+  .review-fields {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 10px;
+    row-gap: 8px;
+  }
+  .review-name-input {
+    grid-column: 1 / -1;
+    justify-self: start;
+    width: 128px;
+    max-width: 42%;
+  }
+  .review-body-input { grid-column: 1; grid-row: 2; }
+  .review-submit { grid-column: 2; grid-row: 2; }
   .review-text { -webkit-line-clamp: 3; }
   .review-name { max-width: 40%; }
 }

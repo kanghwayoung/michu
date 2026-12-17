@@ -1718,7 +1718,7 @@ def build_preview() -> None:
     )
     page("index.html", "월간 미추 — 한 줄 리뷰 테스트",
          "한 줄 리뷰를 시험하는 임시 지면입니다(검색 비공개).",
-         body, "index.html", asset_v="20261218a", subdir=PREVIEW_DIR,
+         body, "index.html", asset_v="20261218b", subdir=PREVIEW_DIR,
          robots="noindex, nofollow")
 
 
