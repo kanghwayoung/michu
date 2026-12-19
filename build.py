@@ -31,7 +31,7 @@ ROOT = Path(__file__).resolve().parent
 SITE = "https://magazine.kanghwayoung.com"
 OG_IMAGE = f"{SITE}/assets/img/og-cover-2026-12.png"
 DATE = "2026-12-15"
-ASSET_V = "20261219c"
+ASSET_V = "20261219d"
 
 # Cloudflare Web Analytics — 모든 지면의 </head> 뒤(문서 끝)에 들어간다.
 CF_BEACON = """<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "53d130d9d09e46b39c6a2bd04a82e6a7"}'></script><!-- End Cloudflare Web Analytics -->"""
@@ -178,33 +178,10 @@ REVIEW_SECTION = """
     </section>
 <script src="assets/js/review.js?v=20261218a" defer></script>"""
 
-# --------------------------------------------------------------------------
-# 카카오톡 채널 구독 안내 (2026-12-19)
-#   표지: 한줄리뷰 바로 위 구독 블록 (SUBSCRIBE_BLOCK)
-#   하위 지면: 본문 끝·푸터 바로 위 한 줄 구독 바 (SUBSCRIBE_BAR)
-#   링크는 채널 친구 추가 직링크(KAKAO_CHANNEL_FRIEND).
-#   다음 호(vol.02)도 같은 build.py로 두 곳에 함께 실린다.
-# --------------------------------------------------------------------------
-SUBSCRIBE_MSG = "매달 『월간 미추』 새 호가 나오면 카카오톡으로 바로 받아보세요."
-
-SUBSCRIBE_BLOCK = f"""
-    <section class="subscribe" aria-labelledby="subscribe-title">
-      <p class="label">SUBSCRIBE</p>
-      <h2 class="subscribe-title" id="subscribe-title">{SUBSCRIBE_MSG}</h2>
-      <a class="subscribe-btn" href="{KAKAO_CHANNEL_FRIEND}" target="_blank" rel="noopener">카카오톡 채널 구독</a>
-    </section>"""
-
-SUBSCRIBE_BAR = f"""  <aside class="sub-bar" aria-label="카카오톡 채널 구독 안내">
-    <p class="sub-bar-text">{SUBSCRIBE_MSG}</p>
-    <a class="sub-bar-btn" href="{KAKAO_CHANNEL_FRIEND}" target="_blank" rel="noopener">카카오톡 채널 구독</a>
-  </aside>"""
-
 
 def page(filename: str, title: str, desc: str, body: str, active: str,
          asset_v: str = "", subdir: str = "", robots: str = "index, follow") -> None:
     v = asset_v or ASSET_V
-    # 하단 구독 바 — 표지(한줄리뷰 위 구독 블록이 따로 있다)와 404에는 넣지 않는다.
-    subscribe_bar = "" if filename in ("index.html", "404.html") else SUBSCRIBE_BAR + "\n"
     # 지면이 하위 폴더에 있으면 공용 자산(assets/)은 루트에 두고 ../로 참조한다.
     depth = len([s for s in subdir.split("/") if s])
     base = "../" * depth
@@ -263,7 +240,7 @@ def page(filename: str, title: str, desc: str, body: str, active: str,
 {body}
   </main>
 {SHARE}
-{subscribe_bar}{FOOTER}
+{FOOTER}
 </div>
 
 <button type="button" class="to-top" id="to-top" aria-label="맨 위로">
@@ -561,8 +538,8 @@ INDEX_BODY = f"""    <h1 class="visually-hidden">월간 미추 — 조국혁신�
       </a>
     </div>"""
 
-# 표지 본문 + 구독 블록(한줄리뷰 바로 위) + 한 줄 리뷰 — index.html(루트 표지·vol.01 표지)에만 붙인다.
-INDEX_BODY_FULL = INDEX_BODY + SUBSCRIBE_BLOCK + REVIEW_SECTION
+# 표지 본문 + 한 줄 리뷰 — index.html(루트 표지·vol.01 표지)에만 붙인다.
+INDEX_BODY_FULL = INDEX_BODY + REVIEW_SECTION
 
 # --------------------------------------------------------------------------
 # 이슈 & 뉴스
