@@ -31,7 +31,7 @@ ROOT = Path(__file__).resolve().parent
 SITE = "https://magazine.kanghwayoung.com"
 OG_IMAGE = f"{SITE}/assets/img/og-cover-2026-12.png"
 DATE = "2026-12-15"
-ASSET_V = "20261219a"
+ASSET_V = "20261219b"
 
 # Cloudflare Web Analytics — 모든 지면의 </head> 뒤(문서 끝)에 들어간다.
 CF_BEACON = """<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "53d130d9d09e46b39c6a2bd04a82e6a7"}'></script><!-- End Cloudflare Web Analytics -->"""
@@ -129,8 +129,7 @@ FOOTER = f"""  <footer class="site-foot">
       </div>
     </div>
     <div class="copyright">
-      <p class="copyright-name">&copy; 2026 강화영</p>
-      <p class="copyright-rights">All Rights Reserved.</p>
+      <p class="copyright-rights"><strong class="copyright-owner">&copy; 2026 강화영</strong> All Rights Reserved.</p>
       <p class="copyright-credit">Founded &amp; Edited by KANGHWAYOUNG</p>
     </div>
     <p class="foot-domain">magazine.kanghwayoung.com</p>

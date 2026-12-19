@@ -1039,19 +1039,16 @@ a.info-card:hover h3 { color: var(--pink); }
   line-height: 1.4;
 }
 .copyright p { margin: 0; }
-.copyright-name {
-  font-family: var(--serif-kr);
-  font-weight: 600;
-  font-size: clamp(14px, 3.6vw, 16px);
-  letter-spacing: 0.03em;
-  color: #2E2E34;
-}
 .copyright-rights {
-  margin-top: 4px;
+  margin-top: 0;
   font-family: var(--sans-en);
   font-size: 11px;
   letter-spacing: 0.08em;
   color: #707078;
+}
+.copyright-owner {
+  font-weight: 700;
+  color: #2E2E34;
 }
 .copyright-credit {
   margin-top: 7px;
