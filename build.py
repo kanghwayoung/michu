@@ -199,6 +199,7 @@ def page(filename: str, title: str, desc: str, body: str, active: str,
 <meta name="keywords" content="월간 미추, 월간미추, 조국혁신당 미추홀구지역위원회, 미추홀구지역위원회, 미추홀구 지역위원회, 강화영, 지역 소식지, 온라인 매거진">
 <meta name="robots" content="{robots}">
 <meta name="google-site-verification" content="ePry7kT6VJftiw8mS8Sss7jrcvI0BmTjewnPHwSBhy0">
+<meta name="naver-site-verification" content="5c806f0cbff0e3978be77b27f6b6af7168235178">
 <link rel="canonical" href="{SITE}/{url_path}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="월간 미추">
