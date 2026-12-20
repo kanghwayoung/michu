@@ -196,6 +196,7 @@ def page(filename: str, title: str, desc: str, body: str, active: str,
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
+<meta name="keywords" content="월간 미추, 월간미추, 조국혁신당 미추홀구지역위원회, 미추홀구지역위원회, 미추홀구 지역위원회, 강화영, 지역 소식지, 온라인 매거진">
 <meta name="robots" content="{robots}">
 <meta name="google-site-verification" content="ePry7kT6VJftiw8mS8Sss7jrcvI0BmTjewnPHwSBhy0">
 <link rel="canonical" href="{SITE}/{url_path}">
@@ -1686,7 +1687,7 @@ def teaser_page(filename: str, title: str, desc: str, with_404: bool = False) ->
 
 def build_pages(subdir: str) -> None:
     page("index.html", "월간 미추 — VOL. 01 · DECEMBER 2026",
-         "조국혁신당 미추홀구지역위원회 온라인 매거진. 지역의 소식과 사람, 기록을 담습니다.",
+         "월간 미추(월간미추) — 조국혁신당 미추홀구지역위원회 온라인 매거진. 지역의 소식과 사람, 기록을 담습니다.",
          INDEX_BODY_FULL, "index.html", subdir=subdir)
     page("news.html", "이슈 & 뉴스 — 월간 미추",
          "조국혁신당(중앙·인천시당), 미추홀구와 인천의 핵심 소식을 추려 전합니다.",
