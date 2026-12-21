@@ -31,7 +31,7 @@ ROOT = Path(__file__).resolve().parent
 SITE = "https://magazine.kanghwayoung.com"
 OG_IMAGE = f"{SITE}/assets/img/og-cover-2026-12.png"
 DATE = "2026-12-15"
-ASSET_V = "20261219d"
+ASSET_V = "20261221a"
 
 # Cloudflare Web Analytics — 모든 지면의 </head> 뒤(문서 끝)에 들어간다.
 CF_BEACON = """<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "53d130d9d09e46b39c6a2bd04a82e6a7"}'></script><!-- End Cloudflare Web Analytics -->"""
@@ -141,6 +141,31 @@ FOOTER = f"""  <footer class="site-foot">
 SHARE = """  <div class="share">
     <button type="button" data-share>이 지면 링크 복사</button>
   </div>"""
+
+# --------------------------------------------------------------------------
+# 민주주의는 공짜가 아니다 — 5×2 숫자 블록 (2026-12-21 시안, 미리보기 전용)
+# 한줄리뷰 아래·'이 지면 링크 복사' 위에 들어간다. 지금은 테스트 지면
+# /preview-democracy/ 에만 붙이고, 본 지면은 확인 뒤에 손댄다.
+# 각 칸은 나중에 숏츠 링크를 감쌀 자리다(칸 안에 <a href="…">숫자</a>).
+# --------------------------------------------------------------------------
+DEMOCRACY_SECTION = """
+    <section class="democracy" aria-labelledby="democracy-title">
+      <div class="democracy-head">
+        <h2 class="democracy-title" id="democracy-title">민주주의는 공짜가 아니다</h2>
+      </div>
+      <ol class="democracy-grid" aria-label="숫자 1부터 10까지">
+        <li>1</li>
+        <li>2</li>
+        <li>3</li>
+        <li>4</li>
+        <li>5</li>
+        <li>6</li>
+        <li>7</li>
+        <li>8</li>
+        <li>9</li>
+        <li>10</li>
+      </ol>
+    </section>"""
 
 # --------------------------------------------------------------------------
 # 한 줄 리뷰 (2026-12-18 정식 반영) — 표지 하단 '목소리 / 포토 갤러리' 아래
@@ -1719,9 +1744,28 @@ def build_pages(subdir: str) -> None:
          NOT_FOUND_BODY, "", subdir=subdir)
 
 
+def build_preview_democracy() -> None:
+    """하단 5×2 숫자 블록 시안 — 표지와 같은 판형에 숫자 블록만 더한 noindex 지면."""
+    body = INDEX_BODY_FULL + DEMOCRACY_SECTION
+    page("index.html", "월간 미추 — 하단 5×2 숫자 블록 시안",
+         "하단 5×2 숫자 블록을 시험하는 임시 지면입니다(검색 비공개).",
+         body, "index.html", subdir="preview-democracy",
+         robots="noindex, nofollow")
+    # 하위 폴더이므로 머리글·바닥글·본문의 지면 링크는 한 단계 위(실제 지면)를 가리키게 둔다.
+    out = ROOT / "preview-democracy" / "index.html"
+    html = out.read_text(encoding="utf-8")
+    html = re.sub(
+        r'href="(index|news|policy|history|solidarity|activities|gallery|voice|archive)\.html',
+        r'href="../\1.html',
+        html,
+    )
+    out.write_text(html, encoding="utf-8")
+
+
 def main() -> None:
     build_pages(MAG)   # /vol.01/ — 제1호 영구 주소
     build_pages("")     # 루트 / — 이번 호 표지
+    build_preview_democracy()   # /preview-democracy/ — 하단 숫자 블록 시안(noindex)
 
     pages = (
         [("", "1.0")]

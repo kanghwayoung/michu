@@ -2581,3 +2581,69 @@ html.js .episode:target { display: block; }
   .review-text { -webkit-line-clamp: 3; }
   .review-name { max-width: 40%; }
 }
+
+/* ---------- 민주주의는 공짜가 아니다 — 5×2 숫자 블록 (2026-12-21 시안) ---------- */
+
+.democracy { margin: 34px 0 0; }
+.democracy-head {
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 9px;
+  margin-bottom: 18px;
+}
+.democracy-title {
+  margin: 0;
+  font-family: var(--serif-kr);
+  font-weight: 600;
+  font-size: clamp(19px, 4.6vw, 24px);
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.democracy-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(8px, 2vw, 14px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* 각 칸은 정사각형. 나중에 숏츠 링크를 넣을 때 칸 안에 <a href="…">숫자</a>를
+   그대로 넣으면 칸 전체가 링크 영역이 된다(지금 시안은 숫자 텍스트만). */
+.democracy-grid > li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+  border: 1px solid var(--ink);
+  background: #FFFFFF;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: clamp(24px, 5vw, 44px);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  transition: color .2s ease, border-color .2s ease;
+}
+.democracy-grid > li > a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: inherit;
+  letter-spacing: inherit;
+}
+.democracy-grid > li:hover,
+.democracy-grid > li:focus-within {
+  border-color: var(--pink);
+  color: var(--pink);
+}
+.democracy-grid > li:focus-within {
+  outline: 2px solid var(--pink);
+  outline-offset: 2px;
+}
+.democracy-grid > li > a:focus-visible { outline: none; }
+
