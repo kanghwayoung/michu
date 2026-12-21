@@ -2582,7 +2582,7 @@ html.js .episode:target { display: block; }
   .review-name { max-width: 40%; }
 }
 
-/* ---------- 민주주의는 공짜가 아니다 — 5×2 숫자 블록 (2026-12-21 v2 시안) ---------- */
+/* ---------- 민주주의는 공짜가 아니다 — 5×2 숫자 블록 (2026-12-21 v3 컬러차트) ---------- */
 
 .democracy { margin: 30px 0 0; }
 /* 제목은 바로 위 한줄리뷰(.review-title)와 결·사이즈를 맞추고, 괘선 없이
@@ -2594,7 +2594,7 @@ html.js .episode:target { display: block; }
   font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.02em;
-  color: #2E2E34;
+  color: #7899B8; /* Archive Blue */
 }
 .democracy-grid {
   display: grid;
@@ -2605,17 +2605,17 @@ html.js .episode:target { display: block; }
   padding: 0;
   list-style: none;
 }
-/* 각 칸은 정사각형. 다크그레이 바탕에 핫핑크 2px 테두리를 두르고 숫자도
-   핫핑크 헤드라인 세리프 볼드. 나중에 숏츠 링크를 넣을 때 칸 안에
+/* 각 칸은 정사각형. 차콜(#454A52) 바탕에 뮤티드 핑크(#D9A7B5) 2px 테두리를 두르고
+   숫자도 뮤티드 핑크 헤드라인 세리프 볼드. 나중에 숏츠 링크를 넣을 때 칸 안에
    <a href="…">숫자</a>를 그대로 넣으면 칸 전체가 링크 영역이 된다. */
 .democracy-grid > li {
   display: flex;
   align-items: center;
   justify-content: center;
   aspect-ratio: 1 / 1;
-  border: 2px solid var(--pink);
-  background: #2E2E34;
-  color: var(--pink);
+  border: 2px solid #D9A7B5; /* Muted Pink */
+  background: #454A52; /* Charcoal */
+  color: #D9A7B5; /* Muted Pink */
   font-family: var(--serif-en);
   font-weight: 700;
   font-size: clamp(34px, 8.5vw, 50px);
@@ -2635,12 +2635,12 @@ html.js .episode:target { display: block; }
 }
 .democracy-grid > li:hover,
 .democracy-grid > li:focus-within {
-  background: var(--pink);
-  color: #FFFFFF;
-  border-color: var(--pink);
+  background: #D9A7B5; /* Muted Pink */
+  color: #454A52; /* Charcoal */
+  border-color: #D9A7B5;
 }
 .democracy-grid > li:focus-within {
-  outline: 2px solid var(--pink);
+  outline: 2px solid #D9A7B5;
   outline-offset: 2px;
 }
 .democracy-grid > li > a:focus-visible { outline: none; }
