@@ -14,7 +14,11 @@ gallery·voice·archive)과 404 페이지를 만든다.
 
 import html
 import re
+from datetime import datetime, timedelta, timezone
+from email.utils import format_datetime
+from html.parser import HTMLParser
 from pathlib import Path
+from xml.sax.saxutils import escape as xml_escape
 
 from _content import (
     NOTES,
@@ -32,6 +36,11 @@ SITE = "https://magazine.kanghwayoung.com"
 OG_IMAGE = f"{SITE}/assets/img/og-cover-2026-12.png"
 DATE = "2026-12-15"
 ASSET_V = "20261221c"
+KST = timezone(timedelta(hours=9))
+# 창간호 공개 시각 — 2026-12-15 08:00 (월간 미추 토픽·창간 발행 기록 확인)
+PUBLISHED_AT = datetime(2026, 12, 15, 8, 0, tzinfo=KST)
+# RSS 채널 설명 — 표지 메타 description과 같은 문장
+RSS_DESC = "월간 미추(월간미추) — 조국혁신당 미추홀구지역위원회 온라인 매거진. 지역의 소식과 사람, 기록을 담습니다."
 
 # Cloudflare Web Analytics — 모든 지면의 </head> 뒤(문서 끝)에 들어간다.
 CF_BEACON = """<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "53d130d9d09e46b39c6a2bd04a82e6a7"}'></script><!-- End Cloudflare Web Analytics -->"""
@@ -214,6 +223,11 @@ def page(filename: str, title: str, desc: str, body: str, active: str,
         (f"{subdir}/" if filename == "index.html" else f"{subdir}/{filename}")
         if depth else ("" if filename == "index.html" else filename)
     )
+    # RSS 자동 발견 링크 — 검색 공개 지면에만 넣고 noindex 지면(/preview-democracy/)에는 넣지 않는다.
+    rss_link = (
+        "" if "noindex" in robots
+        else f'\n<link rel="alternate" type="application/rss+xml" title="월간 미추" href="{SITE}/rss.xml">'
+    )
     html = f"""<!doctype html>
 <html lang="ko">
 <head>
@@ -225,7 +239,7 @@ def page(filename: str, title: str, desc: str, body: str, active: str,
 <meta name="robots" content="{robots}">
 <meta name="google-site-verification" content="ePry7kT6VJftiw8mS8Sss7jrcvI0BmTjewnPHwSBhy0">
 <meta name="naver-site-verification" content="5c806f0cbff0e3978be77b27f6b6af7168235178">
-<link rel="canonical" href="{SITE}/{url_path}">
+<link rel="canonical" href="{SITE}/{url_path}">{rss_link}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="월간 미추">
 <meta property="og:title" content="{title}">
@@ -1762,10 +1776,80 @@ def build_preview_democracy() -> None:
     out.write_text(html, encoding="utf-8")
 
 
+# --------------------------------------------------------------------------
+# RSS 2.0 — 네이버 서치어드바이저 색인 보조 (2026-12-27)
+#   공개 지면 9개(표지 + NAV의 나머지 7개 지면 + 지난 호 보기)를 담는다.
+#   /vol.01/은 루트와 같은 지면이라 중복을 피해 빼고, 404·noindex 지면도 뺀다.
+#   제목·설명은 방금 빌드한 HTML의 <title>·<meta name="description">을 그대로 읽는다.
+# --------------------------------------------------------------------------
+RSS_TITLE = "월간 미추"
+RSS_PAGES = [href for _, href in NAV] + ["archive.html"]
+
+
+class _HeadReader(HTMLParser):
+    """빌드된 HTML에서 <title>·description·canonical만 읽는다."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.title = ""
+        self.desc = ""
+        self.canonical = ""
+        self._in_title = False
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == "title":
+            self._in_title = True
+        elif tag == "meta" and a.get("name") == "description":
+            self.desc = a.get("content", "")
+        elif tag == "link" and a.get("rel") == "canonical":
+            self.canonical = a.get("href", "")
+
+    def handle_endtag(self, tag):
+        if tag == "title":
+            self._in_title = False
+
+    def handle_data(self, data):
+        if self._in_title:
+            self.title += data
+
+
+def build_rss() -> None:
+    items = []
+    pub_rfc = format_datetime(PUBLISHED_AT)
+    for filename in RSS_PAGES:
+        reader = _HeadReader()
+        reader.feed((ROOT / filename).read_text(encoding="utf-8"))
+        reader.close()
+        link = reader.canonical or (f"{SITE}/" if filename == "index.html" else f"{SITE}/{filename}")
+        items.append(f"""    <item>
+      <title>{xml_escape(reader.title)}</title>
+      <link>{xml_escape(link)}</link>
+      <guid isPermaLink="true">{xml_escape(link)}</guid>
+      <pubDate>{pub_rfc}</pubDate>
+      <description>{xml_escape(reader.desc)}</description>
+    </item>""")
+    xml = f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>{xml_escape(RSS_TITLE)}</title>
+    <link>{xml_escape(SITE)}/</link>
+    <description>{xml_escape(RSS_DESC)}</description>
+    <language>ko</language>
+    <lastBuildDate>{format_datetime(datetime.now(KST))}</lastBuildDate>
+{chr(10).join(items)}
+  </channel>
+</rss>
+"""
+    (ROOT / "rss.xml").write_text(xml, encoding="utf-8")
+    print("rss.xml:", len(items), "items")
+
+
 def main() -> None:
     build_pages(MAG)   # /vol.01/ — 제1호 영구 주소
     build_pages("")     # 루트 / — 이번 호 표지
     build_preview_democracy()   # /preview-democracy/ — 하단 숫자 블록 시안(noindex)
+    build_rss()        # /rss.xml — RSS 2.0 피드
 
     pages = (
         [("", "1.0")]
