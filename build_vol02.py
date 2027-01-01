@@ -245,7 +245,6 @@ def index_body() -> str:
         <p class="label">COVER STORY</p>
         <h2 class="cover-title">{esc(cv['title'])}</h2>
         <p class="cover-quote">{esc(cv['quote'])}</p>
-        <p class="cover-note">{esc(cv['note'])}</p>
         <a class="cover-link" href="gallery.html">포토 갤러리 &rarr;</a>
         <div class="cover-news">
           <p class="label">이달의 보도 &middot; 기고</p>
@@ -1430,6 +1429,11 @@ def verify() -> bool:
     for no in ("①", "②", "③", "④"):
         if f"FOLLOW-UP {no}" not in nw:
             fail(f"news.html: FOLLOW-UP {no} 표기 없음")
+    # 7-2. 표지는 cover-note 없이(제목·인용구·포토 갤러리만), 갤러리의 장미 문구는 유지
+    if "cover-note" in htmls["index.html"]:
+        fail("index.html: cover-note 있음")
+    if "12월의 이상기후. 겨울이 된 뒤에도 피어나는 장미들." not in htmls["gallery.html"]:
+        fail("gallery.html: 장미 문구 없음")
     # 7. '준비 중'·'TODO'·'임시'·'테스트용' 같은 내부 문구
     for fn, h in htmls.items():
         body = h.split("<main", 1)[1].split("</main>")[0]
