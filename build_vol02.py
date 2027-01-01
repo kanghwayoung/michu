@@ -167,6 +167,7 @@ def page(filename: str, title: str, desc: str, body: str, active: str) -> None:
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="../assets/js/main.js?v=20261221c"></script>
+<script src="assets/js/vol02.js?v={ASSET_V}"></script>
 </body>
 </html>
 """
@@ -407,7 +408,7 @@ def news_body() -> str:
         <a class="more" href="https://rebuildingkoreaparty.kr/media/webzine" target="_blank" rel="noopener">조국혁신당 웹자보 전체 &rarr;</a>
       </div>
       <p class="sec-lead">조국혁신당이 공식 홈페이지에 올린 웹자보 가운데 대표 세 건을 이미지로 싣고, 나머지는 목록으로 두었습니다. 이미지를 누르면 크게 볼 수 있습니다.</p>
-      <div class="wz-grid arch-grid">
+      <div class="wz-grid">
 {wz}
       </div>
       <h3 class="mini arch-list-title">같은 기간 중앙당 웹자보</h3>
