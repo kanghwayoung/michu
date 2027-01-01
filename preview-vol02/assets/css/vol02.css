@@ -1,0 +1,288 @@
+@charset "utf-8";
+/* ==========================================================================
+   월간 미추 VOL. 02 · JANUARY 2027 — 1월호 비공개 프리뷰 보강 스타일
+   창간호 style.css 는 그대로 두고, 1월호에만 필요한 것만 여기에 덧댄다.
+   바탕 #FCFBF9 · 잉크 #2E2E34 · 포인트 #D6287B (창간호와 같은 값)
+   ========================================================================== */
+
+/* ---------- 표지 ---------- */
+
+/* 1월호 표지는 사진 한 장 — 원본 비율 그대로 두어 우하단 서명이 잘리지 않게 한다 */
+.cover-shots--single { grid-template-columns: 1fr; }
+.cover-shots--single .shot { background: transparent; }
+.cover-shots--single .shot img { width: 100%; height: auto; }
+
+/* 표지 뉴스 — K채널 칼럼 · 서울의 소리 창간 기사 */
+.cover-news {
+  margin-top: clamp(18px, 4vw, 28px);
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+}
+.cover-news .label { margin-bottom: 8px; }
+.cover-news ul { margin: 0; padding: 0; list-style: none; }
+.cover-news li { border-bottom: 1px solid var(--rule); }
+.cover-news li:last-child { border-bottom: 0; }
+.cover-news a {
+  display: block;
+  padding: 9px 0;
+  font-family: var(--serif-kr);
+  font-size: clamp(12px, 2.9vw, 13.5px);
+  line-height: 1.55;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.cover-news a:hover { color: var(--pink); }
+.cover-news .cn-src {
+  display: block;
+  margin-bottom: 2px;
+  font-family: var(--sans);
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  color: var(--pink);
+}
+
+/* ---------- 이달의 지면 목차 ---------- */
+
+.toc { border-top: 1px solid var(--ink); }
+.toc li { border-bottom: 1px solid var(--rule); }
+.toc a {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 10px;
+  align-items: baseline;
+  padding: 16px 2px;
+}
+.toc-no {
+  font-family: var(--serif-en);
+  font-size: 18px;
+  line-height: 1.2;
+  color: #7899B8; /* Archive Blue — 하단 숫자 블록 제목과 같은 색 */
+}
+.toc-body { display: block; }
+.toc-cat {
+  display: block;
+  font-family: var(--sans-en);
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gray);
+}
+.toc-title {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--serif-kr);
+  font-weight: 500;
+  font-size: clamp(15px, 3.6vw, 18px);
+  line-height: 1.55;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.toc a:hover .toc-title { color: var(--pink); }
+@media (max-width: 430px) {
+  .toc a { grid-template-columns: 34px 1fr; gap: 8px; padding: 14px 2px; }
+  .toc-no { font-size: 16px; }
+}
+
+/* ---------- 하단 5×2 숫자 블록 — 링크가 아직 없는 칸 ---------- */
+
+.democracy-grid > li > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  font: inherit;
+  letter-spacing: inherit;
+}
+.democracy-grid > li.is-off { cursor: default; }
+.democracy-grid > li.is-off:hover,
+.democracy-grid > li.is-off:focus-within {
+  background: #454A52;
+  color: #D9A7B5;
+  border-color: #D9A7B5;
+}
+
+/* ---------- 이슈 & 뉴스 ---------- */
+
+.follow-checks { margin-top: 22px; }
+.facts--plain { border-top: 1px solid var(--rule); }
+.press-block {
+  margin-top: 34px;
+  padding-top: 6px;
+}
+.link-card--text {
+  grid-template-columns: 1fr;
+  gap: 0;
+  padding: 18px 0;
+}
+.link-card--text .meta {
+  margin: 0;
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  color: var(--gray);
+}
+.link-card--text h3 { margin-top: 7px; }
+.arch-list-title { margin-top: 28px; }
+.event--wide { border-top: 1px solid var(--ink); margin-top: 6px; }
+.event--wide h2 { font-size: clamp(19px, 4.4vw, 23px); }
+.event-intro {
+  margin: 12px 0 0;
+  font-size: 14px;
+  line-height: 1.85;
+  color: #3E3E46;
+}
+.event--wide dl { margin-top: 20px; }
+.event--wide .mini { margin-top: 26px; padding-top: 14px; border-top: 1px solid var(--rule); }
+.event--wide .tbl-wrap { margin-top: 0; }
+.tbl--tour { min-width: 0; }
+.tbl--tour td, .tbl--tour th { font-size: 11.5px; }
+.tbl--tour tr.is-done td { color: var(--gray); }
+.tbl--tour .num { white-space: nowrap; }
+
+/* ---------- 정책 & 칼럼 ---------- */
+
+.cat-tabs .ep-tab-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.col-series-head {
+  margin-top: 26px;
+  padding: 0 0 22px;
+  border-bottom: 1px solid var(--ink);
+}
+.col-series-title {
+  margin: 10px 0 0;
+  font-family: var(--serif-kr);
+  font-weight: 600;
+  font-size: clamp(21px, 5.2vw, 28px);
+  line-height: 1.45;
+  letter-spacing: -0.03em;
+}
+.col-series-dek {
+  margin: 10px 0 0;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--gray);
+}
+.cat-panel > .col-series-head + .story { padding-top: 28px; }
+
+.column .story-title { font-size: clamp(20px, 4.8vw, 25px); }
+.column-body { margin-top: 22px; }
+.column-body p { margin: 0 0 1.15em; }
+
+/* 칼럼 소제목 — 원고의 절 제목 */
+.column-body .col-sub {
+  margin: 1.7em 0 0.55em;
+  font-family: var(--serif-kr);
+  font-weight: 600;
+  font-size: clamp(15.5px, 3.6vw, 17.5px);
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.column-body > .col-sub:first-child { margin-top: 0; }
+.column-body .col-sep {
+  height: 1px;
+  margin: 26px 0 22px;
+  border: 0;
+  background: var(--rule);
+}
+.column-body .col-ul,
+.column-body .col-ol {
+  margin: 0 0 1.15em;
+  padding: 0 0 0 1.1em;
+}
+.column-body .col-ul { list-style: none; padding-left: 0; }
+.column-body .col-ul li {
+  position: relative;
+  padding-left: 13px;
+  margin: 0 0 0.45em;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #33333A;
+}
+.column-body .col-ul li::before {
+  content: "";
+  position: absolute;
+  left: 1px;
+  top: 0.78em;
+  width: 4px;
+  height: 4px;
+  background: var(--pink);
+}
+.column-body .col-ol { list-style: decimal; }
+.column-body .col-ol li {
+  margin: 0 0 0.4em;
+  font-size: 13px;
+  line-height: 1.75;
+  color: #45454C;
+}
+.column-body .col-ul--src li { font-size: 12.5px; color: #45454C; }
+
+/* 칼럼 자료 이미지 */
+.col-fig-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 14px;
+  margin: 20px 0 24px;
+}
+.col-fig-grid > .col-fig:only-child { grid-column: 1 / -1; }
+.col-fig { margin: 0; }
+.col-fig button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--rule);
+  background: var(--box);
+  cursor: zoom-in;
+  line-height: 0;
+}
+.col-fig img { width: 100%; height: auto; }
+.col-fig figcaption {
+  margin-top: 7px;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--gray);
+}
+@media (max-width: 560px) {
+  .col-fig-grid { grid-template-columns: 1fr; }
+}
+
+/* 칼럼 아래 카드뉴스 */
+.card-sub { margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--rule); }
+.column .card-gallery { margin-top: 0; }
+.card-gallery.is-trio { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.card-gallery.is-trio img { aspect-ratio: 4 / 5; }
+@media (max-width: 700px) {
+  .card-gallery.is-trio { grid-template-columns: 1fr; }
+}
+
+/* ---------- 역사 연재 (제5~8편) ---------- */
+
+/* '한눈에 보기' — 리드 뒤, '읽기 전에' 앞 */
+.ep-summary { margin-top: 4px; }
+.ep-summary .ep-h2 { margin-top: 0; }
+@media (max-width: 700px) {
+  .cat-tabs .ep-tab-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cat-tabs .ep-tab { padding: 10px 8px 9px; }
+}
+
+/* 표 — 좁은 화면에서 가로 스크롤 (창간호 표와 같은 방식) */
+@media (max-width: 700px) { .tbl--ep5_orgs { min-width: 640px; } .tbl--ep5_records { min-width: 640px; } .tbl--ep5_sources { min-width: 860px; } }
+@media (max-width: 700px) { .tbl--ep6_43 { min-width: 620px; } .tbl--ep6_laws { min-width: 620px; } .tbl--ep6_overlap { min-width: 620px; } .tbl--ep6_victims { min-width: 640px; } .tbl--ep6_records { min-width: 640px; } .tbl--ep6_sources { min-width: 860px; } }
+@media (max-width: 700px) { .tbl--ep7_chiefs { min-width: 580px; } .tbl--ep7_orders { min-width: 600px; } .tbl--ep7_records { min-width: 640px; } .tbl--ep7_sources { min-width: 860px; } }
+@media (max-width: 700px) { .tbl--ep8_raise { min-width: 600px; } .tbl--ep8_yesu { min-width: 600px; } .tbl--ep8_victims { min-width: 680px; } .tbl--ep8_records { min-width: 640px; } .tbl--ep8_sources { min-width: 860px; } }
+
+/* ---------- 우리의 활동 · 포토 갤러리 ---------- */
+
+.act-grid--pair { grid-template-columns: 1fr 1fr; }
+.act-grid--pair > .act-card:nth-child(n) { grid-column: auto; }
+.act-grid--pair .act-card img { aspect-ratio: 3 / 2; object-position: center 42%; }
+@media (max-width: 560px) {
+  .act-grid--pair { grid-template-columns: 1fr; }
+}
+.gallery-single { max-width: 560px; margin-top: 26px; }
+.gallery-single .shot { background: transparent; }
+
+/* ---------- 푸터 저작권 2줄 ---------- */
+
+.copyright-rights { font-size: 11px; font-weight: 700; }
+.copyright-credit { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; color: #8E8D86; }
