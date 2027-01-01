@@ -162,7 +162,65 @@
   line-height: 1.8;
   color: var(--gray);
 }
-.cat-panel > .col-series-head + .story { padding-top: 28px; }
+
+/* 2차 편별 탭 바 — 분류 탭 아래에서 한 편씩 골라 본다 */
+.piece-tabs { margin-top: 24px; }
+.col-series-head + .piece-tabs { margin-top: 20px; }
+.piece-tabs .tabs-title { margin-bottom: 8px; }
+.piece-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: #EFEAE3;
+  border: 1px solid #D8D0C5;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.piece-row--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.piece-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 11px 8px 10px;
+  box-shadow: none;
+  border-left: 1px solid #D8D0C5;
+  text-align: center;
+  color: #55555C;
+  -webkit-tap-highlight-color: transparent;
+}
+.piece-tab + .piece-tab { border-left: 1px solid #D8D0C5; }
+.piece-row .piece-tab:first-child { border-left: 0; }
+.piece-tab .tab-name {
+  display: block;
+  margin: 0;
+  font-family: var(--serif-kr);
+  font-weight: 500;
+  font-size: 13.5px;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  color: #55555C;
+  word-break: keep-all;
+}
+.piece-tab:hover .tab-no,
+.piece-tab:hover .tab-name { color: #004EA2; }
+.piece-tab.is-active {
+  background: #FCFBF9;
+  box-shadow: inset 0 -2px 0 #004EA2;
+}
+.piece-tab.is-active .tab-name { color: #004EA2; font-weight: 700; }
+.piece-tab:focus-visible { outline: 2px solid #004EA2; outline-offset: -2px; }
+
+@media (max-width: 640px) {
+  .piece-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .piece-row .piece-tab:nth-child(odd) { border-left: 0; }
+  .piece-row .piece-tab:nth-child(n + 3) { border-top: 1px solid #D8D0C5; }
+  .piece-tab .tab-name { font-size: 13px; }
+}
+
+/* 편별 패널 — 스크립트가 있을 때(html.js) 고른 한 편만 보인다 */
+html.js .cat-panel .piece:not(.is-active) { display: none; }
+.cat-panel > .piece-tabs + .piece { padding-top: 26px; }
 
 .column .story-title { font-size: clamp(20px, 4.8vw, 25px); }
 .column-body { margin-top: 22px; }
@@ -246,14 +304,114 @@
   .col-fig-grid { grid-template-columns: 1fr; }
 }
 
-/* 칼럼 아래 카드뉴스 */
-.card-sub { margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--rule); }
-.column .card-gallery { margin-top: 0; }
-.card-gallery.is-trio { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.card-gallery.is-trio img { aspect-ratio: 4 / 5; }
-@media (max-width: 700px) {
-  .card-gallery.is-trio { grid-template-columns: 1fr; }
+/* 칼럼 카드뉴스 — 제목·부제·바이라인 아래, 칼럼 본문 위 */
+.card-block { margin-top: 22px; }
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
 }
+.card-head .card-sub { margin: 0; padding: 0; border: 0; }
+.cg-arrows { display: inline-flex; gap: 6px; }
+.cg-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid #D8D0C5;
+  background: #FCFBF9;
+  color: #004EA2;
+  font-family: var(--sans-en);
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.cg-arrow:hover:not(:disabled) { background: #EFEAE3; }
+.cg-arrow:disabled { opacity: .3; cursor: default; }
+.cg-arrow:focus-visible { outline: 2px solid #004EA2; outline-offset: 1px; }
+.card-block.is-single .cg-arrows { visibility: hidden; }
+
+/* 카드뉴스 가로 1줄 스트립 */
+.card-gallery.is-square,
+.card-gallery.is-trio {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 10px;
+  margin-top: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: #D8D0C5 #EFEAE3;
+}
+.card-gallery.is-square::-webkit-scrollbar,
+.card-gallery.is-trio::-webkit-scrollbar { height: 6px; }
+.card-gallery.is-square::-webkit-scrollbar-track,
+.card-gallery.is-trio::-webkit-scrollbar-track { background: #EFEAE3; }
+.card-gallery.is-square::-webkit-scrollbar-thumb,
+.card-gallery.is-trio::-webkit-scrollbar-thumb { background: #D8D0C5; }
+.card-gallery.is-square > button,
+.card-gallery.is-trio > button {
+  flex: 0 0 auto;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+/* 현안 7장 — PC 에서 3장 남짓 보이고 다음 카드가 살짝 걸린다 */
+.card-gallery.is-square > button { flex: 0 0 30%; }
+@media (min-width: 701px) {
+  .card-gallery.is-square > button:last-child:nth-child(odd) {
+    grid-column: auto;
+    width: auto;
+    justify-self: auto;
+  }
+}
+/* 문화예술 3장 — PC 에서는 3장이 한 줄에 꽉 차게 */
+.card-gallery.is-trio > button { flex: 1 1 0; }
+.card-gallery.is-trio img { aspect-ratio: 4 / 5; }
+
+@media (max-width: 700px) {
+  .cg-arrows { display: none; }
+  .card-gallery.is-square,
+  .card-gallery.is-trio { gap: 10px; padding-bottom: 2px; scrollbar-width: none; }
+  .card-gallery.is-square::-webkit-scrollbar,
+  .card-gallery.is-trio::-webkit-scrollbar { height: 0; }
+  .card-gallery.is-square > button { flex: 0 0 75%; }
+  .card-gallery.is-trio > button { flex: 0 0 74%; }
+}
+
+/* 카드뉴스 아래 구분선 + '칼럼 전문' 라벨, 그 뒤 기존 칼럼 본문 */
+.col-body-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 30px;
+  padding-top: 14px;
+  border-top: 1px solid var(--ink);
+}
+.col-body-label {
+  flex: 0 0 auto;
+  font-family: var(--sans-en);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: #004EA2;
+}
+.col-body-head::after {
+  content: "";
+  flex: 1 1 auto;
+  height: 1px;
+  background: var(--rule);
+}
+.col-body-head + .article-body { margin-top: 8px; }
 
 /* ---------- 역사 연재 (제5~8편) ---------- */
 

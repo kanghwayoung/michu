@@ -26,7 +26,7 @@ SITE = "https://magazine.kanghwayoung.com"
 BASE = "preview-vol02"
 OUT_DIR = ROOT / BASE
 URL_BASE = f"{SITE}/{BASE}/"
-ASSET_V = "20270101e"
+ASSET_V = "20270101f"
 DATE = "2027-01-01"
 
 HOME = "https://kanghwayoung.com"
@@ -638,27 +638,75 @@ def culture_cards(cards: dict) -> str:
     return "\n".join(btns)
 
 
+PIECE_LABELS = {
+    "cc": "1. 용현·학익",
+    "ja": "2. 주안2·4동",
+    "mh": "3. 문학구역",
+    "jp": "4. 제물포역",
+    "culture": "문화예술진흥법",
+    "museum": "인천뮤지엄파크",
+}
+
+
+def piece_tabs(tabs: list, aria: str, two: bool = False) -> str:
+    """2차 편별 탭 바 — 각 편이 #col-<key> 딥링크를 갖는다."""
+    rows = []
+    for i, key in enumerate(tabs):
+        on = i == 0
+        cls = "ep-tab piece-tab is-active" if on else "ep-tab piece-tab"
+        cur = ' aria-current="true"' if on else ""
+        rows.append(
+            f'        <a class="{cls}" href="#col-{key}" data-piece-tab="{key}"{cur}>\n'
+            f'          <span class="tab-name">{esc(PIECE_LABELS[key])}</span>\n'
+            f"        </a>"
+        )
+    row_cls = "ep-tab-row piece-row piece-row--2" if two else "ep-tab-row piece-row"
+    return (
+        f'    <nav class="ep-tabs piece-tabs" aria-label="{esc(aria)}">\n'
+        f'      <p class="tabs-title">편별로 보기</p>\n'
+        f'      <div class="{row_cls}">\n'
+        + "\n".join(rows)
+        + "\n      </div>\n    </nav>"
+    )
+
+
+def card_block(key: str, is_square: bool, total: int, cards_html: str) -> str:
+    """제목·부제 아래, 칼럼 본문 위에 놓이는 카드뉴스 블록(가로 1줄 스트립)."""
+    kind = "is-square" if is_square else "is-trio"
+    return f"""        <div class="card-block">
+          <div class="card-head">
+            <h4 class="mini card-sub">카드뉴스 {total}장</h4>
+            <div class="cg-arrows" aria-label="카드 넘기기">
+              <button type="button" class="cg-arrow" data-cg-prev aria-label="이전 카드">&#8249;</button>
+              <button type="button" class="cg-arrow" data-cg-next aria-label="다음 카드">&#8250;</button>
+            </div>
+          </div>
+          <div class="card-gallery {kind}" data-cards="{key}">
+{cards_html}
+          </div>
+          <p class="gallery-hint">카드를 누르면 크게 보기 &middot; 좌우로 밀어 {total}장을 넘겨 보세요.</p>
+        </div>
+        <div class="col-body-head"><span class="col-body-label">칼럼 전문</span></div>"""
+
+
 def policy_body() -> str:
     cols = []
-    for c in C.COLUMNS:
+    for i, c in enumerate(C.COLUMNS):
         body = md_to_html(c["body"], c["figures"], c["key"])
-        cols.append(f"""      <article class="story column" id="col-{c['key']}">
+        on = " is-active" if i == 0 else ""
+        cols.append(f"""      <article class="story column piece{on}" id="col-{c['key']}" data-piece="{c['key']}">
         <p class="label">연작 {c['no']}편 &middot; 현안 칼럼</p>
         <h3 class="story-title">{esc(c['title'])}</h3>
         <p class="story-dek">{esc(c['dek'])}</p>
         <p class="byline">강화영 &middot; 조국혁신당 미추홀구지역위원장 &middot; {esc(c['date'])}</p>
+{card_block(c['key'], True, 7, column_cards(c['cards'], 7, c['key']))}
         <div class="article-body column-body">
 {body}
         </div>
-        <h4 class="mini card-sub">카드뉴스 7장</h4>
-        <div class="card-gallery is-square" data-cards="{c['key']}">
-{column_cards(c['cards'], 7, c['key'])}
-        </div>
-        <p class="gallery-hint">카드를 누르면 크게 보기 &middot; 좌우로 넘겨 7장을 이어서 볼 수 있습니다.</p>
       </article>""")
 
     cult = []
-    for a in C.CULTURE:
+    for i, a in enumerate(C.CULTURE):
         blocks = []
         for kind, text in a["blocks"]:
             if kind == "h2":
@@ -666,11 +714,13 @@ def policy_body() -> str:
             else:
                 blocks.append(f"          <p>{esc(text)}</p>")
         srcs = "\n".join(f"            <li>{esc(s)}</li>" for s in a["sources"])
-        cult.append(f"""      <article class="story column" id="col-{a['cards']['group']}">
+        on = " is-active" if i == 0 else ""
+        cult.append(f"""      <article class="story column piece{on}" id="col-{a['cards']['group']}" data-piece="{a['cards']['group']}">
         <p class="label">THE WORD &middot; 문화예술 칼럼</p>
         <h3 class="story-title">{esc(a['title'])}</h3>
         <p class="story-dek">{esc(a['lead'])}</p>
         <p class="byline">{esc(a['meta'])}</p>
+{card_block(a['cards']['group'], False, 3, culture_cards(a['cards']))}
         <div class="article-body column-body">
 {chr(10).join(blocks)}
           <h3 class="sub">출처</h3>
@@ -678,12 +728,10 @@ def policy_body() -> str:
 {srcs}
           </ul>
         </div>
-        <h4 class="mini card-sub">카드뉴스 3장</h4>
-        <div class="card-gallery is-trio" data-cards="{a['cards']['group']}">
-{culture_cards(a['cards'])}
-        </div>
-        <p class="gallery-hint">카드를 누르면 크게 보기 &middot; 좌우로 넘겨 3장을 이어서 볼 수 있습니다.</p>
       </article>""")
+
+    hyeonan_tabs = piece_tabs([c["key"] for c in C.COLUMNS], "현안 연작 편별로 보기")
+    culture_tabs = piece_tabs([a["cards"]["group"] for a in C.CULTURE], "문화예술 칼럼 편별로 보기", two=True)
 
     return f"""    <div class="page-head">
       <p class="label">POLICY &amp; COLUMN &middot; 1월호</p>
@@ -710,10 +758,12 @@ def policy_body() -> str:
         <h2 class="col-series-title">미추홀은 개발되고 있는데, 주민의 삶도 나아지고 있을까?</h2>
         <p class="col-series-dek">원도심과 신도심, 도시개발의 혜택은 누구에게 돌아가는가?</p>
       </div>
+{hyeonan_tabs}
 {chr(10).join(cols)}
     </div>
 
     <div class="cat-panel" id="cat-culture" data-cat-panel="culture">
+{culture_tabs}
 {chr(10).join(cult)}
     </div>"""
 
@@ -1394,6 +1444,43 @@ def verify() -> bool:
     urls = re.findall(r"https?://[^\s\"'<>]+", pol)
     if urls:
         fail(f"policy.html 에 URL {len(urls)}건: {urls[:3]}")
+    # 4-2. 정책 지면 개편 구조: 편별 탭 6개(현안 4 + 문화예술 2)·딥링크·카드뉴스가 본문 위·이미지 45개
+    want_pieces = ["cc", "ja", "mh", "jp", "culture", "museum"]
+    got_pieces = re.findall(r'<article class="story column piece[^"]*" id="col-([a-z]+)"', pol)
+    if got_pieces != want_pieces:
+        fail(f"policy.html: 편별 기사 순서 {got_pieces} != {want_pieces}")
+    for key in want_pieces:
+        if pol.count(f'data-piece-tab="{key}"') != 1:
+            fail(f"policy.html: 편별 탭 {key} 1개 아님")
+        if f'href="#col-{key}"' not in pol:
+            fail(f"policy.html: 편별 딥링크 #col-{key} 없음")
+    if len(re.findall(r'data-piece-tab="', pol)) != 6:
+        fail("policy.html: 편별 탭 수가 6개가 아님")
+    if 'class="ep-tabs piece-tabs"' not in pol:
+        fail("policy.html: 편별 탭 바 없음")
+    pol_arts = re.findall(r'<article class="story column piece.*?</article>', pol, re.S)
+    if len(pol_arts) != 6:
+        fail(f"policy.html: 기사 수 {len(pol_arts)} != 6")
+    for art in pol_arts:
+        pid = re.search(r'id="(col-[a-z]+)"', art).group(1)
+        ci = art.find('class="card-gallery')
+        bi = art.find('class="article-body')
+        if ci < 0 or bi < 0 or ci > bi:
+            fail(f"policy.html: {pid} 카드뉴스가 칼럼 본문보다 먼저가 아님")
+        if 'class="col-body-label">칼럼 전문</span>' not in art:
+            fail(f"policy.html: {pid} 칼럼 전문 라벨 없음")
+        if art.find('class="story-title"') > ci:
+            fail(f"policy.html: {pid} 카드뉴스가 제목보다 먼저임")
+    card_imgs = re.findall(r'(?<!data-)src="assets/img/cards/card-[a-z]+-\d+\.webp"', pol)
+    fig_imgs = re.findall(r'(?<!data-)src="assets/img/fig-[a-z]+-\d+\.webp"', pol)
+    if len(card_imgs) != 34:
+        fail(f"policy.html: 카드뉴스 이미지 {len(card_imgs)}장 != 34장")
+    if len(fig_imgs) != 8:
+        fail(f"policy.html: 자료 이미지 {len(fig_imgs)}장 != 8장")
+    if len(re.findall(r'<img ', pol)) != 42:
+        fail(f"policy.html: 본문 <img> 태그 {len(re.findall(r'<img ', pol))}개 != 42개")
+    if len(re.findall(r'<img ', htmls["policy.html"])) != 45:
+        fail(f"policy.html: 전체 <img> 태그 {len(re.findall(r'<img ', htmls['policy.html']))}개 != 45개")
     # 5. 내부 이미지·링크 파일 존재
     for fn, h in htmls.items():
         for attr, val in re.findall(r'(src|href)="([^"#][^"]*)"', h):
