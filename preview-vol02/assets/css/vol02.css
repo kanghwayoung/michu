@@ -299,3 +299,102 @@
 @media (max-width: 420px) {
   .head-utility { gap: 6px; }
 }
+
+/* ---------- 연대 & 나눔 (1월호 2편) ---------- */
+
+/* 표 위 설명 줄 */
+.sol-cap {
+  margin: 30px 0 8px;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+  color: #2E2E34;
+}
+.article-body p.sol-cap {
+  margin: 30px 0 8px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #2E2E34;
+}
+.sol-cap + .tbl-wrap { margin-top: 0; }
+.sol-note {
+  margin: 8px 0 0;
+  font-size: 11px;
+  line-height: 1.7;
+  color: var(--gray);
+}
+.article-body p.sol-note {
+  margin: 8px 0 1.1em;
+  font-size: 11px;
+  line-height: 1.7;
+  color: var(--gray);
+}
+
+/* 표 열 너비·줄바꿈 */
+.tbl--sol-tl td.num { white-space: nowrap; }
+.tbl--sol-tl td:nth-child(2) { word-break: keep-all; }
+.tbl--sol-prog td:first-child { white-space: nowrap; }
+.tbl--sol-money td:nth-child(2),
+.tbl--sol-money td:nth-child(3) { white-space: nowrap; }
+@media (max-width: 700px) {
+  .tbl--sol-tl { min-width: 600px; }
+  .tbl--sol-prog { min-width: 760px; }
+  .tbl--sol-policy { min-width: 640px; }
+  .tbl--sol-money { min-width: 600px; }
+}
+
+/* 출처 목록 */
+.sol-sources {
+  margin: 40px 0 0;
+  padding: 20px 0 0;
+  border-top: 1px solid var(--ink);
+}
+.sol-sources .sec-title { margin: 0; font-size: clamp(18px, 4.4vw, 21px); }
+.sol-src-lead {
+  margin: 8px 0 12px;
+  font-size: 11.5px;
+  line-height: 1.75;
+  color: var(--gray);
+}
+.sol-src {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--rule);
+}
+.sol-src li {
+  position: relative;
+  padding: 8px 0 8px 24px;
+  border-bottom: 1px dotted var(--rule);
+  font-size: 11.5px;
+  line-height: 1.7;
+  color: #45454C;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.sol-src .n {
+  position: absolute;
+  left: 0;
+  top: 9px;
+  font-family: var(--sans-en);
+  font-size: 10px;
+  letter-spacing: 0.02em;
+  color: #9C9CA2;
+}
+.sol-src a {
+  color: inherit;
+  border-bottom: 1px solid var(--rule);
+}
+.sol-src a:hover { color: var(--pink); border-color: var(--pink); }
+
+/* ---------- 하단 5×2 숫자 블록 — 링크가 연결된 칸 ---------- */
+
+/* 링크를 넣어도 숫자 밑줄이나 호버 색 변화 없이 기존 칸 디자인을 유지한다 */
+.democracy-grid > li > a {
+  text-decoration: none;
+  cursor: pointer;
+}
+.democracy-grid > li > a:hover { color: inherit; }
+.democracy-grid > li > a:focus-visible { outline: none; }
