@@ -26,7 +26,7 @@ SITE = "https://magazine.kanghwayoung.com"
 BASE = "preview-vol02"
 OUT_DIR = ROOT / BASE
 URL_BASE = f"{SITE}/{BASE}/"
-ASSET_V = "20270101a"
+ASSET_V = "20270101b"
 DATE = "2027-01-01"
 
 HOME = "https://kanghwayoung.com"
@@ -70,7 +70,9 @@ def header(active: str) -> str:
     <div class="head-utility">
       <a class="sub-link" href="{KAKAO_CHANNEL_FRIEND}" target="_blank" rel="noopener" aria-label="카카오톡 채널 구독"><span class="sub-badge sub-badge--solo">구독</span></a>
       <span class="util-sep" aria-hidden="true"></span>
-      <a class="archive-link" href="{W001}">지난 호 보기 &rarr;</a>
+      <a class="archive-link" href="{W001}">&larr; 지난 호 보기</a>
+      <span class="util-sep" aria-hidden="true"></span>
+      <span class="archive-link archive-link--disabled" aria-disabled="true" title="최신 호입니다">다음 호 보기 &rarr;</span>
     </div>
     <div class="masthead-block">
       <div class="rule-double-top" aria-hidden="true"></div>

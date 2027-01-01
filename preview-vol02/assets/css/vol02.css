@@ -286,3 +286,16 @@
 
 .copyright-rights { font-size: 11px; font-weight: 700; }
 .copyright-credit { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; color: #8E8D86; }
+
+/* ---------- 상단 유틸리티 바 — 지난 호 · 다음 호 이동 ---------- */
+
+/* 최신 호에는 다음 호가 아직 없으므로 비활성 표시(자리만 맞춘다) */
+.head-utility .archive-link.archive-link--disabled,
+.head-utility .archive-link.archive-link--disabled:hover {
+  color: #A39C94;
+  cursor: default;
+  pointer-events: none;
+}
+@media (max-width: 420px) {
+  .head-utility { gap: 6px; }
+}
