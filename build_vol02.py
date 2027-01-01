@@ -26,7 +26,7 @@ SITE = "https://magazine.kanghwayoung.com"
 BASE = "preview-vol02"
 OUT_DIR = ROOT / BASE
 URL_BASE = f"{SITE}/{BASE}/"
-ASSET_V = "20270101d"
+ASSET_V = "20270101e"
 DATE = "2027-01-01"
 
 HOME = "https://kanghwayoung.com"
@@ -316,6 +316,51 @@ def news_body() -> str:
         f'<a href="{esc(u)}" target="_blank" rel="noopener">{esc(n)} {esc(dt)}</a>'
         for n, dt, u in d["sources"]
     )
+    # FOLLOW-UP ②③④ — 12월호 news.html 의 .follow(큰 기사) · .brief(짧은 기사) 패턴
+    def fu_sources(srcs):
+        return " &middot; ".join(
+            f'<a href="{esc(u)}" target="_blank" rel="noopener">{esc(n)} {esc(dt)}</a>'
+            for n, dt, u in srcs
+        )
+
+    follow_blocks = []
+    for it in C.FOLLOW:
+        src = fu_sources(it["sources"])
+        flag = (
+            f'        <p class="story-flag"><span class="flag-no">FOLLOW-UP {esc(it["no"])}</span>'
+            f'<span class="flag-round">{esc(it["round"])}</span>'
+            f'<span class="flag-kicker">{esc(it["kicker"])}</span></p>'
+        )
+        if it["kind"] == "brief":
+            paras = "\n".join(f'        <p class="brief-body">{esc(p)}</p>' for p in it["body"])
+            follow_blocks.append(
+                f'      <article class="brief">\n{flag}\n'
+                f'        <h3 class="brief-title">{esc(it["title"])}</h3>\n{paras}\n'
+                f'        <p class="srcline">출처: {src}</p>\n'
+                f'      </article>'
+            )
+        else:
+            f_facts = "\n".join(
+                f'          <div class="fact"><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>'
+                for k, v in it["facts"]
+            )
+            f_tl = "\n".join(
+                f'            <li><span class="tl-date">{esc(dt)}</span>'
+                f'<span class="tl-text">{esc(tx)}</span><span class="tl-src">{esc(s)}</span></li>'
+                for dt, tx, s in it["timeline"]
+            )
+            follow_blocks.append(
+                f'      <article class="follow">\n{flag}\n'
+                f'        <h3 class="follow-title">{esc(it["title"])}</h3>\n'
+                f'        <p class="follow-dek">{esc(it["dek"])}</p>\n'
+                f'        <dl class="facts">\n{f_facts}\n        </dl>\n'
+                f'        <div class="follow-cols">\n          <div>\n            <h4 class="mini">경과와 예정</h4>\n'
+                f'            <ol class="tl">\n{f_tl}\n            </ol>\n          </div>\n        </div>\n'
+                f'        <p class="srcline">출처: {src}</p>\n'
+                f'      </article>'
+            )
+    follows = "\n".join(follow_blocks)
+
     press = "\n".join(
         f"""        <a class="link-card link-card--text" href="{esc(p['url'])}" target="_blank" rel="noopener">
           <div>
@@ -359,12 +404,11 @@ def news_body() -> str:
     <section class="section" id="ongoing" aria-labelledby="ongoing-title">
       <div class="sec-head">
         <div>
-          <p class="label">FOLLOW-UP &middot; 진행 중</p>
-          <h2 class="sec-title" id="ongoing-title">이달의 꼭지</h2>
+          <h2 class="sec-title sec-title--en" id="ongoing-title">FOLLOW-UP</h2>
         </div>
       </div>
       <article class="follow" id="dome">
-        <p class="story-flag"><span class="flag-no">FOLLOW-UP</span><span class="flag-round">{esc(d['round'])}</span><span class="flag-kicker">{esc(d['kicker'])}</span></p>
+        <p class="story-flag"><span class="flag-no">FOLLOW-UP ①</span><span class="flag-round">{esc(d['round'])}</span><span class="flag-kicker">{esc(d['kicker'])}</span></p>
         <h3 class="follow-title">{esc(d['title'])}</h3>
         <p class="follow-dek">{esc(d['dek'])}</p>
         <dl class="facts">
@@ -390,6 +434,7 @@ def news_body() -> str:
         </div>
         <p class="srcline">출처: {sources}</p>
       </article>
+{follows}
 
       <div class="press-block" id="press">
         <div class="sec-head">
@@ -1375,6 +1420,16 @@ def verify() -> bool:
         for src in re.findall(r'<img[^>]+src="([^"]+)"', h):
             if src.startswith("http"):
                 fail(f"{fn}: 외부 이미지 {src}")
+    # 7-1. FOLLOW-UP 제목은 12월호와 같이 영문 섹션 제목만: '이달의 꼭지'·'진행 중'·'꼭지' 0건
+    nw = htmls["news.html"]
+    for bad in ("이달의 꼭지", "FOLLOW-UP &middot; 진행 중", "꼭지"):
+        if bad in nw:
+            fail(f"news.html: 금지 문구 {bad!r}")
+    if '<h2 class="sec-title sec-title--en" id="ongoing-title">FOLLOW-UP</h2>' not in nw:
+        fail("news.html: FOLLOW-UP 섹션 제목이 12월호 형식(sec-title--en)이 아님")
+    for no in ("①", "②", "③", "④"):
+        if f"FOLLOW-UP {no}" not in nw:
+            fail(f"news.html: FOLLOW-UP {no} 표기 없음")
     # 7. '준비 중'·'TODO'·'임시'·'테스트용' 같은 내부 문구
     for fn, h in htmls.items():
         body = h.split("<main", 1)[1].split("</main>")[0]
