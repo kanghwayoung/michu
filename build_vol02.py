@@ -26,7 +26,7 @@ SITE = "https://magazine.kanghwayoung.com"
 BASE = "preview-vol02"
 OUT_DIR = ROOT / BASE
 URL_BASE = f"{SITE}/{BASE}/"
-ASSET_V = "20270101f"
+ASSET_V = "20270102a"
 DATE = "2027-01-01"
 
 HOME = "https://kanghwayoung.com"
