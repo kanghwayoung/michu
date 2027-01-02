@@ -26,7 +26,7 @@ SITE = "https://magazine.kanghwayoung.com"
 BASE = "preview-vol02"
 OUT_DIR = ROOT / BASE
 URL_BASE = f"{SITE}/{BASE}/"
-ASSET_V = "20270102a"
+ASSET_V = "20270102b"
 DATE = "2027-01-01"
 
 HOME = "https://kanghwayoung.com"
@@ -698,7 +698,7 @@ def policy_body() -> str:
         <p class="label">연작 {c['no']}편 &middot; 현안 칼럼</p>
         <h3 class="story-title">{esc(c['title'])}</h3>
         <p class="story-dek">{esc(c['dek'])}</p>
-        <p class="byline">강화영 &middot; 조국혁신당 미추홀구지역위원장 &middot; {esc(c['date'])}</p>
+        <p class="byline">강화영 &middot; 조국혁신당 미추홀구지역위원장</p>
 {card_block(c['key'], True, 7, column_cards(c['cards'], 7, c['key']))}
         <div class="article-body column-body">
 {body}
